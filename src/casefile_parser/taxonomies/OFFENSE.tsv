@@ -1,0 +1,582 @@
+Group	Offense Category	Offense Description	RCW Chapter	UCR Code
+B	Family Offenses-Nonviolent	Abandonment of Dependent Person	26.20; 9A.42	90F
+A	Human Trafficking Offenses or Kidnapping-Abduction	Abduction	9A.40	64A, 64B, or 100
+B	All Other Offenses	Abortion, Unlawful	9.02	90Z
+B	Family Offenses-Nonviolent or All Other Offenses	Abuse, Nonviolent	9A.42	90F or 90Z
+A or B	Classify as underlying offense	Accessory After the Fact		Depends on circumstances
+A or B	Classify as underlying offense	Accessory Before the Fact		Depends on circumstances
+A or B	Assault Offenses (Intimidation) or All Other Offenses (Depends on circumstances)	Accosting	9A.36	13C or 90Z
+A or B	All Other Offenses (Other offenses may have been committed, e.g., Homicide Offenses, Aggravated or Simple Assault, or Fraud)	Adulterated Food, Drugs, or Cosmetics	69.04; 69.25; 15.36	90Z or Other Offense (Depends on circumstances)
+B	All Other Offenses	Adultery		90Z
+B	Disorderly Conduct	Affray	9A.84	90C
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter)	Aggravated Murder	10.95.020	09A
+A or B	Classify as underlying offense	Aiding and Abetting		Depends on circumstances
+B	All Other Offenses	Aiding Prisoner to Escape		90Z
+A	Classify as applicable offense, e.g., Kidnapping-Abduction or Robbery	Air Piracy-Hijacking		Depends on circumstances
+B	Liquor Law Violations	Alcoholic Beverage Laws	66.20; 66.28; 66.44	90G
+B	All Other Offenses	Amber Alert - False Statement	9A.76	90Z
+A	Animal Cruelty	Animal Cruelty	16.52	720
+A	Animal Cruelty	Animal Fighting, Operating	16.52	720
+A	Animal Cruelty	Animal Health Violations	16.36	720
+A	Animal Cruelty	Animal Neglect (Animal Cruelty)	16.52	720
+A	Viol No Contact/Protection Order (WA only)	Anti-Harassment Orders	9A.46; 10.14	500
+B	All Other Offenses	Anti-Trust Law Violations	19.86	90Z
+A	Arson	Arson	9A.48	200
+A	Assault Offenses (Aggravated Assault, Simple Assault, or Intimidation)	Assault	9A.36	13A, 13B, or 13C
+A	Aggravated Assault	Assault 1st or 2nd Degree	9A.36	13A
+A	Simple Assault	Assault 4th Degree	9A.36	13B
+A	Sex Offenses (Classify as appropriate sex offense, e.g., Rape, Sodomy, Sexual Assault With An Object, or Fondling)	Assault, Sexual		11A, 11B, 11C, or 11D
+A or Non-Reportable	Assault Offenses (Aggravated Assault if intentional) or Non-Reportable if unintentional and traffic-related (caused by DUI or Reckless/Disregard)	Assault, Vehicular	9A.36; 46.61 (Non-Reportable if traffic-related and unintentional)	13A if intentional or Non-Reportable if unintentional
+B	All Other Offenses	Assembly, Unlawful of Saboteurs	9.05	90Z
+		Assisted Suicide (See Death with Dignity Act)		
+A	Fraud Offenses (Credit Card-Automated Teller Machine Fraud)	ATM (Automated Teller Machine) Fraud		26B
+A or B	Classify to underlying offense	Attempt to Commit	Chapter 9A.28 RCW	Depends on circumstances
+	Non-Reportable (Traffic)	Attempting to Elude	46.61	
+A	Motor Vehicle Theft	Auto Theft	9A.56	240
+B	Bad Checks	Bad Checks (Insufficient or Nonexistent Funds)	9A.56	90A
+B	All Other Offenses	Bail Jumping	9A.76	90Z
+A	Assault Offenses (Aggravated Assault or Simple Assault)	Battery	9A.36	13A or 13B
+B	Curfew-Loitering-Vagrancy Violations	Begging		90B
+A	Animal Cruelty	Bestiality (Animal Cruelty)	16.52	720
+A	Gambling Offenses (Betting-Wagering)	Betting, Unlawful	9.46	39A
+B	All Other Offenses	Bigamy	9A.64	90Z
+A	Extortion-Blackmail	Blackmail (See Extortion)	9A.56	210
+B	Disorderly Conduct	Blasphemy		90C
+B	All Other Offenses	Boating Law Violations	79A.60	90Z
+B	DUI	Boating Under the Influence	79A.60	90D
+A	Assault Offenses (Intimidation)	Bomb Threat	9A.36	13C
+A	Classify same as applicable offense, e.g., Homicide Offenses, Aggravated Assault, Destruction-Damage-Vandalism of Property, or Weapon Law Violations	Bombing Offenses		Depends on circumstances
+A	Gambling Offenses (Operating-Promoting-Assisting Gambling)	Bookmaking	9.46	39B
+A	Burglary-Breaking & Entering	Breaking and Entering	9A.52	220
+A	Bribery	Bribery	9A.68; 9A.72	510
+A	Gambling Offenses (Sports Tampering)	Bribery, Sports	9.46; 67.04	39D
+A or B	If used as a lab = Drug Equipment Violations (35B); otherwise, reportable only if an arrest as a Group B offense (90C or 90Z)	Building - Use for Drugs	69.53.010	35B, 90C, or 90Z
+A	Burglary-Breaking & Entering	Burglary	9A.52	220
+B	All Other Offenses	Burglary Tools, Possessing or Making	9A.52	90Z
+B	All Other Offenses	Burning Permit Violation	52.12	90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game or Wire Fraud) (Depends on the medium used)	Business Opportunity Fraud Act	19.110.120	26A or 26E
+A	Stolen Property Offenses	Buying Stolen Property	9A.56	280
+B	All Other Offenses	Canvassing, Illegal (Elections Violation)	29A.84	90Z
+A	Motor Vehicle Theft	Car Theft	9A.56	240
+A	Gambling Offenses	Card Game, Unlawful	9.46	39A or 39B
+A	Classify to applicable offense, e.g., Robbery, Motor Vehicle Theft, etc., then use Data Element 2A to indicate the offense was Cargo Theft	Cargo Theft		Depends on circumstances
+A	Robbery	Carjacking	9A.56	120
+A	Weapon Law Violations	Carries Flammable Liquid, Explosive, Acid, or Article/Material Likely to Cause Harm to Others on Transit or in Transit Station	9.91	520
+A	Weapon Law Violations	Carrying Concealed Weapon	9.41	520
+B	Bad Checks	Checks, Bad (Insufficient or Nonexistent Funds)	9A.56	90A
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game) or Counterfeiting-Forgery	Checks, Fraudulent	9A.56	26A, 250
+B	Bad Checks	Checks, Insufficient Funds	9A.56	90A
+B	Family Offenses-Nonviolent	Child Abuse, Nonviolent	9A.42	90F
+A	Assault Offenses (Aggravated Assault, Simple Assault, or Intimidation)	Child Abuse, Violent	9A.36	13A, 13B, or 13C
+A	Negligent Manslaughter	Child Death by Neglect	9A.32	09B
+B	Family Offenses-Nonviolent	Child Cruelty, Nonviolent	9A.42	90F
+A	Assault Offenses (Aggravated Assault, Simple Assault, or Intimidation)	Child Cruelty, Violent	9A.36	13A, 13B, or 13C
+A	Sex Offenses (Fondling)	Child Molestation	9A.44	11D
+B	Family Offenses-Nonviolent	Child Neglect	9A.42	90F
+A	Sex Offenses (Classify to appropriate sex offense, e.g., Rape, Sodomy, or Sexual Assault With An Object)	Child Rape	9A.44	11A, 11B, or 11C
+B	All Other Offenses	Child Selling/Buying	9A.64	90Z
+B	All Other Offenses	Civil Disorder Training	9A.48	90Z
+A or B	Human Trafficking Offenses, All Other Offenses, or Other Group A Offenses (Report underlying offense, e.g., Arson, Murder, Aggravated Assault)	Civil Rights Violations	9A.40; 49.60	64A, 64B, 90Z, or Other underlying Group A offense (Depends on circumstances)
+B	All Other Offenses	Clean Air Violation	70.94	90Z
+A	Assault Offenses (Intimidation) or Human Trafficking Offenses	Coercion	9A.36; 9A.40	13C, 64A, or 64B
+B	All Other Offenses	Collection of Unlawful Debt	9A.82	90Z
+B	All Other Offenses	Combinations in Restraint of Trade (Unfair Business Practices - Consumer Protection Act)	19.86	90Z
+A	Human Trafficking Offenses (Commercial Sex Acts)	Commercial Sexual Abuse of a Minor, Permit, Promote, or Promote Travel for	9.68A; 9A.40	64A
+A or B	Human Trafficking Offenses (Commercial Sex Acts), Prostitution Offenses, Pornography-Obscene Material, or All Other Offenses	Commercialized Sex	9A.40; 9A.88; 9.68; 9.68A	64A, 40A, 40B, 40C, 370, or 90Z
+A or B	Human Trafficking Offenses (Commercial Sex Acts), Prostitution Offenses, Gambling Offenses, Pornography/Obscene Material, or All Other Offenses	Commercialized Vice		64A, 40A, 40B, 40C, 39A, 39B, 39C, 39D, 370, or 90Z
+B	All Other Offenses	Communication with a Minor for Immoral Purposes	9.68A	90Z
+A or B	Classify to underlying offense	Complicity - Liability for conduct of another	9A.08.020	Depends on circumstances
+B	All Other Offenses	Compounding	9A.76	90Z
+A or B	Classify to applicable offense, e.g., Larceny-Theft, Embezzlement, or Fraud Offenses	Computer Crime		Depends on circumstances for Group A offense; 90Z for Group B offense
+A	Fraud Offenses (Hacking/Computer Invasion)	Computer Trespass, Hacking, or Invasion	9A.90.040; 9A.90.050	26G
+A	Weapon Law Violations	Concealed Weapon	9.41	520
+B	All Other Offenses	Conditional Release Violation		90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Confidence Game		26A
+B	All Other Offenses	Conflict of Interest		90Z
+A or B	Destruction-Damage-Vandalism of Property or All Other Offenses	Conservation (Environment or Ecology) Laws		290 or 90Z
+A or B	Classify to underlying offense	Conspiracy to Commit	Chapter 9A.28 RCW	Depends on circumstances
+B	Liquor Law Violations	Consumes or Possesses Unauthorized Alcoholic Beverage on Transit or in Transit Station	9.91	90G
+B	All Other Offenses	Contempt of Court		90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game) or Human Trafficking Offenses (Involuntary Servitude)	Contract Fraud	9A.40; 9A.60	26A or 64B
+A or B	Human Trafficking Offenses (Commercial Sex Acts) or All Other Offenses (Other offenses may have been committed, e.g. Pornography-Obscene Material, Prostitution, or Liquor Law Violations)	Contributing to the Delinquency of a Minor	9A.40; 9A.44; 9A.88; 9.68A; 66.44	64A, other specific Group A offense, or 90Z of Group B (Depends on circumstances)
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional/reckless or Negligent Manslaughter if unintentional/negligent)	Controlled Substances Homicide	69.50.415	09A if intentional/reckless or 09B if unintentional/negligent
+A or B	Embezzlement or All Other Offenses	Conversion		270 or 90Z
+B	All Other Offenses (Other offenses may have been committed, e.g., Bribery or False Statement)	Corrupt Conduct by Juror		90Z (Depends on circumstances)
+A	Counterfeiting-Forgery	Counterfeiting	9.16	250
+A	Fraud Offenses (Credit Card Fraud)	Credit Card Fraud	9A.56	26B
+A	Fraud Offenses (Credit Card Fraud)	Credit, Payment Cards - Unlawful Factoring of Transactions	9A.56.290	26B
+A or B	Classify to underlying offense	Criminal Attempt	9A.28.020	Depends on circumstances
+A or B	Classify to underlying offense	Criminal Conspiracy	9A.28.040	Depends on circumstances
+B	All Other Offenses	Criminal Defamation		90Z
+A	Assault Offenses (Intimidation)	Criminal Gang Intimidation	9A.46	13C
+A	Fraud Offenses (Impersonation)	Criminal Impersonation	9A.60	26C
+B	All Other Offenses	Criminal Libel		90Z
+B	All Other Offenses	Criminal Mischief (formerly Riot)	9A.84	90Z
+B	Family Offenses-Nonviolent	Criminal Mistreatment	9A.42	90F
+A or B	Classify to applicable offense, e.g., Fraud, Gambling, Stolen Property, or All Other Offenses	Criminal Profiteering Act	9A.82	Depends on circumstances
+B	All Other Offenses	Criminal Slander		90Z
+A	Destruction-Damage-Vandalism of Property	Criminal Street Gang Tagging	9A.48	290
+A or B	Classify to underlying offense	Criminal Solicitation	9A.28.030	Depends on circumstances
+B	Trespassing	Criminal Trespass	9A.52	90J
+B	Trespassing	Criminal Trespass Against Children	9A.44	90J
+A	Animal Cruelty	Cruelty to Animals	16.52	720
+B	Family Offenses-Nonviolent or All Other Offenses	Cruelty to Children, Nonviolent	9A.42	90F or 90Z
+A	Assault Offenses (Aggravated Assault, Simple Assault, or Intimidation)	Cruelty to Children, Violent	9A.36	13A, 13B, or 13C
+B	Curfew-Loitering-Vagrancy Violations	Curfew Violations		90B
+A	Assault Offenses (Aggravated Assault, Simple Assault, or Intimidation)	Custodial Assault	9A.36	13A, 13B, or 13C
+A	Kidnapping-Abduction	Custodial Interference	9A.40	100
+B	All Other Offenses	Custodial Sexual Misconduct	9A.44	90Z
+A	Assault Offenses (Intimidation)	Cyber Harassment	9A.90.120	13C
+A	Assault Offenses (Intimidation)	Cyberstalking	9.61 now 9A.90.120	13C
+A	Fraud Offenses (Hacking/Computer Invasion)	Cybercrime Act, Washington	9A.90	26G
+A	Destruction-Damage-Vandalism of Property	Damage Property	9A.48	290
+B	All Other Offenses	Dangerous Dog Violations	16.08	90Z
+A	Counterfeiting-Forgery	Death with Dignity Act - Alter or Forge Request for Medication or Destroy Rescission of Request	70.245.200(1)	250
+A	Assault Offenses (Intimidation)	Death with Dignity Act - Coerce or Exert Undue Influence on Patient to Request Medication or Destroy Rescission of Request	70.245.200(2)	13C
+A	Fraud Offenses or Human Trafficking Offenses	Deception		26A, 26B, 26C, 26D, 26E, 64A, or 64B
+A	Destruction-Damage-Vandalism of Property	Defacing a State Monument	9A.48	290
+B	All Other Offenses	Defamation, Criminal		90Z
+A	All Other Larceny	Defrauding a Public Utility	9A.61	23H
+A	Pornography-Obscene Material	Depictions of Minor Engaged in Sexually Explicit Conduct	9.68A	370
+	Non-Reportable	Desecrating the Flag	9.86	
+B	Family Offenses-Nonviolent	Desertion of Dependent Person	9A.42	90F
+B	All Other Offenses	Destroying Evidence	9A.72	90Z
+A	Destruction-Damage-Vandalism of Property	Destroys, Defaces, or Damages Property on Transit or in Transit Station	9.91	290
+A	Human Trafficking Offenses or Kidnapping-Abduction	Detention, Forcible	9A.40	64A, 64B, or 100
+A	Human Trafficking Offenses or Kidnapping-Abduction	Detention, Unlawful	9A.40	64A, 64B, or 100
+A	Gambling Offenses (Betting-Wagering)	Dice Game, Unlawful	9.46	39A
+B	All Other Offenses (May have additional offenses such as Assault)	Disarming a Law Enforcement /Corrections Officer	9A.76	90Z
+A	Pornography-Obscene Material	Disclosing Intimate Images	9A.86	370
+B	All Other Offenses	Disinterment, Unlawful	68.50	90Z
+B	Disorderly Conduct	Disobey School Personnel or Refusing to Leave Public Property	28A.635	90C
+B	Disorderly Conduct	Disorderly Conduct	9A.84	90C
+B	Disorderly Conduct	Disturbing School, School Activities, or Meetings	28A.635	90C
+B	Disorderly Conduct	Disturbing the Peace	9A.84	90C
+A	Animal Cruelty	Dog Guide or Service Animal; Search and Rescue Dog, Interfering with	9.91	720
+B	All Other Offenses	Dogs, Owning Marauding, Dangerous	16.08	90Z
+A	Viol No Contact/Protection Order (WA only)	Domestic Violence No Contact Order	10.99	500
+A	Viol No Contact/Protection Order (WA only)	Domestic Violence Protection Order	26.50	500
+A	Assault Offenses (Aggravated Assault)	Drive-by Shooting	9A.36	13A
+B	Driving Under the Influence	Driving Under the Influence (DUI)	46.61	90D
+B	Driving Under the Influence	Driving While Intoxicated (DWI)	46.61	90D
+A	Drug-Narcotic Offenses (Drug Equipment Violations)	Drug Equipment Violations	69.50	35B
+A	Drug-Narcotic Offenses	Drug Offenses	69.50	35A
+A	Drug-Narcotic Offenses (Drug Equipment Violations)	Drug Paraphernalia Offenses	69.50	35B
+A or B	If used as a lab = Drug Equipment Violations (35B); otherwise, reportable only if an arrest as a Group B offense (90C or 90Z)	Drugs - Use Building for	69.53.010	35B, 90C, or 90Z
+B	Drunkenness	Drunk		90E
+B	All Other Offenses	Eavesdropping	9.73	90Z
+B	All Other Offenses	Ecology Law Violations		90Z
+B	All Other Offenses	Election Law Violations	29A.84	90Z
+A	Fraud Offenses (Hacking/Computer Invasion)	Electronic Data Service Interference	9A.90.060	26G
+A	Fraud Offenses (Hacking/Computer Invasion)	Electronic Data Tampering	9A.90.080; 9A.90.090	26G
+A	Fraud Offenses (Hacking/Computer Invasion)	Electronic Data Theft	9A.90.100	26G
+A	Embezzlement	Embezzlement		270
+B	Family Offenses-Nonviolent	Endangerment with a Controlled Substance	9A.42	90F
+B	All Other Offenses	Endangerment, Reckless	9A.36	90Z
+B	All Other Offenses	Engages in Conduct Inconsistent with Use/Purpose of Transit	9.91	90Z
+A	Burglary-Breaking & Entering	Entry, Forcible	9A.52	220
+A	Burglary-Breaking & Entering	Entry, Nonforcible (Without Permission)	9A.52	220
+A	Burglary-Breaking & Entering	Entry, Unlawful	9A.52	220
+B	All Other Offenses	Environment Law Violations		90Z
+A	Drug-Narcotic Offenses (Drug Equipment Violations)	Equipment, Drug	69.50	35B
+A	Gambling Offenses (Gambling Equipment Violations)	Equipment, Gambling	9.46	39C
+B	All Other Offenses	Escape - Sexually Violent Predator	9A.76	90Z
+B	All Other Offenses	Escape (Flight)	9A.76	90Z
+B	All Other Offenses (Other offenses may have been committed, e.g., Burglary or Larceny-Theft)	Espionage		90Z
+A	Weapon Law Violations or Classify to applicable offense, e.g., Homicide Offenses, Assault Offenses, or Destruction-Damage-Vandalism of Property	Explosives Offenses	70.74	520 or Depends on circumstances
+A	Human Trafficking Offenses or Extortion/Blackmail	Extortion	9A.40; 9A.56	64A, 64B, or 210
+B	All Other Offenses	Extreme Risk Protection Order Violation - False Petition	7.94.120(1)	90Z
+A	Viol No Contact/Protection Order (WA only)	Extreme Risk Protection Order Violation - Respondent Violation	7.94.120(2)	500
+A or B	Classify to underlying offense	Facilitation of		Depends on circumstances
+B	All Other Offenses	Fail to Disperse	9A.84	90Z
+B	Curfew-Loitering-Vagrancy Violations	Fail to Obey Governor's State of Emergency Order	43.06.220	90B
+B	All Other Offenses	Fail to Report Violent Offense Against Child	9.69	90Z
+B	All Other Offenses	Failing to Register as Sex Offender	9A.44	90Z
+B	All Other Offenses	Failing to Summon Assistance	9A.36	90Z
+B	All Other Offenses	Failure to Appear		90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	False Academic Credentials (Fraud)	9A.60	26A
+B	All Other Offenses	False Arrest	9A.80	90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	False Certification (Fraud)	9A.60	26A
+B	All Other Offenses	False Citizenship		90Z
+B	All Other Offenses	False Fire Alarm	9A.84	90Z
+B	All Other Offenses	False or Misleading Statement to Public Servant	9A.76	90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game) or Human Trafficking Offenses	False Pretenses		26A, 64A, or 64B
+A or B	Fraud Offenses (for furtherance of criminal activity) or All Other Offenses (lying or misrepresenting)	False Report or Statement	9A.84	26A, 26C, 26D, or 90Z
+B	All Other Offenses	False Swearing	9A.72	90Z
+A	Fraud Offenses (Welfare Fraud)	False Verification for Welfare	74.08	26D
+A	Fraud Offenses (Impersonation)	Falsely Claims to be a Transit Operator or Other Transit Employee	9.91	26C
+B	Family Offenses-Nonviolent	Family Offenses, Nonviolent		90F
+A	Classify to applicable offense, e.g., Assault, Homicide, or Sex Offense	Family Offenses, Violent		Depends on circumstances
+A	Counterfeiting-Forgery or Stolen Property Offenses	Financial Fraud - Unlawful Possession, Production of Instruments of	9A.56	250 or 280
+A	Weapon Law Violations (Other offenses may have been committed, e.g., Aggravated Assault, Robbery, Disorderly Conduct)	Firearms Violations	9.41	520
+A	Weapon Law Violations	Fireworks Violations	70.77	520
+B	All Other Offenses	Fish and Game Law Violations	77.15	90Z
+B	All Other Offenses	Flight to Avoid Confinement, Custody, Giving Testimony, or Prosecution		90Z
+A	Sex Offenses (Fondling)	Fondling	9A.44	11D
+A	Human Trafficking Offenses or Kidnapping-Abduction	Forcible Detention	9A.40	64A, 64B, or 100
+A	Burglary-Breaking & Entering	Forcible Entry	9A.52	220
+A	Counterfeiting-Forgery	Forgery	9A.60	250
+A	Fraud Offenses or Human Trafficking Offenses	Fraud	9A.60; 9A.40	26A, 26B, 26C, 26D, 26E, 26F, 26G, 64A, or 64B
+A	Fraud Offenses (Credit Card-Automated Teller Machine Fraud)	Fraud, Automatic Teller Machine (ATM)	9A.56	26B
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game) or Human Trafficking (Involuntary Servitude)	Fraud, Contract	9A.60; 9A.40	26A or 64B
+A	Fraud Offenses (Credit Card-Automated Teller Machine Fraud)	Fraud, Credit Card	9A.56	26B
+A	Fraud Offenses (Hacking/Computer Invasion)	Fraud, Hacking/Computer Invasion	9A.52	26G
+A	Fraud Offenses (Identity Theft)	Fraud, Identity Theft	9.35; 9A.58	26F
+A	Fraud Offenses (Impersonation)	Fraud, Impersonation	9A.60	26C
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Fraud, Mail		26A
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Fraud, Procurement		26A
+A	Fraud Offenses (Wire Fraud)	Fraud, Telephone		26E
+A	Fraud Offenses (Welfare Fraud)	Fraud, Welfare	74.08	26D
+A	Fraud Offenses (Wire Fraud)	Fraud, Wire		26E
+B	Bad Checks	Fraudulent Checks	9A.56	90A
+A	Prostitution Offenses (Purchasing Prostitution) or Human Trafficking (Commercial Sex Acts)	Frequenting a House of Prostitution	9A.88; 9A.40	40C or 64A
+B	All Other Offenses	Fugitive		90Z
+A	Gambling Offenses	Gambling	9.46; 9.47	39A, 39B, 39C, or 39D
+A	Gambling Offenses (Gambling Equipment Violations)	Gambling Devices Offenses	9.46; 9.47	39C
+A	Gambling Offenses (Gambling Equipment Violations)	Gambling Equipment Offenses	9.46; 9.47	39C
+A	Gambling Offenses (Gambling Equipment Violations)	Gambling Goods, Possession of	9.46; 9.47	39C
+A	Gambling Offenses (Betting/Wagering)	Gambling on Transit or in Transit Station	9.91	39A
+A	Gambling Offenses (Gambling Equipment Violations)	Gambling Paraphernalia, Possession of	9.46; 9.47	39C
+A	Gambling Offenses (Operating-Promoting-Assisting Gambling or Gambling Equipment Violations)	Gambling, Bunco Steering	9.47	39B or 39C
+A	Gambling Offenses (Operating-Promoting-Assisting Gambling)	Gambling, Maintain a Bucket Shop (Fraudulent Brokerage Firm)	9.47	39B
+A	Gambling Offenses	Gaming Offenses	9.46; 9.47	39A, 39A, or 39C
+A	Assault Offenses (Intimidation)	Gang Intimidation, Criminal	9A.46	13C
+B	Curfew-Loitering-Vagrancy Violations	Governor's State of Emergency Order, Fail to Obey	43.06.220	90B
+A	Fraud Offenses (Hacking/Computer Invasion)	Hacking/Computer Invasion	9A.90	26G
+A or B	Assault Offenses (Intimidation) or All Other Offenses	Harassment	9A.46	13C or 90Z
+A or B	Assault Offenses (Intimidation) or All Other Offenses	Harassment - Telephone	9.61	13C or 90Z
+B	All Other Offenses	Harboring a Minor	13.32A	90Z
+A	Animal Cruelty	Harming a Police Dog	9A.76	720
+A	Classify to underlying offense, e.g., Arson, Assault, Murder, or Destruction-Damage-Vandalism of Property (Hate bias motivation is a data element of the underlying offense)	Hate Crime	9A.36	Depends on circumstances
+B	All Other Offenses	Health and Safety Laws		90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Health Care False Claims	48.80	26A
+A	Classify to applicable offense, e.g., Kidnapping-Abduction or Robbery	Hijacking-Air Piracy		Depends on circumstances
+A or B	Assault Offenses (Aggravated Assault) or Homicide Offenses (Murder & Nonnegligent Manslaughter or Negligent Manslaughter)	Hit and Run (Of Person)	46.52	13A, 09A, or 09B
+	Non-Reportable (Traffic)	Hit and Run (Of Property)	46.52	
+B	All Other Offenses	Hit and Run with Vessel (Injury)	79A.60	90Z
+A	Robbery	Home Invasion		120
+A	Homicide Offenses (Murder & Nonnegligent Manslaughter or Negligent Manslaughter)	Homicide		09A or 09B
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter)	Homicide by Abuse	9A.32.055	09A
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional/reckless or Negligent Manslaughter if unintentional/negligent)	Homicide by Controlled Substances	69.50.415	09A if intentional/reckless or 09B if unintentional/negligent
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional or Negligent Homicide if associated with DUI, Distracted Driving, or Reckless Driving)	Homicide by Watercraft	79A.60.050	09A if intentional; 09B if it involved DUI, Distracted Driving, or Reckless Driving
+A	Reportable but not a crime	Homicide, Justifiable	9A.16.040	09C
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional or Negligent Homicide if associated with DUI, Distracted Driving, or Reckless Driving)	Homicide, Vehicular	9A.32; 10.95; 46.61	09A if intentional; 09B if it involved DUI, Distracted Driving, or Reckless Driving
+A	Kidnapping-Abduction	Hostage-Taking	9.94; 9A.40	100
+A	Prostitution Offenses (Purchasing Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	House of Prostitution, Frequenting a	9A.88; 9A.40	40C or 64A
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	House of Prostitution, Operating a	9A.88; 9A.40	40B or 64A
+B	All Other Offenses	Human Remains Violations (Notification of Coroner; Remove/Conceal Body; Dissection; Holding Body for Debt; Disposal of Remains; Disturb, Remove, Sale of Remains; Cremation)	68.50	90Z
+A or B	Human Trafficking Offenses, Prostitution Offenses, Pornography-Obscene Material, or All Other Offenses	Human Trafficking	9A.40; 9A.88; 9.68, 9.68A	64A, 64B, 40A, 40B, 40C, 370, or 90Z
+B	Liquor Law Violations	Hunting While Intoxicated	77.15	90G
+A	Fraud Offenses (Identity Theft)	Identification Documents, Possess, Read, or Capture Another Person's Identification Information	9A.58.020	26F
+A	Fraud Offenses (Identity Theft)	Identity Theft	9.35; 9A.58	26F
+A or B	Human Trafficking Offenses or All Other Offenses	Immigration Law Violations (Illegal Alien Entry, False Citizenship, Smuggling Alien, etc.)		64A, 64B, or 90Z
+A	Fraud Offenses (Impersonation) or Human Trafficking	Impersonation, Criminal	9A.60; 9A.40	26C, 64A, or 64B
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Improperly Obtaining Financial Information	9.35	26A
+A	Weapon Law Violations or Classify to applicable offense, e.g., Homicide Offenses, Assault Offenses, or Destruction-Damage-Vandalism of Property	Incendiary Device Offenses	9.40	520 or Depends on circumstances
+A	Sex Offenses-Nonforcible (Incest)	Incest	9A.64	36A
+B	Disorderly Conduct	Indecent Exposure	9A.88	90C
+A	Sex Offenses (Fondling)	Indecent Liberties	9A.44.100	11D
+A	Gambling Offenses (Sports Tampering)	Influencing Outcome of Sporting Event	9A.82	39D
+B	Bad Checks	Insufficient Funds, Checks	9A.56	90A
+A	Aggravated Assault	Intentional Transmission of HIV	70.24.027	13A
+A	Animal Cruelty	Interfering with Dog Guide, Service Animal, or Search and Rescue Dog	9.91	720
+A	Assault Offenses (Aggravated Assault, Simple Assault, or Intimidation)	Interference with School by Force or Violence	28A.635	13A, 13B, or 13C
+B	All Other Offenses	Interference with the Reporting of Domestic Violence	9A.36	90Z
+A	Pornography-Obscene Material	Intimate Images, Disclosing	9A.86	370
+A	Assault Offenses (Intimidation)	Intimidating Judge/Juror/Witness	9A.72	13C
+A	Assault Offenses (Intimidation)	Intimidating Public Servant	9A.76	13C
+A	Assault Offenses (Intimidation)	Intimidating School Administrator, Teacher, Classified Employee, or Student	28A.635	13C
+A	Assault Offenses (Intimidation)	Intimidation	9A.36	13C
+A	Assault Offenses: if in person, Aggravated Assault; if not in person, Intimidation	Intimidation or Harassment with an Explosive	70.74.275	13A or 13C
+B	Drunkenness	Intoxication, Public		90E
+B	All Other Offenses	Introducing Contraband	9A.76	90Z
+A	Fraud Offenses (Hacking/Computer Invasion)	Invasion of Computer/Hacking	9A.90	26G
+B	All Other Offenses	Invasion of Privacy	9.73	90Z
+A	Homicide Offenses (Negligent Manslaughter)	Involuntary Manslaughter		09B
+A	Human Trafficking (Involuntary Servitude)	Involuntary Servitude, Coercion of	9A.40	64B
+A	Motor Vehicle Theft	Joyriding	9A.56	240
+A	Assault Offenses (Intimidation)	Judge, Intimidating	9A.72	13C
+A	Assault Offenses (Intimidation)	Juror, Intimidating	9A.72	13C
+B	All Other Offenses (Other offenses may have been committed, e.g., Bribery, Extortion-Blackmail, or Assault-Intimidation)	Jury Tampering	9A.72	90Z
+A	Reportable but not a crime	Justifiable Homicide	9A.16.040	09C
+A	Bribery	Kickback	9A.68; 9A.72	510
+A	Human Trafficking Offenses or Kidnapping-Abduction	Kidnapping	9A.40	64A, 64B, or 100
+A	Kidnapping-Abduction	Kidnapping, Parental	9A.40	100
+A	Homicide Offenses (Murder & Nonnegligent Manslaughter)	Killing		09A
+A	Larceny-Theft Offenses	Larceny	9A.56	23A-H
+A or B	Assault Offenses or All Other Offenses	Laser, Unlawful Discharge	9A.49	13A or 90Z
+	Classify to applicable offense	Law Enforcement or Corrections Officer Engaged in Criminal Conduct	9A.76	Depends on circumstances
+	Classify to applicable offense	Leading Organized Crime	9A.82	Depends on circumstances
+B	All Other Offenses	Leaving a Child in the Care of a Sex Offender	9A.42	90Z
+A	Drug-Narcotic Offenses	Legend Drug - Prescription Violations	69.41	35A or 35B
+B	All Other Offenses	Libel, Criminal		90Z
+B	Liquor Law Violations	Liquor Law Violations	66.20; 66.28; 66.44	90G
+B	All Other Offenses	Littering	46.61; 70.93	90Z
+B	All Other Offenses	Litters, Dumps, or Discards on Transit or in Transit Station	9.91	90Z
+B	Curfew-Loitering-Vagrancy Violations	Loitering		90B
+A	Burglary or Larceny-Theft (Depends on circumstances - classify to applicable offense)	Looting	9A.52; 9A.56	Depends on circumstances
+A	Gambling Offenses	Lottery, Unlawful	67.70	39A or 39B
+B	Disorderly Conduct	Loud, Raucous, Unruly, Harmful, or Harassing Behavior on Transit or in Transit Station	9.91	90C
+A	Human Trafficking Offenses or Kidnapping-Abduction	Luring	9A.40	64A, 64B, or 100
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Mail Fraud		26A
+A	Larceny-Theft Offenses (Classify to applicable offense)	Mail Theft	9A.56	23A, 23B, 23D, 23F, or 23H
+B	All Other Offenses	Making False Statement to Public Servant	9A.76	90Z
+B	All Other Offenses	Making or Having Burglar Tools	9A.52	90Z
+B	All Other Offenses	Making or Possessing Motor Vehicle Theft Tools	9A.56	90Z
+A	With intent to injure: Aggravated Assault; with intent to destroy: Destruction-Damage-Vandalism of Property; if victim dies, Murder/Non-Negligent Manslaughter	Malicious Explosion of a Substance	70.74.280	13A, 290, or 09A
+A	Classify to underlying offense (Malicious Harassment equates to hate bias motivation and is a data element of the underlying offense)	Malicious Harassment	9A.36	Depends on circumstances
+A	Destruction-Damage-Vandalism of Property	Malicious Mischief	9A.48	290
+A	With intent to injure: Aggravated Assault; with intent to destroy: Destruction-Damage-Vandalism of Property	Malicious Placement of an Explosive	70.74.270	13A or 290
+A	Intimidation	Malicious Placement of Imitation Explosive Device	70.74.272	13C
+B	All Other Offenses	Malicious Prosecution	9.62	90Z
+B	All Other Offenses	Mandatory Release Violation		90Z
+A	Homicide Offenses (Negligent Manslaughter)	Manslaughter, Negligent (2nd Degree)	9A.32.070	09B
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter)	Manslaughter, Non-Negligent		09A
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter)	Manslaughter, Recklessly Causes Death of Another Person or Intentionally Kills Unborn Child (1st Degree)	9A.32.060	09A
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional or Negligent Homicide if associated with DUI, Distracted Driving, or Reckless Driving)	Manslaughter, Vehicular	9A.32; 10.95; 46.61	09A if intentional; 09B if it involved DUI, Distracted Driving, or Reckless Driving
+B	All Other Offenses	Military Law Violations (AWOL, Desertion, etc.)	38.38	90Z
+A	Assault Offenses (Simple Assault or Intimidation) or Human Trafficking Offenses	Minor Assault	9A.36, 9A.40	13B, 13C, 64A, or 64B
+A	Embezzlement	Misappropriation	42.20	270
+B	All Other Offenses	Misconduct by an Official	9A.80	90Z
+	Non-Reportable	Missing Person		
+A or B	Human Trafficking Offenses, Family Offenses-Nonviolent, or All Other Offenses	Mistreatment, Criminal	9A.40, 9A.42	64A, 64B, 90F, or 90Z
+A	Human Trafficking (Commercial Sex Acts) or Sex Offenses (Fondling)	Molesting, Child	9A.40, 9A.44	64A or 11D
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Money Laundering	9A.83	26A
+B	All Other Offenses	Monopoly or Restraint of Trade	24.34	90Z
+B	Liquor Law Violations	Moonshining	66.20, 66,28, 66.44	90G
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Mortgage Fraud	19.144	26A
+A	Motor Vehicle Theft	Motor Vehicle Theft	9A.56	240
+B	All Other Offenses	Motor Vehicle Theft Tools, Making or Possessing	9A.56	90Z
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter)	Murder	9A.32; 10.95.020	09A
+A	Drug-Narcotic Offenses	Narcotic Offenses	69.50	35A
+B	Family Offenses-Nonviolent	Neglect of Family	26.20; 9A.42	90F
+A	Homicide Offenses (Negligent Manslaughter)	Negligent Manslaughter	9A.32	09B
+B	Family Offenses-Nonviolent or All Other Offenses (if treated as Contempt of Court)	Non-Payment of Alimony		90F or 90Z
+B	Family Offenses-Non-Violent	Non-Support	26.20	90F
+A	Gambling Offenses (Betting-Wagering or Operating-Promoting-Assisting Gambling)	Numbers	67.70	39A or 39B
+B	All Other Offenses	Obscene Communication		90Z
+B	Disorderly Conduct	Obscene Language, Use of		90C
+A	Pornography-Obscene Material	Obscene Material	9.68	370
+B	All Other Offenses	Obscene Telephone Call		90Z
+B	All Other Offenses	Obscuring the Identity of a Machine	9A.56	90Z
+B	All Other Offenses	Obstructing Criminal Investigation		90Z
+B	All Other Offenses	Obstructing Justice	9.27	90Z
+B	All Other Offenses	Obstructing Law Enforcement Officer	9A.76	90Z
+B	Disorderly Conduct	Obstructs or Impedes Transit Vehicles or Transit Passenger Traffic	9.91	90C
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Obtaining a Signature by Deception or Duress	9A.60	26A
+B	All Other Offenses	Official Misconduct	9A.80	90Z
+B	DUI	Operating a Boat While Under the Influence	79A.60	90D
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Operating a House of Prostitution	9A.88; 9A.40	40B or 64A
+A	Larceny-Theft Offenses (Shoplifting)	Organized Retail Theft	9A.56	23C
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Pandering	9A.88; 9A.40	40B or 64A
+A	Drug-Narcotic Offenses (Drug Equipment Violations)	Paraphernalia Offenses, Drug	69.50	35B
+A	Gambling Offenses (Gambling Equipment Violations)	Paraphernalia Offenses, Gambling	9.46	39C
+A	Kidnapping-Abduction	Parental Kidnapping	9A.40	100
+B	All Other Offenses	Parole Violation		90Z
+B	Bad Checks	Passing Bad Checks	9A.56	90A
+A	Prostitution Offenses (Purchasing Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Patronizing a House of Prostitution	9A.88; 9A.40	40C or 64A
+A	Prostitution Offenses (Purchasing Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Patronizing a Prostitute	9A.88; 9A.40	40C or 64A
+B	Peeping Tom	Peeping Tom	9A.44	90H
+B	All Other Offenses (Other offenses may have been committed, e.g., Bribery.)	Perjury	9A.72	90Z
+B	All Other Offenses (Other offenses may have been committed, e.g., Bribery, Extortion-Blackmail, or Intimidation)	Perjury, Subornation of	9A.72	90Z
+A	Human Trafficking Offenses (Commercial Sex Acts)	Permit Commercial Sexual Abuse of a Minor	9.68A; 9A.40	64A
+B	DUI	Physical Control of a Vehicle While Under the Influence	46.61	90D
+A	Larceny-Theft Offenses (Pocket-picking)	Pickpocket	9A.56	23A
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking (Commercial Sex Acts)	Pimping	9A.88; 9A.40	40B or 64A
+B	Disorderly Conduct	Plays Radio, Recorder, or Other Sound-Producing Equipment Not Limited to Individual Listener on Transit or in Transit Station	9.91	90C
+A	Larceny-Theft Offenses (Pocket-picking)	Pocket-Picking	9A.56	23A
+B	All Other Offenses	Polygamy	9A.64	90Z
+A	Pornography-Obscene Material or Human Trafficking Offenses (Commercial Sex Acts)	Pornography	9.68; 9A.40	370 or 64A
+A	Fraud Offenses (False Pretenses - Swindle - Confidence Game)	Possesses or Tenders Unissued Transit Transfer or Fare Media	9.91	26A
+A	Fraud Offenses (Identity Theft)	Possessing, Reading, or Capturing Information on Another Identification Document	9A.58	26F
+A	Identity Theft	Possession of Another's Identification	9A.58	26F
+B	All Other Offenses	Possession of Burglary Tools	9A.52	90Z
+A	Drug-Narcotic Offenses (Drug Equipment Violations)	Possession of Drug Equipment	69.50	35B
+A	Gambling Offenses (Gambling Equipment Violations)	Possession of Gambling Equipment	9.46	39C
+A	Weapon Law Violations	Possession of Incendiary Device	9.40	520
+A	Weapon Law Violations	Possession of Machine Gun	9.41	520
+A	Stolen Property Offenses	Possession of Stolen Firearm	9A.56	280
+A	Stolen Property Offenses	Possession of Stolen Property	9A.56	280
+A	Stolen Property Offenses	Possession of Stolen Vehicle	9A.56	280
+A or B	Drug-Narcotic Offenses or All Other Offenses	Precursor Drug Violations	69.43	35A or 90Z
+B	All Other Offenses	Privacy, Invasion of	9.73	90Z
+B	All Other Offenses	Probation Violation		90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Procurement Fraud		26A
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Procuring for Prostitution	9A.88; 9A.40	40B or 64A
+B	Disorderly Conduct	Profanity		90C
+B	All Other Offenses	Promoting a Suicide Attempt	9A.36	90Z
+A	Human Trafficking Offenses (Commercial Sex Acts)	Promoting Commercial Sexual Abuse of a Minor	9.68A; 9A.40	64A
+A	Human Trafficking Offenses (Commercial Sex Acts)	Promoting Travel for Commercial Sexual Abuse of a Minor	9.68A; 9A.40	64A
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Promoting Travel for Prostitution	9A.88; 9A.40	40B or 64A
+A	Destruction-Damage-Vandalism of Property	Property Damage or Destruction	9A.48	290
+A	Prostitution Offenses or Human Trafficking Offenses (Commercial Sex Acts)	Prostitution	9A.88; 9A.40	40A or 64A
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Prostitution, Soliciting for	9A.88; 9A.40	40B or 64A
+A	Prostitution Offenses (Assisting or Promoting Prostitution) or Human Trafficking Offenses (Commercial Sex Acts)	Prostitution, Transporting Persons for	9A.88; 9A.40	40B or 64A
+A	Fraud Offenses (Welfare Fraud)	Public Assistance - False Declaration, Fraud, or Theft	74.08	26D
+B	Drunkenness	Public Intoxication		90E
+B	Disorderly Conduct	Public Nuisance	9A.84	90C
+A	Larceny-Theft Offenses (Purse-snatching)	Purse-Snatching	9A.56	23B
+B	All Other Offenses	Quarantine, Violation of		90Z
+A or B	Classify to underlying offense, e.g., Arson, Aggravated Assault, or Extortion-Blackmail; Racketeering	Racketeering Influenced and Corrupt Organizations (RICO)	9A.82	Depends on circumstances
+A	Sex Offenses (Classify to appropriate sex offense, e.g., Rape, Sodomy, or Sexual Assault With An Object)	Rape	9A.44	11A, 11B, or 11C
+A	Sex Offenses (Classify to appropriate sex offense, e.g., Rape, Sodomy, or Sexual Assault With An Object)	Rape of a Child	9A.44	11A, 11B, or 11C
+A	Sex Offenses (Sexual Assault With An Object)	Rape With An Object	9A.44	11C
+A	Sex Offenses (Classify to appropriate sex offense, e.g., Rape, Sodomy, or Sexual Assault With An Object) or Sex Offenses-Nonforcible (Statutory Rape)	Rape, Statutory	9A.44; 9A.64	11A, 11B, 11C, or 36B
+A	Stolen Property Offenses	Receiving Stolen Property	9A.56	280
+B	All Other Offenses	Reckless Burning	9A.48	90Z
+B	All Other Offenses	Reckless Endangerment	9A.36	90Z
+A	Homicide Offenses (Negligent Manslaughter)	Reckless Manslaughter (Non-Vehicular)		09B
+B	All Other Offenses	Reckless Operation of Aircraft		90Z
+B	All Other Offenses	Refusing to Summon Aid		90Z
+B	All Other Offenses	Refusing to Summon Aid for a Peace Officer	9A.76	90Z
+B	All Other Offenses	Release Violation, Conditional		90Z
+B	All Other Offenses	Release Violation, Mandatory		90Z
+B	All Other Offenses	Rendering Criminal Assistance	9A.76	90Z
+A	Bribery	Requesting, Receiving, or Granting Unlawful Compensation	9A.68	510
+A	Assault Offenses (Aggravated Assault or Simple Assault)	Resisting Arrest	9A.76	13A or 13B
+A	Assault Offenses (Aggravated Assault or Simple Assault)	Resisting Officer	9A.76	13A or 13B
+A	Kidnapping-Abduction or Human Trafficking Offenses	Restraint, Unlawful	9A.40	100, 64A, or 64B
+B	All Other Offenses	Revenue Law Violations		90Z
+B	Disorderly Conduct (Other offenses may have been committed, e.g., Arson or Destruction-Damage-Vandalism of Property)	Riot (See Criminal Mischief)	9A.84	90C
+A	Robbery	Robbery	9A.56	120
+	Non-Reportable	Runaway		
+B	All Other Offenses (Other offenses may have been committed, e.g., Arson or Destruction-Damage-Vandalism of Property)	Sabotage	9.05	90Z
+B	All Other Offenses	Sanitation Law Violations		90Z
+B	All Other Offenses	Scalping, Ticket(s)		90Z
+A	Fraud Offenses (Credit Card Fraud)	Scanning Device to Access, Obtain, Store Information on Payment Card - Unlawful Use	9A.56.290	26B
+A	Animal Cruelty	Search and Rescue Dog, Interfering with	9.91	720
+B	All Other Offenses	Sedition (Agitating)	38.38	90Z
+A	Sex Offenses (Rape, Sodomy, Sexual Assault With An Object, or Fondling)	Sex Offenses, Forcible	9A.44	11A, 11B, 11C, or 11D
+A	Sex Offenses-Nonforcible (Incest or Statutory Rape)	Sex Offenses, Nonforcible	9A.44; 9A.64	36A or 36B
+A or B	Human Trafficking Offenses (Commercial Sex Acts), Prostitution Offenses, Pornography-Obscene Material, or All Other Offenses	Sex, Commercialized	9A.40; 9A.88; 9.68; 9.68A	64A, 40A, 40B, 40C, 370, or 90Z
+B	All Other Offenses	Sex/Kidnap Offender Registration, Fail to Register	9A.44	90Z
+A	Human Trafficking Offenses (Commercial Sex Acts)	Sexual Abuse of a Minor, Permitting, Promoting, or Promoting Travel for Commercial Sexual Abuse	9.68A; 9A.40	64A
+A	Viol No Contact/Protection Order (WA only)	Sexual Assault Protection Order, Violation of	7.90; 26.50	500
+A	Sex Offenses (Sexual Assault With An Object)	Sexual Assault With An Object	9A.44	11C
+A	Animal Cruelty	Sexual Conduct or Contact with Animal (Animal Cruelty) or Aids, Permits, Photographs, or Films	16.52	720
+A	Pornography/Obscene Material or Human Trafficking Offenses (Commercial Sex Acts)	Sexual Exploitation of a Minor	9.68A, 9A.40	370 or 64A
+A	Statutory Rape	Sexual Misconduct with a Minor 1st Degree	9A.44.093	36B
+A	Fondling	Sexual Misconduct with a Minor 2nd Degree	9A.44.096	11D
+B	All Other Offenses	Sexual Misconduct, Custodial	9A.44	90Z
+B	All Other Offenses	Sexually Violating Human Remains	9A.44	90Z
+B	All Other Offenses	Sexually Violent Predator Escape	9A.76	90Z
+A	Larceny-Theft Offenses (Shoplifting)	Shoplifting	9A.56	23C
+A	Assault Offenses (Simple Assault)	Simple Assault	9A.36	13B
+B	All Other Offenses	Skates or Rides a Coaster, Skateboard, Toy Vehicle, or Similar Device on Transit or in Transit Station	9.91	90Z
+B	All Other Offenses	Slander, Criminal		90Z
+B	Disorderly Conduct	Smokes or Carries Lighted Pipe, Cigar, or Cigarette on Transit or at Transit Station	9.91	90C
+A or B	Human Trafficking Offenses or All Other Offenses	Smuggling, Alien		64A, 64B, or 90Z
+A or B	All Other Offenses (90Z) or other offenses may have been committed, e.g., Drug-Narcotic Offenses	Smuggling, Contraband		Depends on circumstances
+A	Sex Offenses (Sodomy)	Sodomy	9A.44	11B
+A or B	Classify to applicable offense	Solicitation to Commit	Chapter 9A.28 RCW	Depends on circumstances
+B	Disorderly Conduct	Spits, Expectorates, Urinates, or Defecates Except in Appropriate Restroom Facility on Transit or in Transit Station	9.91	90C
+A	Fraud Offenses (Hacking/Computer Invasion)	Spoofing	9A.90.070	26G
+A	Assault Offenses (Intimidation)	Stalking	9A.46	13C
+A	Viol No Contact/Protection Order (WA only)	Stalking Protection Orders	7.92; 9A.46; 10.14; 26.50	500
+A	Destruction-Damage-Vandalism of Property	State Monument, Defacing	9A.48	290
+A	Stolen Property Offenses	Stolen Property-Buying, Receiving, or Possessing	9A.56	280
+A	Larceny-Theft Offenses (Theft of Motor Vehicle Parts or Accessories)	Stripping Motor Vehicle	9A.56	23G
+B	All Other Offenses (Other offenses may have been committed, e.g., Bribery, Extortion-Blackmail, or Intimidation)	Subornation of Perjury	9A.72	90Z
+B	All Other Offenses	Suicide, Promoting	9A.36	90Z
+	Non-Reportable	Suspicion		
+A	Fraud Offenses (False Pretenses, Swindle, Confidence Game) or Human Trafficking Offenses	Swindle		26A, 64A, or 64B
+A	Destruction-Damage-Vandalism of Property	Tagging and Graffiti, Criminal Street Gang	9A.48	290
+A	Motor Vehicle Theft	Taking of Motor Vehicle without Permission	9A.56	240
+B	All Other Offenses	Tampering with Jury, Physical Evidence, or Witness	9A.72	90Z
+B	All Other Offenses	Tax Law Violations	Title 82	90Z
+A	Assault Offenses (Intimidation)	Telephone Call, Threatening	9.61; 9A.36	13C
+A	Fraud Offenses (Wire Fraud)	Telephone Fraud		26E
+A or B	Assault Offenses (Intimidation) or All Other Offenses	Telephone Harassment	9.61; 9A.36	13C or 90Z
+A	Classify to applicable offense, e.g., Homicide Offenses, Assault Offenses, or Destruction-Damage-Vandalism of Property	Terrorism		Depends on circumstances
+A	Larceny-Theft Offenses	Theft	9A.56	23A, 23B, 23C, 23D, 23E, 23F or 23H
+A	Larceny-Theft Offenses (Theft From Building)	Theft From Building	9A.56	23D
+A	Larceny-Theft Offenses (Theft From Coin-Operated Machine or Device)	Theft From Coin-Operated Machine or Device	9A.56	23E
+A	Larceny-Theft Offenses (Theft From Motor Vehicle)	Theft From Motor Vehicle	9A.56	23F
+A	Motor Vehicle Theft	Theft of Motor Vehicle	9A.56	240
+A	Larceny-Theft Offenses (Theft of Motor Vehicle Parts or Accessories)	Theft of Motor Vehicle Parts or Accessories	9A.56	23G
+A	Larceny-Theft Offenses (All Other Larceny)	Theft of Subscription Services	9A.56	23H
+A	Larceny-Theft Offenses (All Other Larceny)	Theft of Vehicles or Equipment Other than Motor Vehicles	9A.56	23H
+A	Assault Offenses (Intimidation)	Threatening Behavior	9A.36	13C
+A	Assault Offenses (Intimidation)	Threatening Conduct	9A.36	13C
+A	Assault Offenses (Intimidation)	Threatening Gesture	9A.36	13C
+A	Assault Offenses (Intimidation)	Threatening Telephone Call	9.61; 9A.36	13C
+A	Assault Offenses (Intimidation)	Threatening Words or Statement	9A.36	13C
+A	Assault Offenses (Intimidation)	Threats	9A.36	13C
+A	Assault Offenses (Intimidation)	Threats Against the Governor or Family	9A.36	13C
+B	Disorderly Conduct	Throws an Object in a Transit Vehicle, at a Transit Facility, or at Any Person at a Transit Facility with Intent to do Harm	9.91	90C
+A	Bribery	Trading in Public Office or Special Influence	9A.68	510
+	Non-Reportable except for Driving Under the Influence (DUI) and Hit & Run of Person if unintentional; if intentional Hit & Run-Person, Vehicular Assault, or Vehicular Homicide, classify as appropriate Group A offense	Traffic Violations		90Z or Depends on circumstances (Most Traffic Violations are Non-Reportable)
+B	All Other Offenses	Trafficking Food Stamps	9.91	90Z
+A or B	Human Trafficking Offenses, Prostitution Offenses, Pornography-Obscene Material, or All Other Offenses	Trafficking Humans	9A.40; 9A.88; 9.68; 9.68A	64A, 64B, 40A, 40B, 40C, 370, or 90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Trafficking Insurance Claims	48.30A	26A
+A	Stolen Property Offenses	Trafficking Stolen Property	9A.82	280
+A	Weapon Law Violations	Transit Conduct Violation - Carries Flammable Liquid, Explosive, Acid, or Article/Material Likely to Cause Harm to Others	9.91	520
+B	Liquor Law Violations	Transit Conduct Violation - Consumes or Possesses Unauthorized Alcoholic Beverage	9.91	90G
+A	Destruction-Damage-Vandalism of Property	Transit Conduct Violation - Destroys, Defaces, or Damages Property	9.91	290
+B	All Other Offenses	Transit Conduct Violation - Engages in Conduct Inconsistent with Use/Purpose of Transit	9.91	90Z
+A	Fraud Offenses (Impersonation)	Transit Conduct Violation - Falsely Claims to be a Transit Operator or Other Transit Employee	9.91	26C
+A	Gambling Offenses (Betting/Wagering)	Transit Conduct Violation - Gambling	9.91	39A
+B	All Other Offenses	Transit Conduct Violation - Litters, Dumps, or Discards	9.91	90Z
+B	Disorderly Conduct	Transit Conduct Violation - Loud, Raucous, Unruly, Harmful, or Harassing Behavior	9.91	90C
+B	Disorderly Conduct	Transit Conduct Violation - Obstructs or Impedes Transit Vehicles or Passenger Traffic	9.91	90C
+B	Disorderly Conduct	Transit Conduct Violation - Plays Radio, Recorder, or Other Sound-Producing Equipment Not Limited to Individual Listener	9.91	90C
+A	Fraud Offenses (False Pretenses - Swindle - Confidence Game)	Transit Conduct Violation - Possesses or Tenders Unissued Transfer or Fare Media	9.91	26A
+B	All Other Offenses	Transit Conduct Violation - Skates or Rides a Coaster, Skateboard, Toy Vehicle, or Similar Device	9.91	90Z
+B	Disorderly Conduct	Transit Conduct Violation - Smokes or Carries Lighted Pipe, Cigar, or Cigarette	9.91	90C
+B	Disorderly Conduct	Transit Conduct Violation - Spits, Expectorates, Urinates, or Defecates Except in Appropriate Restroom Facility	9.91	90C
+B	Disorderly Conduct	Transit Conduct Violation - Throws an Object in a Transit Vehicle, at a Transit Facility, or at Any Person at a Transit Facility with Intent to do Harm	9.91	90C
+A	Gambling Offenses (Operating-Promoting-Assisting Gambling)	Transmitting Wagering Information	9.46; 9.47	39B
+A	Human Trafficking Offenses (Commercial Sex Acts) or Prostitution Offenses (Assisting or Promoting Prostitution)	Transporting Persons for Prostitution	9A.40; 9A.88	64A or 40B
+B	All Other Offenses (Other offenses may have been committed, e.g., Burglary or Larceny)	Treason	9.82	90Z
+B	All Other Offenses	Trespass Against Children, Criminal	9A.44	90Z
+B	All Other Offenses	Trespass of Personal Property	9A.52	90Z
+B	Trespass of Real Property	Trespass of Real Property	9A.52	90J
+A	Fraud Offenses (Hacking/Computer Invasion)	Trespass or Hacking Computer	9A.90	26G
+B	Trespass of Real Property	Trespass, Criminal	9A.52	90J
+A or B	Embezzlement (lawful access but the entrusted vehicle is misappropriated) or All Other Offenses (the unlawful taking of a vehicle for temporary use when prior authority has been granted or can be assumed, such as in family situations; a complaint is filed and an arrest made)	Unauthorized Use of a Motor Vehicle (Lawful Access)	9A.56	270 or 90Z
+A	Motor Vehicle Theft	Unauthorized Use of a Motor Vehicle (No Lawful Access)	9A.56	240
+A	Viol No Contact/Protection Order (WA only)	Uniform Parentage Act Restraining Order, Violation	26.26	500
+B	All Other Offenses	Unlawful Acts of Investment Advisor	21.20	90Z
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Unlawful Acts of Person Advising Another	21.20	26A
+B	Liquor Law Violations	Unlawful Acts with Identification or Certification Card to Obtain Alcohol	66.20	90G
+B	Curfew-Loitering-Vagrancy Violations	Unlawful Assembly	9A.84	90B
+A	Bribery	Unlawful Compensation - Receiving, Requesting, or Granting	9A.68	510
+A or B	Assault Offenses (Aggravated Assault) or All Other Offenses	Unlawful Discharge of a Laser	9A.49	13A or 90Z
+A	Burglary-Breaking & Entering	Unlawful Entry	9A.52	220
+A	Kidnapping-Abduction or Human Trafficking Offenses	Unlawful Imprisonment	9A.40	100, 64A, or 64B
+B	Bad Checks	Unlawful Issuance of Checks	9A.56	90A
+A	Fraud Offenses (False Pretenses-Swindle-Confidence Game)	Unlawful Offers, Sales, Purchases		26A
+A	Weapon Law Violations	Unlawful Possession of Firearm	9.41	520
+A	Embezzlement	Unlawful Purchases or Sales for Customer's Account	21.20	270
+A	Kidnapping-Abduction or Human Trafficking Offenses	Unlawful Restraint	9A.40	100, 64A, or 64B
+A	Weapon Law Violations	Unlicensed Weapon	9.41	520
+A	Weapon Law Violations	Unregistered Weapon	9.41	520
+A or B	If used as a lab = Drug Equipment Violations (35B); otherwise, reportable only if an arrest as a Group B offense (90C or 90Z)	Use Building for Drugs	69.53.010	35B, 90C, or 90Z
+B	Curfew-Loitering-Vagrancy Violations	Vagabondage		90B
+B	Curfew-Loitering-Vagrancy Violations	Vagrancy		90B
+A	Destruction-Damage-Vandalism of Property	Vandalism	9A.48	290
+A	Larceny Offenses (Theft from Motor Vehicle or Theft of Motor Vehicle Parts or Accessories)	Vehicle Prowling	9A.52	23F or 23G
+A or Non-Reportable	Assault Offenses (Aggravated Assault if intentional) or Non-Reportable if unintentional and traffic-related (caused by DUI or Reckless/Disregard)	Vehicular Assault	9A.36; 46.61 (Non-Reportable if traffic-related and unintentional)	13A if intentional or Non-Reportable if unintentional
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional or Negligent Homicide if associated with DUI, Distracted Driving, or Reckless Driving)	Vehicular Homicide	9A.32; 10.95; 46.61	09A if intentional; 09B if it involved DUI, Distracted Driving, or Reckless Driving
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional or Negligent Homicide if associated with DUI, Distracted Driving, or Reckless Driving)	Vehicular Manslaughter	9A.32; 10.95; 46.61	09A if intentional; 09B if it involved DUI, Distracted Driving, or Reckless Driving
+A or B	Human Trafficking Offenses (Commercial Sex Acts), Prostitution Offenses, Gambling Offenses, Pornography-Obscene Material, or All Other Offenses	Vice, Commercialized		64A, 40A, 40B, 40C, 39A, 39B, 39C, 39D, 370, or 90Z
+A	Viol No Contact/Protection Order (WA only)	Violation of Anti-Harassment Order	9A.46, 7.105	500
+A	Viol No Contact/Protection Order (WA only)	Violation of Anti-Harassment Protection Order	7.105	500
+A	Viol No Contact/Protection Order (WA only)	Violation of No Contact Order	10.99, 7.105	500
+B	All Other Offenses	Violation of Quarantine		90Z
+A	Viol No Contact/Protection Order (WA only)	Violation of Restraining Order	26.26A, 26.26B. 7.105	500
+A	Drug-Narcotic Offenses	Violation of Uniform Controlled Substance Act (VUCSA)	69.50	35A or 35B
+B	Peeping Tom	Voyeurism	9A.44	90H
+A	Viol No Contact/Protection Order (WA only)	Vulnerable Adult Protection Orders, Violation of	74.34; 26.50	500
+A	Gambling Offenses (Betting/Wagering)	Wagering, Unlawful	9.46; 9.47	39A
+A	Homicide Offenses (Murder & Non-Negligent Manslaughter if intentional or Negligent Homicide if associated with DUI, Distracted Driving, or Reckless Driving)	Watercraft, Homicide by	79A.60.050	09A if intentional; 09B if it involved DUI, Distracted Driving, or Reckless Driving
+A	Weapon Law Violations	Weapon Law Violations	9.41	520
+A	Weapon Law Violations	Weapon, Concealed	9.41	520
+A	Weapon Law Violations	Weapon, Unlicensed	9.41	520
+A	Weapon Law Violations	Weapon, Unregistered	9.41	520
+A	Fraud Offenses (Welfare Fraud)	Welfare Fraud	74.08	26D
+B	All Other Offenses	Willful Failure to Return from Furlough/Work Release		90Z
+B	Disorderly Conduct	Willfully Disobey School Personnel or Refusing to Leave Public Property	28A.635	90C
+A	Fraud Offenses (Wire Fraud)	Wire Fraud		26E
+B	All Other Offenses	Wiretapping, Illegal	9.73	90Z
+A	Assault Offenses (Intimidation)	Witness, Intimidating	9A.72	13C

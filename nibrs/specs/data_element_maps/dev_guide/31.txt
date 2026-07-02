@@ -1,0 +1,28 @@
+Offense Code, Aggravated Assault/Homicide Circumstances Code, Aggravated Assault/Homicide Circumstances Description
+13A 01 Argument
+13A 02 Assault on Law Enforcement Officer
+13A 03 Drug Dealing
+13A 04 Gangland (Organized Crime Involvement)
+13A 05 Juvenile Gang
+13A 06 Domestic Violence
+13A 07 Mercy Killing (Not applicable to Aggravated Assault)
+13A 08 Other Felony Involved
+13A 09 Other Circumstances
+13A 10 Unknown Circumstances
+09A 01 Argument
+09A 02 Assault on Law Enforcement Officer
+09A 03 Drug Dealing
+09A 04 Gangland (Organized Crime Involvement)
+09A 05 Juvenile Gang
+09A 06 Domestic Violence
+09A 07 Mercy Killing (Not applicable to Aggravated Assault)
+09A 08 Other Felony Involved
+09A 09 Other Circumstances
+09A 10 Unknown Circumstances
+09B 30 Child Playing With Weapon
+09B 31 Gun-Cleaning Accident
+09B 32 Hunting Accident
+09B 33 Other Negligent Weapon Handling
+09B 34 Other Negligent Killing
+09C 20 Criminal Killed by Private Citizen
+09C 21 Criminal Killed by Police Officer

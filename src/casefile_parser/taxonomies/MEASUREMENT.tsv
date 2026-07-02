@@ -1,0 +1,12 @@
+Measurement	Unit_Code	Unit_Description
+Weight	GM	Gram
+Weight	KG	Kilogram
+Weight	LB	Pound
+Weight	OZ	Ounce
+Capacity	FO	Fluid Ounce
+Capacity	GL	Gallon
+Capacity	LT	Liter
+Capacity	ML	Milliliter
+Units	DU	Dosage Units/Items
+Units	NP	Number of Plants
+Not Reported	XX	Not Reported

@@ -1,0 +1,4 @@
+Victim Sex Code, Victim Sex Description
+F Female
+M Male
+U Unknown

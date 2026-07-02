@@ -1,0 +1,4 @@
+Offender Ethnicity Code, Offender Ethnicity Description
+H Hispanic or Latino
+N Not Hispanic or Latino
+U Unknown

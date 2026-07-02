@@ -1,0 +1,27 @@
+Victim_Relationship_to_Offender_Code	Victim_Relationship_to_Offender_Description
+Acquaintance	Victim Was Acquaintance
+Babysittee	Victim Was Babysittee (the baby)
+Boyfriend_Girlfriend	Victim Was Boyfriend/Girlfriend
+Child of Boyfriend_Girlfriend	Victim Was Child of Boyfriend or Girlfriend
+Family Member_Child	Victim Was Child
+Family Member_Spouse_Common Law	Victim Was Common-Law Spouse
+Employee	Victim was Employee
+Employer	Victim was Employer
+Friend	Victim Was Friend
+Family Member_Grandchild	Victim Was Grandchild
+Family Member_Grandparent	Victim Was Grandparent
+Family Member_In-Law	Victim Was In-law
+Neighbor	Victim Was Neighbor
+Family Member	Victim Was Other Family Member
+NonFamily_Otherwise Known	Victim was Otherwise Known
+Family Member_Parent	Victim Was Parent
+Relationship Unknown	Relationship Unknown
+Family Member_Sibling	Victim Was Sibling (brother or sister)
+Family Member_Stepchild	Victim Was Stepchild
+Family Member_Spouse	Victim Was Spouse
+Family Member_Stepparent	Victim Was Stepparent
+Family Member_Stepsibling	Victim Was Stepsibling (stepbrother or stepsister)
+Stranger	Victim Was Stranger
+Victim Was Offender	Victim Was Offender
+Ex_Spouse	Victim was Ex-Spouse
+Ex_Relationship	Victim was Ex-Relationship (Ex-boyfreind/Ex-girlfreind)

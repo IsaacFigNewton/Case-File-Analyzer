@@ -1,0 +1,14 @@
+Arrestee_Armament_Code	Arrestee_Armament_Description
+01	Unarmed
+11	Firearm (type not stated)
+11A	Firearm (Automatic)
+12	Handgun
+12A	Handgun (Automatic)
+13	Rifle
+13A	Rifle (Automatic)
+14	Shotgun
+14A	Shotgun (Automatic)
+15	Other Firearm
+15A	Other Firearm (Automatic)
+16	Lethal Cutting Instrument
+17	Club/Blackjack/Brass Knuckles

@@ -1,0 +1,22 @@
+NIBRS XML Literal Value NIBRS
+Code Description
+ROBBERY 120 Robbery
+EXTORTION-BLACKMAIL 210 Extortion/Blackmail
+BURGLARY-BREAKING_ENTERING 220 Burglary/Breaking & Entering
+LARCENY-FROM_BUILDING 23D Theft From Building
+LARCENTY-FROM_AUTO 23F Theft From Motor Vehicle
+LARCENY 23H All Other Larceny
+MOTOR_VEHICLE_THEFT 240 Motor Vehicle Theft
+FRAUD-FALSE_PRETENSES-SWINDLECONFIDENCE_GAME
+26A False
+Pretenses/Swindle/Confidence
+Game
+FRAUD-CREDIT_CARDAUTOMATIC_TELLER_MACHINE
+26B Credit Card/Automated Teller
+Machine Fraud
+FRAUD-IMPERSONATION 26C Impersonation
+FRAUD-BY_WIRE 26E Wire Fraud
+IDENTITY_THEFT 26F Identity Theft
+HACKING-COMPUTER_INVASION 26G Hacking/Computer Invasion
+BRIBERY 510 Bribery
+EMBEZZLEMENT 270 Embezzlement

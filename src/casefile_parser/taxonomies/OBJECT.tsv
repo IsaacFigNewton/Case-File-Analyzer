@@ -1,0 +1,560 @@
+ID	Path	Leaf
+3237	['Live Animals', nan]	Live Animals
+2	['Pet Supplies', nan]	Pet Supplies
+1604	['Clothing', nan]	Clothing
+5322	['Clothing', 'Activewear']	Activewear
+3951	['Clothing', 'Activewear', 'American Football Pants']	American Football Pants
+5697	['Clothing', 'Activewear', 'Bicycle Activewear']	Bicycle Activewear
+5378	['Clothing', 'Activewear', 'Boxing Shorts']	Boxing Shorts
+499979	['Clothing', 'Activewear', 'Dance Dresses, Skirts & Costumes']	Dance Dresses, Skirts & Costumes
+5460	['Clothing', 'Activewear', 'Hunting Clothing']	Hunting Clothing
+5379	['Clothing', 'Activewear', 'Martial Arts Shorts']	Martial Arts Shorts
+5517	['Clothing', 'Activewear', 'Motorcycle Protective Clothing']	Motorcycle Protective Clothing
+5555	['Clothing', 'Activewear', 'Paintball Clothing']	Paintball Clothing
+182	['Clothing', 'Baby & Toddler Clothing']	Baby & Toddler Clothing
+5408	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Bottoms']	Baby & Toddler Bottoms
+5549	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Diaper Covers']	Baby & Toddler Diaper Covers
+5424	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Dresses']	Baby & Toddler Dresses
+5425	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Outerwear']	Baby & Toddler Outerwear
+5622	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Outfits']	Baby & Toddler Outfits
+5412	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Sleepwear']	Baby & Toddler Sleepwear
+5423	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Socks & Tights']	Baby & Toddler Socks & Tights
+5409	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Swimwear']	Baby & Toddler Swimwear
+5410	['Clothing', 'Baby & Toddler Clothing', 'Baby & Toddler Tops']	Baby & Toddler Tops
+5411	['Clothing', 'Baby & Toddler Clothing', 'Baby One-Pieces']	Baby One-Pieces
+5621	['Clothing', 'Baby & Toddler Clothing', 'Toddler Underwear']	Toddler Underwear
+2271	['Clothing', 'Dresses']	Dresses
+5182	['Clothing', 'One-Pieces']	One-Pieces
+5250	['Clothing', 'One-Pieces', 'Jumpsuits & Rompers']	Jumpsuits & Rompers
+5490	['Clothing', 'One-Pieces', 'Leotards & Unitards']	Leotards & Unitards
+7132	['Clothing', 'One-Pieces', 'Overalls']	Overalls
+203	['Clothing', 'Outerwear']	Outerwear
+5506	['Clothing', 'Outerwear', 'Chaps']	Chaps
+5598	['Clothing', 'Outerwear', 'Coats & Jackets']	Coats & Jackets
+5514	['Clothing', 'Outerwear', 'Rain Pants']	Rain Pants
+3066	['Clothing', 'Outerwear', 'Rain Suits']	Rain Suits
+5909	['Clothing', 'Outerwear', 'Snow Pants & Suits']	Snow Pants & Suits
+1831	['Clothing', 'Outerwear', 'Vests']	Vests
+7313	['Clothing', 'Outfit Sets']	Outfit Sets
+204	['Clothing', 'Pants']	Pants
+212	['Clothing', 'Shirts & Tops']	Shirts & Tops
+207	['Clothing', 'Shorts']	Shorts
+1581	['Clothing', 'Skirts']	Skirts
+6229	['Clothing', 'Skirts', 'Knee-Length Skirts']	Knee-Length Skirts
+6228	['Clothing', 'Skirts', 'Long Skirts']	Long Skirts
+2331	['Clothing', 'Skirts', 'Mini Skirts']	Mini Skirts
+5344	['Clothing', 'Skorts']	Skorts
+208	['Clothing', 'Sleepwear & Loungewear']	Sleepwear & Loungewear
+5713	['Clothing', 'Sleepwear & Loungewear', 'Loungewear']	Loungewear
+5513	['Clothing', 'Sleepwear & Loungewear', 'Nightgowns']	Nightgowns
+2580	['Clothing', 'Sleepwear & Loungewear', 'Pajamas']	Pajamas
+2302	['Clothing', 'Sleepwear & Loungewear', 'Robes']	Robes
+1594	['Clothing', 'Suits']	Suits
+5183	['Clothing', 'Suits', 'Pant Suits']	Pant Suits
+1516	['Clothing', 'Suits', 'Skirt Suits']	Skirt Suits
+1580	['Clothing', 'Suits', 'Tuxedos']	Tuxedos
+211	['Clothing', 'Swimwear']	Swimwear
+5388	['Clothing', 'Traditional & Ceremonial Clothing']	Traditional & Ceremonial Clothing
+6031	['Clothing', 'Traditional & Ceremonial Clothing', 'Dirndls']	Dirndls
+5674	['Clothing', 'Traditional & Ceremonial Clothing', 'Hakama Trousers']	Hakama Trousers
+6227	['Clothing', 'Traditional & Ceremonial Clothing', 'Japanese Black Formal Wear']	Japanese Black Formal Wear
+5673	['Clothing', 'Traditional & Ceremonial Clothing', 'Kimono Outerwear']	Kimono Outerwear
+5343	['Clothing', 'Traditional & Ceremonial Clothing', 'Kimonos']	Kimonos
+5483	['Clothing', 'Traditional & Ceremonial Clothing', 'Religious Ceremonial Clothing']	Religious Ceremonial Clothing
+8248	['Clothing', 'Traditional & Ceremonial Clothing', 'Saris & Lehengas']	Saris & Lehengas
+7281	['Clothing', 'Traditional & Ceremonial Clothing', 'Traditional Leather Pants']	Traditional Leather Pants
+5676	['Clothing', 'Traditional & Ceremonial Clothing', 'Yukata']	Yukata
+213	['Clothing', 'Underwear & Socks']	Underwear & Socks
+7207	['Clothing', 'Underwear & Socks', 'Bra Accessories']	Bra Accessories
+214	['Clothing', 'Underwear & Socks', 'Bras']	Bras
+215	['Clothing', 'Underwear & Socks', 'Hosiery']	Hosiery
+5327	['Clothing', 'Underwear & Socks', 'Jock Straps']	Jock Straps
+1772	['Clothing', 'Underwear & Socks', 'Lingerie']	Lingerie
+2563	['Clothing', 'Underwear & Socks', 'Lingerie Accessories']	Lingerie Accessories
+1807	['Clothing', 'Underwear & Socks', 'Long Johns']	Long Johns
+2963	['Clothing', 'Underwear & Socks', 'Petticoats & Pettipants']	Petticoats & Pettipants
+1578	['Clothing', 'Underwear & Socks', 'Shapewear']	Shapewear
+209	['Clothing', 'Underwear & Socks', 'Socks']	Socks
+2745	['Clothing', 'Underwear & Socks', 'Undershirts']	Undershirts
+2562	['Clothing', 'Underwear & Socks', 'Underwear']	Underwear
+5834	['Clothing', 'Underwear & Socks', 'Underwear Slips']	Underwear Slips
+2306	['Clothing', 'Uniforms']	Uniforms
+5484	['Clothing', 'Uniforms', 'Contractor Pants & Coveralls']	Contractor Pants & Coveralls
+5878	['Clothing', 'Uniforms', 'Flight Suits']	Flight Suits
+7235	['Clothing', 'Uniforms', 'Food Service Uniforms']	Food Service Uniforms
+5949	['Clothing', 'Uniforms', 'Military Uniforms']	Military Uniforms
+206	['Clothing', 'Uniforms', 'School Uniforms']	School Uniforms
+3414	['Clothing', 'Uniforms', 'Security Uniforms']	Security Uniforms
+3598	['Clothing', 'Uniforms', 'Sports Uniforms']	Sports Uniforms
+2292	['Clothing', 'Uniforms', 'White Coats']	White Coats
+5441	['Clothing', 'Wedding & Bridal Party Dresses']	Wedding & Bridal Party Dresses
+5330	['Clothing', 'Wedding & Bridal Party Dresses', 'Bridal Party Dresses']	Bridal Party Dresses
+5329	['Clothing', 'Wedding & Bridal Party Dresses', 'Wedding Dresses']	Wedding Dresses
+167	['Clothing Accessories', nan]	Clothing Accessories
+5942	['Clothing Accessories', 'Arm Warmers & Sleeves']	Arm Warmers & Sleeves
+5422	['Clothing Accessories', 'Baby & Toddler Clothing Accessories']	Baby & Toddler Clothing Accessories
+5623	['Clothing Accessories', 'Baby & Toddler Clothing Accessories', 'Baby & Toddler Belts']	Baby & Toddler Belts
+5624	['Clothing Accessories', 'Baby & Toddler Clothing Accessories', 'Baby & Toddler Gloves & Mittens']	Baby & Toddler Gloves & Mittens
+5625	['Clothing Accessories', 'Baby & Toddler Clothing Accessories', 'Baby & Toddler Hats']	Baby & Toddler Hats
+5626	['Clothing Accessories', 'Baby & Toddler Clothing Accessories', 'Baby Protective Wear']	Baby Protective Wear
+1786	['Clothing Accessories', 'Balaclavas']	Balaclavas
+168	['Clothing Accessories', 'Bandanas & Headties']	Bandanas & Headties
+543586	['Clothing Accessories', 'Bandanas & Headties', 'Bandanas']	Bandanas
+543587	['Clothing Accessories', 'Bandanas & Headties', 'Hair Care Wraps']	Hair Care Wraps
+3913	['Clothing Accessories', 'Belt Buckles']	Belt Buckles
+169	['Clothing Accessories', 'Belts']	Belts
+5443	['Clothing Accessories', 'Bridal Accessories']	Bridal Accessories
+5446	['Clothing Accessories', 'Bridal Accessories', 'Bridal Veils']	Bridal Veils
+6985	['Clothing Accessories', 'Button Studs']	Button Studs
+6984	['Clothing Accessories', 'Collar Stays']	Collar Stays
+193	['Clothing Accessories', 'Cufflinks']	Cufflinks
+5114	['Clothing Accessories', 'Decorative Fans']	Decorative Fans
+6238	['Clothing Accessories', 'Earmuffs']	Earmuffs
+170	['Clothing Accessories', 'Gloves & Mittens']	Gloves & Mittens
+171	['Clothing Accessories', 'Hair Accessories']	Hair Accessories
+8451	['Clothing Accessories', 'Hair Accessories', 'Hair Bun & Volume Shapers']	Hair Bun & Volume Shapers
+2477	['Clothing Accessories', 'Hair Accessories', 'Hair Combs']	Hair Combs
+4057	['Clothing Accessories', 'Hair Accessories', 'Hair Extensions']	Hair Extensions
+1948	['Clothing Accessories', 'Hair Accessories', 'Hair Forks & Sticks']	Hair Forks & Sticks
+6183	['Clothing Accessories', 'Hair Accessories', 'Hair Nets']	Hair Nets
+502988	['Clothing Accessories', 'Hair Accessories', 'Hair Pins, Claws & Clips']	Hair Pins, Claws & Clips
+5915	['Clothing Accessories', 'Hair Accessories', 'Hair Wreaths']	Hair Wreaths
+1662	['Clothing Accessories', 'Hair Accessories', 'Headbands']	Headbands
+1483	['Clothing Accessories', 'Hair Accessories', 'Ponytail Holders']	Ponytail Holders
+5914	['Clothing Accessories', 'Hair Accessories', 'Tiaras']	Tiaras
+7305	['Clothing Accessories', 'Hair Accessories', 'Wig Accessories']	Wig Accessories
+181	['Clothing Accessories', 'Hair Accessories', 'Wigs']	Wigs
+7133	['Clothing Accessories', 'Hand Muffs']	Hand Muffs
+5207	['Clothing Accessories', 'Handkerchiefs']	Handkerchiefs
+173	['Clothing Accessories', 'Hats']	Hats
+2020	['Clothing Accessories', 'Headwear']	Headwear
+7054	['Clothing Accessories', 'Headwear', 'Fascinators']	Fascinators
+1922	['Clothing Accessories', 'Headwear', 'Headdresses']	Headdresses
+5939	['Clothing Accessories', 'Headwear', 'Turbans']	Turbans
+5941	['Clothing Accessories', 'Leg Warmers']	Leg Warmers
+6268	['Clothing Accessories', 'Leis']	Leis
+502987	['Clothing Accessories', 'Maternity Belts & Support Bands']	Maternity Belts & Support Bands
+7230	['Clothing Accessories', 'Neck Gaiters']	Neck Gaiters
+176	['Clothing Accessories', 'Neckties']	Neckties
+4179	['Clothing Accessories', 'Pinback Buttons']	Pinback Buttons
+499972	['Clothing Accessories', 'Sashes']	Sashes
+177	['Clothing Accessories', 'Scarves & Shawls']	Scarves & Shawls
+543673	['Clothing Accessories', 'Scarves & Shawls', 'Scarves']	Scarves
+543674	['Clothing Accessories', 'Scarves & Shawls', 'Shawls']	Shawls
+178	['Clothing Accessories', 'Sunglasses']	Sunglasses
+179	['Clothing Accessories', 'Suspenders']	Suspenders
+180	['Clothing Accessories', 'Tie Clips']	Tie Clips
+5390	['Clothing Accessories', 'Traditional Clothing Accessories']	Traditional Clothing Accessories
+5688	['Clothing Accessories', 'Traditional Clothing Accessories', 'Kimono Underclothes']	Kimono Underclothes
+5686	['Clothing Accessories', 'Traditional Clothing Accessories', 'Obi Accessories']	Obi Accessories
+5687	['Clothing Accessories', 'Traditional Clothing Accessories', 'Obis']	Obis
+5685	['Clothing Accessories', 'Traditional Clothing Accessories', 'Tabi Socks']	Tabi Socks
+1893	['Clothing Accessories', 'Wristbands']	Wristbands
+184	['Costumes & Accessories', nan]	Costumes & Accessories
+5192	['Costumes & Accessories', 'Costume Accessories']	Costume Accessories
+7304	['Costumes & Accessories', 'Costume Accessories', 'Bald Caps']	Bald Caps
+8017	['Costumes & Accessories', 'Costume Accessories', 'Costume Accessory Sets']	Costume Accessory Sets
+5907	['Costumes & Accessories', 'Costume Accessories', 'Costume Capes']	Costume Capes
+8200	['Costumes & Accessories', 'Costume Accessories', 'Costume Gloves']	Costume Gloves
+5426	['Costumes & Accessories', 'Costume Accessories', 'Costume Hats']	Costume Hats
+500118	['Costumes & Accessories', 'Costume Accessories', 'Costume Special Effects']	Costume Special Effects
+500008	['Costumes & Accessories', 'Costume Accessories', 'Costume Tobacco Products']	Costume Tobacco Products
+8018	['Costumes & Accessories', 'Costume Accessories', 'Pretend Jewelry']	Pretend Jewelry
+5387	['Costumes & Accessories', 'Costume Shoes']	Costume Shoes
+5193	['Costumes & Accessories', 'Costumes']	Costumes
+5194	['Costumes & Accessories', 'Masks']	Masks
+6552	['Handbag & Wallet Accessories', nan]	Handbag & Wallet Accessories
+6551	['Handbags, Wallets & Cases', nan]	Handbags, Wallets & Cases
+188	['Jewelry', nan]	Jewelry
+1933	['Shoe Accessories', nan]	Shoe Accessories
+187	['Shoes', nan]	Shoes
+499969	['Event Tickets', nan]	Event Tickets
+5710	['Hobbies & Creative Arts', nan]	Hobbies & Creative Arts
+5709	['Party & Celebration', nan]	Party & Celebration
+4678	['Baby Bathing', nan]	Baby Bathing
+5859	['Baby Gift Sets', nan]	Baby Gift Sets
+5252	['Baby Health', nan]	Baby Health
+540	['Baby Safety', nan]	Baby Safety
+2847	['Baby Toys & Activity Equipment', nan]	Baby Toys & Activity Equipment
+2764	['Baby Transport', nan]	Baby Transport
+4386	['Baby Transport Accessories', nan]	Baby Transport Accessories
+548	['Diapering', nan]	Diapering
+561	['Nursing & Feeding', nan]	Nursing & Feeding
+6952	['Potty Training', nan]	Potty Training
+6899	['Swaddling & Receiving Blankets', nan]	Swaddling & Receiving Blankets
+5863	['Advertising & Marketing', nan]	Advertising & Marketing
+112	['Agriculture', nan]	Agriculture
+7261	['Automation Control Components', nan]	Automation Control Components
+114	['Construction', nan]	Construction
+7497	['Dentistry', nan]	Dentistry
+2155	['Film & Television', nan]	Film & Television
+1813	['Finance & Insurance', nan]	Finance & Insurance
+135	['Food Service', nan]	Food Service
+1827	['Forestry & Logging', nan]	Forestry & Logging
+7240	['Hairdressing & Cosmetology', nan]	Hairdressing & Cosmetology
+1795	['Heavy Machinery', nan]	Heavy Machinery
+1475	['Hotel & Hospitality', nan]	Hotel & Hospitality
+5830	['Industrial Storage', nan]	Industrial Storage
+8025	['Industrial Storage Accessories', nan]	Industrial Storage Accessories
+500086	['Janitorial Carts & Caddies', nan]	Janitorial Carts & Caddies
+1556	['Law Enforcement', nan]	Law Enforcement
+1470	['Manufacturing', nan]	Manufacturing
+6987	['Material Handling', nan]	Material Handling
+2496	['Medical', nan]	Medical
+2187	['Mining & Quarrying', nan]	Mining & Quarrying
+4285	['Piercing & Tattooing', nan]	Piercing & Tattooing
+138	['Retail', nan]	Retail
+1624	['Science & Laboratory', nan]	Science & Laboratory
+976	['Signage', nan]	Signage
+2047	['Work Safety Protective Gear', nan]	Work Safety Protective Gear
+2096	['Camera & Optic Accessories', nan]	Camera & Optic Accessories
+142	['Cameras', nan]	Cameras
+156	['Optics', nan]	Optics
+39	['Photography', nan]	Photography
+3356	['Arcade Equipment', nan]	Arcade Equipment
+223	['Audio', nan]	Audio
+3702	['Circuit Boards & Components', nan]	Circuit Boards & Components
+262	['Communications', nan]	Communications
+1801	['Components', nan]	Components
+278	['Computers', nan]	Computers
+2082	['Electronics Accessories', nan]	Electronics Accessories
+3895	['GPS Accessories', nan]	GPS Accessories
+339	['GPS Navigation Systems', nan]	GPS Navigation Systems
+6544	['GPS Tracking Devices', nan]	GPS Tracking Devices
+340	['Marine Electronics', nan]	Marine Electronics
+342	['Networking', nan]	Networking
+345	['Print, Copy, Scan & Fax', nan]	Print, Copy, Scan & Fax
+912	['Radar Detectors', nan]	Radar Detectors
+500091	['Speed Radars', nan]	Speed Radars
+4488	['Toll Collection Devices', nan]	Toll Collection Devices
+386	['Video', nan]	Video
+1270	['Video Game Console Accessories', nan]	Video Game Console Accessories
+1294	['Video Game Consoles', nan]	Video Game Consoles
+413	['Beverages', nan]	Beverages
+422	['Food Items', nan]	Food Items
+435	['Tobacco Products', nan]	Tobacco Products
+554	['Baby & Toddler Furniture', nan]	Baby & Toddler Furniture
+6433	['Beds & Accessories', nan]	Beds & Accessories
+441	['Benches', nan]	Benches
+6356	['Cabinets & Storage', nan]	Cabinets & Storage
+442	['Carts & Islands', nan]	Carts & Islands
+7248	['Chair Accessories', nan]	Chair Accessories
+443	['Chairs', nan]	Chairs
+457	['Entertainment Centers & TV Stands', nan]	Entertainment Centers & TV Stands
+6345	['Furniture Sets', nan]	Furniture Sets
+6860	['Futon Frames', nan]	Futon Frames
+2786	['Futon Pads', nan]	Futon Pads
+450	['Futons', nan]	Futons
+6362	['Office Furniture', nan]	Office Furniture
+503765	['Office Furniture Accessories', nan]	Office Furniture Accessories
+458	['Ottomans', nan]	Ottomans
+4299	['Outdoor Furniture', nan]	Outdoor Furniture
+6963	['Outdoor Furniture Accessories', nan]	Outdoor Furniture Accessories
+6915	['Room Divider Accessories', nan]	Room Divider Accessories
+4163	['Room Dividers', nan]	Room Dividers
+464	['Shelving', nan]	Shelving
+8023	['Shelving Accessories', nan]	Shelving Accessories
+7212	['Sofa Accessories', nan]	Sofa Accessories
+460	['Sofas', nan]	Sofas
+6913	['Table Accessories', nan]	Table Accessories
+6392	['Tables', nan]	Tables
+503739	['Building Consumables', nan]	Building Consumables
+115	['Building Materials', nan]	Building Materials
+128	['Fencing & Barriers', nan]	Fencing & Barriers
+543575	['Fuel', nan]	Fuel
+502975	['Fuel Containers & Tanks', nan]	Fuel Containers & Tanks
+2878	['Hardware Accessories', nan]	Hardware Accessories
+500096	['Hardware Pumps', nan]	Hardware Pumps
+499873	['Heating, Ventilation & Air Conditioning', nan]	Heating, Ventilation & Air Conditioning
+1974	['Locks & Keys', nan]	Locks & Keys
+133	['Plumbing', nan]	Plumbing
+127	['Power & Electrical Supplies', nan]	Power & Electrical Supplies
+499982	['Small Engines', nan]	Small Engines
+1910	['Storage Tanks', nan]	Storage Tanks
+3650	['Tool Accessories', nan]	Tool Accessories
+1167	['Tools', nan]	Tools
+6938	['Tools', 'Abrasive Blasters']	Abrasive Blasters
+1169	['Tools', 'Anvils']	Anvils
+1171	['Tools', 'Axes']	Axes
+7271	['Tools', 'Carpentry Jointers']	Carpentry Jointers
+1174	['Tools', 'Carving Chisels & Gouges']	Carving Chisels & Gouges
+1215	['Tools', 'Caulking Tools']	Caulking Tools
+2792	['Tools', 'Chimney Brushes']	Chimney Brushes
+4325	['Tools', 'Compactors']	Compactors
+2015	['Tools', 'Compressors']	Compressors
+4672	['Tools', 'Concrete Brooms']	Concrete Brooms
+1180	['Tools', 'Cutters']	Cutters
+1181	['Tools', 'Cutters', 'Bolt Cutters']	Bolt Cutters
+1182	['Tools', 'Cutters', 'Glass Cutters']	Glass Cutters
+1454	['Tools', 'Cutters', 'Handheld Metal Shears & Nibblers']	Handheld Metal Shears & Nibblers
+7562	['Tools', 'Cutters', 'Nippers']	Nippers
+2080	['Tools', 'Cutters', 'Pipe Cutters']	Pipe Cutters
+1824	['Tools', 'Cutters', 'Rebar Cutters']	Rebar Cutters
+2726	['Tools', 'Cutters', 'Tile & Shingle Cutters']	Tile & Shingle Cutters
+2411	['Tools', 'Cutters', 'Utility Knives']	Utility Knives
+1391	['Tools', 'Deburrers']	Deburrers
+126	['Tools', 'Dollies & Hand Trucks']	Dollies & Hand Trucks
+1217	['Tools', 'Drills']	Drills
+1367	['Tools', 'Drills', 'Augers']	Augers
+1216	['Tools', 'Drills', 'Drill Presses']	Drill Presses
+2629	['Tools', 'Drills', 'Handheld Power Drills']	Handheld Power Drills
+1465	['Tools', 'Drills', 'Mortisers']	Mortisers
+1994	['Tools', 'Drills', 'Pneumatic Drills']	Pneumatic Drills
+6461	['Tools', 'Electrician Fish Tape']	Electrician Fish Tape
+338	['Tools', 'Flashlights & Headlamps']	Flashlights & Headlamps
+543689	['Tools', 'Flashlights & Headlamps', 'Flashlights']	Flashlights
+2454	['Tools', 'Flashlights & Headlamps', 'Headlamps']	Headlamps
+7556	['Tools', 'Grease Guns']	Grease Guns
+1219	['Tools', 'Grinders']	Grinders
+1185	['Tools', 'Grips']	Grips
+1186	['Tools', 'Hammers']	Hammers
+2208	['Tools', 'Hammers', 'Manual Hammers']	Manual Hammers
+505364	['Tools', 'Hammers', 'Powered Hammers']	Powered Hammers
+499887	['Tools', 'Handheld Power Mixers']	Handheld Power Mixers
+5927	['Tools', 'Hardware Torches']	Hardware Torches
+1220	['Tools', 'Heat Guns']	Heat Guns
+1221	['Tools', 'Impact Wrenches & Drivers']	Impact Wrenches & Drivers
+2456	['Tools', 'Industrial Vibrators']	Industrial Vibrators
+7416	['Tools', 'Inspection Mirrors']	Inspection Mirrors
+130	['Tools', 'Ladders & Scaffolding']	Ladders & Scaffolding
+2416	['Tools', 'Ladders & Scaffolding', 'Ladder Carts']	Ladder Carts
+6928	['Tools', 'Ladders & Scaffolding', 'Ladders']	Ladders
+1866	['Tools', 'Ladders & Scaffolding', 'Scaffolding']	Scaffolding
+635	['Tools', 'Ladders & Scaffolding', 'Step Stools']	Step Stools
+1809	['Tools', 'Ladders & Scaffolding', 'Work Platforms']	Work Platforms
+1663	['Tools', 'Lathes']	Lathes
+1603	['Tools', 'Light Bulb Changers']	Light Bulb Changers
+503774	['Tools', 'Lighters & Matches']	Lighters & Matches
+7030	['Tools', 'Log Splitters']	Log Splitters
+5873	['Tools', 'Magnetic Sweepers']	Magnetic Sweepers
+1832	['Tools', 'Marking Tools']	Marking Tools
+1193	['Tools', 'Masonry Tools']	Masonry Tools
+1668	['Tools', 'Masonry Tools', 'Brick Tools']	Brick Tools
+2305	['Tools', 'Masonry Tools', 'Cement Mixers']	Cement Mixers
+1555	['Tools', 'Masonry Tools', 'Construction Lines']	Construction Lines
+2337	['Tools', 'Masonry Tools', 'Floats']	Floats
+7484	['Tools', 'Masonry Tools', 'Grout Sponges']	Grout Sponges
+1799	['Tools', 'Masonry Tools', 'Masonry Edgers & Groovers']	Masonry Edgers & Groovers
+1450	['Tools', 'Masonry Tools', 'Masonry Jointers']	Masonry Jointers
+2181	['Tools', 'Masonry Tools', 'Masonry Trowels']	Masonry Trowels
+4132	['Tools', 'Masonry Tools', 'Power Trowels']	Power Trowels
+3932	['Tools', 'Mattocks & Pickaxes']	Mattocks & Pickaxes
+1305	['Tools', 'Measuring Tools & Sensors']	Measuring Tools & Sensors
+5515	['Tools', 'Measuring Tools & Sensors', 'Air Quality Meters']	Air Quality Meters
+4022	['Tools', 'Measuring Tools & Sensors', 'Altimeters']	Altimeters
+500058	['Tools', 'Measuring Tools & Sensors', 'Anemometers']	Anemometers
+3602	['Tools', 'Measuring Tools & Sensors', 'Barometers']	Barometers
+2192	['Tools', 'Measuring Tools & Sensors', 'Calipers']	Calipers
+1533	['Tools', 'Measuring Tools & Sensors', 'Cruising Rods']	Cruising Rods
+5487	['Tools', 'Measuring Tools & Sensors', 'Distance Meters']	Distance Meters
+1850	['Tools', 'Measuring Tools & Sensors', 'Dividers']	Dividers
+503737	['Tools', 'Measuring Tools & Sensors', 'Electrical Testing Tools']	Electrical Testing Tools
+1640	['Tools', 'Measuring Tools & Sensors', 'Flow Meters & Controllers']	Flow Meters & Controllers
+1991	['Tools', 'Measuring Tools & Sensors', 'Gas Detectors']	Gas Detectors
+1732	['Tools', 'Measuring Tools & Sensors', 'Gauges']	Gauges
+5371	['Tools', 'Measuring Tools & Sensors', 'Geiger Counters']	Geiger Counters
+4754	['Tools', 'Measuring Tools & Sensors', 'Hygrometers']	Hygrometers
+4506	['Tools', 'Measuring Tools & Sensors', 'Infrared Thermometers']	Infrared Thermometers
+2330	['Tools', 'Measuring Tools & Sensors', 'Knife Guides']	Knife Guides
+1191	['Tools', 'Measuring Tools & Sensors', 'Levels']	Levels
+1698	['Tools', 'Measuring Tools & Sensors', 'Measuring Scales']	Measuring Scales
+1459	['Tools', 'Measuring Tools & Sensors', 'Measuring Wheels']	Measuring Wheels
+4755	['Tools', 'Measuring Tools & Sensors', 'Moisture Meters']	Moisture Meters
+1785	['Tools', 'Measuring Tools & Sensors', 'Probes & Finders']	Probes & Finders
+1198	['Tools', 'Measuring Tools & Sensors', 'Protractors']	Protractors
+1539	['Tools', 'Measuring Tools & Sensors', 'Rebar Locators']	Rebar Locators
+2021	['Tools', 'Measuring Tools & Sensors', 'Rulers']	Rulers
+4756	['Tools', 'Measuring Tools & Sensors', 'Seismometer']	Seismometer
+4757	['Tools', 'Measuring Tools & Sensors', 'Sound Meters']	Sound Meters
+1205	['Tools', 'Measuring Tools & Sensors', 'Squares']	Squares
+1413	['Tools', 'Measuring Tools & Sensors', 'Straight Edges']	Straight Edges
+1207	['Tools', 'Measuring Tools & Sensors', 'Stud Sensors']	Stud Sensors
+2481	['Tools', 'Measuring Tools & Sensors', 'Tape Measures']	Tape Measures
+4340	['Tools', 'Measuring Tools & Sensors', 'Theodolites']	Theodolites
+6799	['Tools', 'Measuring Tools & Sensors', 'Thermal Imaging Cameras']	Thermal Imaging Cameras
+2093	['Tools', 'Measuring Tools & Sensors', 'Thermocouples & Thermopiles']	Thermocouples & Thermopiles
+7394	['Tools', 'Measuring Tools & Sensors', 'Transducers']	Transducers
+4758	['Tools', 'Measuring Tools & Sensors', 'UV Light Meters']	UV Light Meters
+4759	['Tools', 'Measuring Tools & Sensors', 'Vibration Meters']	Vibration Meters
+1374	['Tools', 'Measuring Tools & Sensors', 'Weather Forecasters & Stations']	Weather Forecasters & Stations
+4074	['Tools', 'Measuring Tools & Sensors', 'pH Meters']	pH Meters
+5077	['Tools', 'Milling Machines']	Milling Machines
+5587	['Tools', 'Multifunction Power Tools']	Multifunction Power Tools
+1194	['Tools', 'Nail Pullers']	Nail Pullers
+1206	['Tools', 'Nailers & Staplers']	Nailers & Staplers
+5828	['Tools', 'Oil Filter Drains']	Oil Filter Drains
+2077	['Tools', 'Paint Tools']	Paint Tools
+2486	['Tools', 'Paint Tools', 'Airbrushes']	Airbrushes
+1300	['Tools', 'Paint Tools', 'Paint Brushes']	Paint Brushes
+6556	['Tools', 'Paint Tools', 'Paint Edgers']	Paint Edgers
+1774	['Tools', 'Paint Tools', 'Paint Rollers']	Paint Rollers
+499888	['Tools', 'Paint Tools', 'Paint Shakers']	Paint Shakers
+1699	['Tools', 'Paint Tools', 'Paint Sponges']	Paint Sponges
+2465	['Tools', 'Paint Tools', 'Paint Sprayers']	Paint Sprayers
+505325	['Tools', 'Paint Tools', 'Paint Strainers']	Paint Strainers
+6557	['Tools', 'Paint Tools', 'Paint Trays']	Paint Trays
+1196	['Tools', 'Pickup Tools']	Pickup Tools
+1667	['Tools', 'Pipe & Bar Benders']	Pipe & Bar Benders
+2053	['Tools', 'Pipe & Tube Cleaners']	Pipe & Tube Cleaners
+1862	['Tools', 'Pipe Brushes']	Pipe Brushes
+6868	['Tools', 'Planers']	Planers
+1187	['Tools', 'Planes']	Planes
+1958	['Tools', 'Pliers']	Pliers
+1563	['Tools', 'Plungers']	Plungers
+1225	['Tools', 'Polishers & Buffers']	Polishers & Buffers
+3501	['Tools', 'Post Hole Diggers']	Post Hole Diggers
+1179	['Tools', 'Pry Bars']	Pry Bars
+505315	['Tools', 'Punches & Awls']	Punches & Awls
+1202	['Tools', 'Putty Knives & Scrapers']	Putty Knives & Scrapers
+1819	['Tools', 'Reamers']	Reamers
+7064	['Tools', 'Riveting Tools']	Riveting Tools
+7065	['Tools', 'Riveting Tools', 'Rivet Guns']	Rivet Guns
+7066	['Tools', 'Riveting Tools', 'Rivet Pliers']	Rivet Pliers
+1841	['Tools', 'Routing Tools']	Routing Tools
+1188	['Tools', 'Sanders']	Sanders
+4419	['Tools', 'Sanding Blocks']	Sanding Blocks
+1201	['Tools', 'Saw Horses']	Saw Horses
+1235	['Tools', 'Saws']	Saws
+3582	['Tools', 'Saws', 'Band Saws']	Band Saws
+3516	['Tools', 'Saws', 'Cut-Off Saws']	Cut-Off Saws
+3594	['Tools', 'Saws', 'Hand Saws']	Hand Saws
+3224	['Tools', 'Saws', 'Handheld Circular Saws']	Handheld Circular Saws
+3725	['Tools', 'Saws', 'Jigsaws']	Jigsaws
+7077	['Tools', 'Saws', 'Masonry & Tile Saws']	Masonry & Tile Saws
+3517	['Tools', 'Saws', 'Miter Saws']	Miter Saws
+499985	['Tools', 'Saws', 'Panel Saws']	Panel Saws
+3494	['Tools', 'Saws', 'Reciprocating Saws']	Reciprocating Saws
+4633	['Tools', 'Saws', 'Scroll Saws']	Scroll Saws
+3706	['Tools', 'Saws', 'Table Saws']	Table Saws
+1203	['Tools', 'Screwdrivers']	Screwdrivers
+1923	['Tools', 'Shapers']	Shapers
+1644	['Tools', 'Sharpeners']	Sharpeners
+1195	['Tools', 'Socket Drivers']	Socket Drivers
+1236	['Tools', 'Soldering Irons']	Soldering Irons
+1787	['Tools', 'Tap Reseaters']	Tap Reseaters
+1184	['Tools', 'Taps & Dies']	Taps & Dies
+1584	['Tools', 'Threading Machines']	Threading Machines
+2835	['Tools', 'Tool Clamps & Vises']	Tool Clamps & Vises
+3745	['Tools', 'Tool Files']	Tool Files
+1439	['Tools', 'Tool Keys']	Tool Keys
+2198	['Tools', 'Tool Knives']	Tool Knives
+4919	['Tools', 'Tool Sets']	Tool Sets
+6965	['Tools', 'Tool Sets', 'Hand Tool Sets']	Hand Tool Sets
+4716	['Tools', 'Tool Sets', 'Power Tool Combo Sets']	Power Tool Combo Sets
+1238	['Tools', 'Welding Guns & Plasma Cutters']	Welding Guns & Plasma Cutters
+1469	['Tools', 'Wire & Cable Hand Tools']	Wire & Cable Hand Tools
+5592	['Tools', 'Work Lights']	Work Lights
+1632	['Tools', 'Wrenches']	Wrenches
+491	['Health Care', nan]	Health Care
+5573	['Jewelry Cleaning & Care', nan]	Jewelry Cleaning & Care
+2915	['Personal Care', nan]	Personal Care
+574	['Bathroom Accessories', nan]	Bathroom Accessories
+359	['Business & Home Security', nan]	Business & Home Security
+696	['Decor', nan]	Decor
+5835	['Emergency Preparedness', nan]	Emergency Preparedness
+2862	['Fireplace & Wood Stove Accessories', nan]	Fireplace & Wood Stove Accessories
+6792	['Fireplaces', nan]	Fireplaces
+1679	['Flood, Fire & Gas Safety', nan]	Flood, Fire & Gas Safety
+3348	['Household Appliance Accessories', nan]	Household Appliance Accessories
+604	['Household Appliances', nan]	Household Appliances
+630	['Household Supplies', nan]	Household Supplies
+638	['Kitchen & Dining', nan]	Kitchen & Dining
+689	['Lawn & Garden', nan]	Lawn & Garden
+594	['Lighting', nan]	Lighting
+2956	['Lighting Accessories', nan]	Lighting Accessories
+4171	['Linens & Bedding', nan]	Linens & Bedding
+4358	['Parasols & Rain Umbrellas', nan]	Parasols & Rain Umbrellas
+985	['Plants', nan]	Plants
+729	['Pool & Spa', nan]	Pool & Spa
+600	['Smoking Accessories', nan]	Smoking Accessories
+6173	['Umbrella Sleeves & Cases', nan]	Umbrella Sleeves & Cases
+2639	['Wood Stoves', nan]	Wood Stoves
+100	['Backpacks', nan]	Backpacks
+101	['Briefcases', nan]	Briefcases
+108	['Cosmetic & Toiletry Bags', nan]	Cosmetic & Toiletry Bags
+549	['Diaper Bags', nan]	Diaper Bags
+502974	['Dry Boxes', nan]	Dry Boxes
+103	['Duffel Bags', nan]	Duffel Bags
+104	['Fanny Packs', nan]	Fanny Packs
+105	['Garment Bags', nan]	Garment Bags
+110	['Luggage Accessories', nan]	Luggage Accessories
+106	['Messenger Bags', nan]	Messenger Bags
+5608	['Shopping Totes', nan]	Shopping Totes
+107	['Suitcases', nan]	Suitcases
+6553	['Train Cases', nan]	Train Cases
+773	['Erotic', nan]	Erotic
+780	['Weapons', nan]	Weapons
+3833	['Weapons', 'Brass Knuckles']	Brass Knuckles
+7567	['Weapons', 'Clubs & Batons']	Clubs & Batons
+6109	['Weapons', 'Combat Knives']	Combat Knives
+2214	['Weapons', 'Gun Care & Accessories']	Gun Care & Accessories
+781	['Weapons', 'Gun Care & Accessories', 'Ammunition']	Ammunition
+505762	['Weapons', 'Gun Care & Accessories', 'Ammunition Cases & Holders']	Ammunition Cases & Holders
+500048	['Weapons', 'Gun Care & Accessories', 'Gun Cases & Range Bags']	Gun Cases & Range Bags
+503021	['Weapons', 'Gun Care & Accessories', 'Gun Cleaning']	Gun Cleaning
+1806	['Weapons', 'Gun Care & Accessories', 'Gun Grips']	Gun Grips
+1783	['Weapons', 'Gun Care & Accessories', 'Gun Holsters']	Gun Holsters
+5067	['Weapons', 'Gun Care & Accessories', 'Gun Lights']	Gun Lights
+1822	['Weapons', 'Gun Care & Accessories', 'Gun Rails']	Gun Rails
+499853	['Weapons', 'Gun Care & Accessories', 'Gun Slings']	Gun Slings
+503026	['Weapons', 'Gun Care & Accessories', 'Reloading Supplies & Equipment']	Reloading Supplies & Equipment
+782	['Weapons', 'Guns']	Guns
+726	['Weapons', 'Mace & Pepper Spray']	Mace & Pepper Spray
+3092	['Weapons', 'Nunchucks']	Nunchucks
+7175	['Weapons', 'Spears']	Spears
+3924	['Weapons', 'Staff & Stick Weapons']	Staff & Stick Weapons
+727	['Weapons', 'Stun Guns & Tasers']	Stun Guns & Tasers
+3666	['Weapons', 'Swords']	Swords
+3694	['Weapons', 'Throwing Stars']	Throwing Stars
+3437	['Weapons', 'Whips']	Whips
+784	['Books', nan]	Books
+499995	['Carpentry & Woodworking Project Plans', nan]	Carpentry & Woodworking Project Plans
+839	['DVDs & Videos', nan]	DVDs & Videos
+886	['Magazines & Newspapers', nan]	Magazines & Newspapers
+855	['Music & Sound Recordings', nan]	Music & Sound Recordings
+5037	['Product Manuals', nan]	Product Manuals
+887	['Sheet Music', nan]	Sheet Music
+6174	['Book Accessories', nan]	Book Accessories
+8078	['Desk Pads & Blotters', nan]	Desk Pads & Blotters
+923	['Filing & Organization', nan]	Filing & Organization
+932	['General Office Supplies', nan]	General Office Supplies
+5829	['Impulse Sealers', nan]	Impulse Sealers
+8499	['Lap Desks', nan]	Lap Desks
+2435	['Name Plates', nan]	Name Plates
+6519	['Office & Chair Mats', nan]	Office & Chair Mats
+6373	['Office Carts', nan]	Office Carts
+950	['Office Equipment', nan]	Office Equipment
+2986	['Office Instruments', nan]	Office Instruments
+2014	['Paper Handling', nan]	Paper Handling
+964	['Presentation Supplies', nan]	Presentation Supplies
+2636	['Shipping Supplies', nan]	Shipping Supplies
+5606	['Memorial Ceremony Supplies', nan]	Memorial Ceremony Supplies
+97	['Religious Items', nan]	Religious Items
+5455	['Wedding Ceremony Supplies', nan]	Wedding Ceremony Supplies
+313	['Computer Software', nan]	Computer Software
+5032	['Digital Goods & Currency', nan]	Digital Goods & Currency
+1279	['Video Game Software', nan]	Video Game Software
+499713	['Athletics', nan]	Athletics
+990	['Exercise & Fitness', nan]	Exercise & Fitness
+1001	['Indoor Games', nan]	Indoor Games
+1011	['Outdoor Recreation', nan]	Outdoor Recreation
+4648	['Game Timers', nan]	Game Timers
+3793	['Games', nan]	Games
+1249	['Outdoor Play Equipment', nan]	Outdoor Play Equipment
+3867	['Puzzles', nan]	Puzzles
+1253	['Toys', nan]	Toys
+5613	['Vehicle Parts & Accessories', nan]	Vehicle Parts & Accessories
+5614	['Vehicles', nan]	Vehicles
+3395	['Vehicles', 'Aircraft']	Aircraft
+1267	['Vehicles', 'Motor Vehicles']	Motor Vehicles
+916	['Vehicles', 'Motor Vehicles', 'Cars, Trucks & Vans']	Cars, Trucks & Vans
+3931	['Vehicles', 'Motor Vehicles', 'Golf Carts']	Golf Carts
+919	['Vehicles', 'Motor Vehicles', 'Motorcycles & Scooters']	Motorcycles & Scooters
+503031	['Vehicles', 'Motor Vehicles', 'Off-Road and All-Terrain Vehicles']	Off-Road and All-Terrain Vehicles
+920	['Vehicles', 'Motor Vehicles', 'Recreational Vehicles']	Recreational Vehicles
+3549	['Vehicles', 'Motor Vehicles', 'Snowmobiles']	Snowmobiles
+3540	['Vehicles', 'Watercraft']	Watercraft
+3095	['Vehicles', 'Watercraft', 'Motor Boats']	Motor Boats
+1130	['Vehicles', 'Watercraft', 'Personal Watercraft']	Personal Watercraft
+3087	['Vehicles', 'Watercraft', 'Sailboats']	Sailboats
+5644	['Vehicles', 'Watercraft', 'Yachts']	Yachts

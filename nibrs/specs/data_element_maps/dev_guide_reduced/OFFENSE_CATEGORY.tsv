@@ -1,0 +1,82 @@
+Group	Offense Category	NIBRS Code	XML Code	Offense Description	Crime Against
+A	Animal Cruelty Offenses	720	CRUELTY_TO_ANIMALS	Animal Cruelty	Society
+A	Arson	200	ARSON	Arson	Property
+A	Assault Offenses	13A	AGGRAVATED_ASSAULT	Aggravated Assault	Person
+A	Assault Offenses	13B	ASSAULT-SIMPLE	Simple Assault	Person
+A	Assault Offenses	13C	INTIMIDATION	Intimidation	Person
+A	Bribery	510	BRIBERY	Bribery	Property
+A	Burglary/Breaking & Entering	220	BURGLARY-BREAKING_ENTERING	Burglary/Breaking & Entering	Property
+A	Commerce Violations	58A	IMPORT_VIOLATIONS	Import Violations*	Society
+A	Commerce Violations	58B	EXPORT_VIOLATIONS	Export Violations*	Society
+A	Commerce Violations	61A	FEDERAL_LIQUOR_OFFENSES	Federal Liquor Offenses*	Society
+A	Commerce Violations	61B	FEDERAL_TOBACCO_OFFENSES	Federal Tobacco Offenses*	Society
+A	Commerce Violations	620	WILDLIFE_TRAFFICKING	Wildlife Trafficking*	Society
+A	Counterfeiting/Forgery	250	COUNTERFEIT-FORGERY	Counterfeiting/Forgery	Property
+A	Destruction/Damage/Vandalism of Property	290	DAMAGE-DESTRUCTION-VANDALISM_OF_PROPERTY	Destruction/Damage/Vandalism of Property	Property
+A	Drug/Narcotic Offenses	35A	DRUG-NARCOTIC_VIOLATIONS	Drug/Narcotic Violations	Society
+A	Drug/Narcotic Offenses	35B	DRUG-EQUIPMENT_VIOLATIONS	Drug Equipment Violations	Society
+A	Embezzlement	270	EMBEZZLEMENT	Embezzlement	Property
+A	Espionage	103	ESPIONAGE	Espionage*	Society
+A	Extortion/Blackmail	210	EXTORTION-BLACKMAIL	Extortion/Blackmail	Property
+A	Fraud Offenses	26A	FRAUD-FALSE_PRETENSES-SWINDLE-CONFIDENCE_GAME	False Pretenses/Swindle/Confidence Game	Property
+A	Fraud Offenses	26B	FRAUD-CREDIT_CARD-AUTOMATIC_TELLER_MACHINE	Credit Card/Automated Teller Machine Fraud	Property
+A	Fraud Offenses	26C	FRAUD-IMPERSONATION	Impersonation	Property
+A	Fraud Offenses	26D	FRAUD-WELFARE_FRAUD	Welfare Fraud	Property
+A	Fraud Offenses	26E	FRAUD-BY_WIRE	Wire Fraud	Property
+A	Fraud Offenses	26F	IDENTITY_THEFT	Identity Theft	Property
+A	Fraud Offenses	26G	HACKING-COMPUTER_INVASION	Hacking/Computer Invasion	Property
+A	Fraud Offenses	26H	MONEY_LAUNDERING	Money Laundering*	Society
+A	Fugitive Offenses	49A	FUGITIVE-HARBORING_ESCAPEE-CONCEALING_FROM_ARREST	Harboring Escapee/Concealing from Arrest*	Society
+A	Fugitive Offenses	49B	FUGITIVE-FLIGHT_TO_AVOID_PROSECUTION	Flight to Avoid Prosecution*	Society
+A	Fugitive Offenses	49C	FUGITIVE-FLIGHT_TO_AVOID_DEPORTATION	Flight to Avoid Deportation*	Society
+A	Gambling Offenses	39A	BETTING-WAGERING	Betting/Wagering	Society
+A	Gambling Offenses	39B	GAMBLING-OPERATING_PROMOTING_ASSISTING	Operating/Promoting/Assisting Gambling	Society
+A	Gambling Offenses	39C	GAMBLING-EQUIPMENT_VIOLATION	Gambling Equipment Violations	Society
+A	Gambling Offenses	39D	SPORTS_TAMPERING	Sports Tampering	Society
+A	Homicide Offenses	09A	MANSLAUGHTER_NONNEGLIGENT-MURDER	Murder and Nonnegligent Manslaughter	Person
+A	Homicide Offenses	09B	MANSLAUGHTER_NEGLIGENT	Negligent Manslaughter	Person
+A	Homicide Offenses	09C	JUSTIFIABLE_HOMICIDE	Justifiable Homicide	Not a Crime
+A	Human Trafficking	64A	HUMAN_TRAFFICKING-COMMERCIAL_SEX_ACTS	Human Trafficking, Commercial Sex Acts	Person
+A	Human Trafficking	64B	HUMAN_TRAFFICKING-INVOLUNTARY_SERVITURE	Human Trafficking, Involuntary Servitude	Person
+A	Immigration Violations	30A	IMMIGRATION-ILLEGAL_ENTRY_INTO_US	Illegal Entry into the United States*	Society
+A	Immigration Violations	30B	IMMIGRATION-FALSE_CITIZENSHIP	False Citizenship*	Society
+A	Immigration Violations	30C	IMMIGRATION-SMUGGLING_ALIENS	Smuggling Aliens*	Society
+A	Immigration Violations	30D	IMMIGRATION-RE_ENTRY_AFTER_DEPORTATION	Re-entry after Deportation*	Society
+A	Kidnapping/Abduction	100	KIDNAPPING-ABDUCTION	Kidnapping/Abduction	Person
+A	Larceny/Theft Offenses	23A	POCKET_PICKING	Pocket-picking	Property
+A	Larceny/Theft Offenses	23B	PURSE_SNATCHING	Purse-snatching	Property
+A	Larceny/Theft Offenses	23C	SHOPLIFTING	Shoplifting	Property
+A	Larceny/Theft Offenses	23D	LARCENY-FROM_BUILDING	Theft From Building	Property
+A	Larceny/Theft Offenses	23E	LARCENY-FROM_COIN_OPERATED_MACHINE	Theft From Coin-Operated Machine or Device	Property
+A	Larceny/Theft Offenses	23F	LARCENY-FROM_AUTO	Theft From Motor Vehicle	Property
+A	Larceny/Theft Offenses	23G	LARCENY-PARTS_FROM_VEHICLE	Theft of Motor Vehicle Parts or Accessories	Property
+A	Larceny/Theft Offenses	23H	LARCENY	All Other Larceny	Property
+A	Motor Vehicle Theft	240	MOTOR_VEHICLE_THEFT	Motor Vehicle Theft	Property
+A	Pornography/Obscene Material	370	OBSCENE_MATERIAL-PORNOGRAPHY	Pornography/Obscene Material	Society
+A	Prostitution Offenses	40A	PROSTITUTION	Prostitution	Society
+A	Prostitution Offenses	40B	PROSTITUTION-ASSISTING_OR_PROMOTING	Assisting or Promoting Prostitution	Society
+A	Prostitution Offenses	40C	PROSTITUTION-PURCHASING	Purchasing Prostitution	Society
+A	Robbery	120	ROBBERY	Robbery	Property
+A	Sex Offenses	11A	RAPE	Rape	Person
+A	Sex Offenses	11B	SODOMY	Sodomy	Person
+A	Sex Offenses	11C	SEX_ASSAULT-OBJECT	Sexual Assault With An Object	Person
+A	Sex Offenses	11D	FONDLING	Fondling	Person
+A	Sex Offenses	36A	INCEST	Incest	Person
+A	Sex Offenses	36B	RAPE-STATUTORY	Statutory Rape	Person
+A	Sex Offenses	360	SEX_OFFENDER_REGISTRATION_VIOLATION	Failure to Register as a Sex Offender*	Society
+A	Stolen Property Offenses	280	STOLEN_PROPERTY_OFFENSES	Stolen Property Offenses	Property
+A	Treason	101	TREASON	Treason*	Society
+A	Weapon Law Violations	520	WEAPON_LAW_VIOLATIONS	Weapon Law Violations	Society
+A	Weapon Law Violations	521	FIREARM_ACT_VIOLATION	Violation of National Firearm Act of 1934*	Society
+A	Weapon Law Violations	522	WEAPONS_OF_MASS_DESTRUCTION	Weapons of Mass Destruction*	Society
+A	Weapon Law Violations	526	EXPLOSIVES	Explosives*	Society
+B	Bond Default	90K	FAILURE_TO_APPEAR	Failure to Appear*	Society
+B	Curfew/Loitering/Vagrancy Violations	90B	CURFEW-LOITERING-VAGRANCY_VIOLATIONS	Curfew/Loitering/Vagrancy Violations	Society
+B	Disorderly Conduct	90C	DISORDERLY_CONDUCT	Disorderly Conduct	Society
+B	Driving Under the Influence	90D	DRIVING_UNDER_INFLUENCE	Driving Under the Influence	Society
+B	Family Offenses, Nonviolent	90F	FAMILY_OFFENSES-NONVIOLENT	Family Offenses, Nonviolent	Society
+B	Federal Resource Violations	90L	FEDERAL_RESOURCE_VIOLATIONS	Federal Resource Violations*	Society
+B	Liquor Law Violations	90G	LIQUOR_LAW_VIOLATIONS	Liquor Law Violations	Society
+B	Perjury	90M	PERJURY	Perjury*	Society
+B	Trespass of Real Property	90J	TRESPASSING	Trespass of Real Property	Society
+B	All Other Offenses	90Z	ALL_OTHER_OFFENSES	All Other Offenses	Person, Property, or Society

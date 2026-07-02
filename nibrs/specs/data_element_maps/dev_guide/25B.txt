@@ -1,0 +1,8 @@
+Officer Type, Officer Assignment Code, Officer Assignment Description, Alone/Assisted
+Uniformed F Two-Officer Vehicle,
+Uniformed G One-Officer Vehicle, Alone
+Uniformed H One-Officer Vehicle, Assisted
+Non-Uniformed I Detective or Special Assignment, Alone
+Non-Uniformed J Detective or Special Assignment, Assisted
+Other K Other, Alone
+Other L Other, Assisted

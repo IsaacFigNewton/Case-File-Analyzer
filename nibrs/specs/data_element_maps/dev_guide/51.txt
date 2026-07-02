@@ -1,0 +1,4 @@
+Arrestee Resident Status Code, Arrestee Resident Status Description
+N Nonresident
+R Resident
+U Unknown

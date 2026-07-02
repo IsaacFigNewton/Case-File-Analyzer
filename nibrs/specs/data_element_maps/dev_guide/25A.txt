@@ -1,0 +1,12 @@
+Officer Circumstance Code, Officer Circumstance Description
+01 Responding to Disturbance Call (Family Quarrels, Person with Firearm, Etc.)
+02 Burglaries in Progress or Pursuing Burglary Suspects
+03 Robberies in Progress or Pursuing Robbery Suspects
+04 Attempting Other Arrests
+05 Civil Disorder (Riot, Mass Disobedience)
+06 Handling, Transporting, Custody of Prisoners
+07 Investigating Suspicious Persons or Circumstances
+08 Ambush–No Warning
+09 Handling Persons with Mental Illness
+10 Traffic Pursuits and Stops
+11 All Other

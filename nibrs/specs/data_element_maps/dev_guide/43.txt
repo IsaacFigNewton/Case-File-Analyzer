@@ -1,0 +1,4 @@
+Arrest Type Code, Arrest Type Description
+O On-View Arrest (apprehension without a warrant or previous incident report)
+S Summoned/Cited (not taken into custody)
+T Taken Into Custody (based on a warrant and/or previously submitted incident report)

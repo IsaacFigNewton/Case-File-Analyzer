@@ -1,0 +1,4 @@
+Offender Sex Code, Offender Sex Description
+F Female
+M Male
+U Unknown

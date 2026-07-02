@@ -1,0 +1,5 @@
+Item, Item Description
+A Alcohol
+C Computer Equipment (Handheld Devices)
+D Drugs/Narcotics
+N Not Applicable (Mutually Exclusive)

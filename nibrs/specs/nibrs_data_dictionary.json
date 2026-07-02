@@ -1,0 +1,1646 @@
+{
+  "database_schema": "NIBRS",
+  "description": "National Incident-Based Reporting System Data Dictionary",
+  "tables": {
+    "NIBRS_ACTIVITY_TYPE": {
+      "columns": [
+        {
+          "column_name": "ACTIVITY_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "ACTIVITY_TYPE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Activity code. [Data Element 25A]"
+        },
+        {
+          "column_name": "ACTIVITY_TYPE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Activity description."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_AGE": {
+      "columns": [
+        {
+          "column_name": "AGE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "AGE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Age code, adapted from the NIBRS spec."
+        },
+        {
+          "column_name": "AGE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Age description."
+        }
+      ]
+    },
+    "NIBRS_ARRESTEE": {
+      "columns": [
+        {
+          "column_name": "ARRESTEE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "INCIDENT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to incident."
+        },
+        {
+          "column_name": "ARRESTEE_SEQ_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "Y",
+          "comments": "Sequence number assigned to each arrestee in the incident. [Data Element 40]"
+        },
+        {
+          "column_name": "ARREST_NUM",
+          "data_type": "VARCHAR2",
+          "size_limit": 12,
+          "nullable": "Y",
+          "comments": "Arrest Transaction Number is used to assign a unique identifier to each arrest report submitted. The arrest transaction number may be the incident number of the incident relating to the arrest or a separate transaction number relating to the arrest. [Data Element 41]"
+        },
+        {
+          "column_name": "ARREST_DATE",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "The date of the arrest. [Data Element 42]"
+        },
+        {
+          "column_name": "ARREST_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "How the offender was arrested. [Data Element 43]"
+        },
+        {
+          "column_name": "MULTIPLE_INDICATOR",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "C = The arrestee was involved in more than one incident and should be counted for this incident; M = The arrestee was involved in more than one incident, is an duplicate arrestee, and should not be counted; N = Not applicable. [Data Element 44]"
+        },
+        {
+          "column_name": "OFFENSE_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "The offense type for which the arrestee was apprehended. This does not have to match any of the offense types in the incident. [Data Element 45]"
+        },
+        {
+          "column_name": "AGE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "The ID for the age type of an individual arrestee. Used to capture non-numeric values for age in years (AGE_NUM). References NIBRS_AGE. [Data Element 47]"
+        },
+        {
+          "column_name": "AGE_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The age in years of an individual arrestee. Only used when AGE_ID = 5 (Age in Years). Value is exact age or average. When age range is populated, the system will store the average age here, decimal value truncated. (For data before 2016 it cannot be determined if this value is exact age or average) [Data Element 47]"
+        },
+        {
+          "column_name": "SEX_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The sex (gender) of an individual arrestee. (M = Male; F = Female; U = Unknown) [Data Element 48]"
+        },
+        {
+          "column_name": "RACE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "The race of an individual arrestee. References REF_RACE. [Data Element 49]"
+        },
+        {
+          "column_name": "ETHNICITY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The ethnicity of an individual arrestee. References NIBRS_ETHNICITY. [Data Element 50]"
+        },
+        {
+          "column_name": "RESIDENT_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The arrestee was a resident in the reporting agency's jurisdiction. R = Resident; N = Nonresident; U = Unknown [Data Element 51]"
+        },
+        {
+          "column_name": "UNDER_18_DISPOSITION_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The arrestee detention when the arrestee is under18 years of age or when the arrestee average age was under18 years of age. H = Handled Within Department; R = Referred to Other Authorities. [Data Element 52]"
+        },
+        {
+          "column_name": "CLEARANCE_IND",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Unused."
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Unused."
+        },
+        {
+          "column_name": "AGE_RANGE_LOW_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The lower value for the age range of the arrestee. (This data is not available before 2016) [Data Element 47]"
+        },
+        {
+          "column_name": "AGE_RANGE_HIGH_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The upper value for the age range of the arrestee. (This data is not available before 2016) [Data Element 47]"
+        }
+      ]
+    },
+    "NIBRS_ARRESTEE_WEAPON": {
+      "columns": [
+        {
+          "column_name": "ARRESTEE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to arrestee."
+        },
+        {
+          "column_name": "WEAPON_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to weapon type."
+        },
+        {
+          "column_name": "NIBRS_ARRESTEE_WEAPON_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "Unique ID for this record."
+        }
+      ]
+    },
+    "NIBRS_ARREST_TYPE": {
+      "columns": [
+        {
+          "column_name": "ARREST_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "ARREST_TYPE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Arrest type code. [Data Element 43]"
+        },
+        {
+          "column_name": "ARREST_TYPE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Arrest type description."
+        }
+      ]
+    },
+    "NIBRS_ASSIGNMENT_TYPE": {
+      "columns": [
+        {
+          "column_name": "ASSIGNMENT_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "ASSIGNMENT_TYPE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Officer assignment type code. [Data Element 25B]"
+        },
+        {
+          "column_name": "ASSIGNMENT_TYPE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Officer assignment type description."
+        }
+      ]
+    },
+    "NIBRS_BIAS_LIST": {
+      "columns": [
+        {
+          "column_name": "BIAS_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal bias ID."
+        },
+        {
+          "column_name": "BIAS_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Bias code from the tech spec. [Data Element 8A]"
+        },
+        {
+          "column_name": "BIAS_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Bias name from the tech spec."
+        },
+        {
+          "column_name": "BIAS_CATEGORY",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "The category of bias (ex: Race, Religion, etc.)"
+        },
+        {
+          "column_name": "BIAS_DESC",
+          "data_type": "VARCHAR2",
+          "size_limit": 200,
+          "nullable": "Y",
+          "comments": "Bias description (longer description from the tech spec)."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_BIAS_MOTIVATION": {
+      "columns": [
+        {
+          "column_name": "BIAS_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to Bias."
+        },
+        {
+          "column_name": "OFFENSE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Offense."
+        }
+      ]
+    },
+    "NIBRS_CIRCUMSTANCES": {
+      "columns": [
+        {
+          "column_name": "CIRCUMSTANCES_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "CIRCUMSTANCES_TYPE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Indictor for the type of offense this circumstance applies to. A = Aggravated Assault and Murder; N = Negligent Manslaughter (only use 1); J = Justifiable Homicide (only use 1)."
+        },
+        {
+          "column_name": "CIRCUMSTANCES_CODE",
+          "data_type": "NUMBER",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Circumstances code. [Data Element 31]"
+        },
+        {
+          "column_name": "CIRCUMSTANCES_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Circumstances name."
+        }
+      ]
+    },
+    "NIBRS_CLEARED_EXCEPT": {
+      "columns": [
+        {
+          "column_name": "CLEARED_EXCEPT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "CLEARED_EXCEPT_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Clearance code."
+        },
+        {
+          "column_name": "CLEARED_EXCEPT_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Exceptional Clearance name."
+        },
+        {
+          "column_name": "CLEARED_EXCEPT_DESC",
+          "data_type": "VARCHAR2",
+          "size_limit": 300,
+          "nullable": "Y",
+          "comments": "Exceptional Clearance description."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_CRIMINAL_ACT": {
+      "columns": [
+        {
+          "column_name": "CRIMINAL_ACT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal Criminal Activity Type ID."
+        },
+        {
+          "column_name": "OFFENSE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal Offense ID."
+        }
+      ]
+    },
+    "NIBRS_CRIMINAL_ACT_TYPE": {
+      "columns": [
+        {
+          "column_name": "CRIMINAL_ACT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal unique ID."
+        },
+        {
+          "column_name": "CRIMINAL_ACT_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "NIBRS Criminal Activity Code. [Data Element 12]"
+        },
+        {
+          "column_name": "CRIMINAL_ACT_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Criminal Activity name."
+        },
+        {
+          "column_name": "CRIMINAL_ACT_DESC",
+          "data_type": "VARCHAR2",
+          "size_limit": 200,
+          "nullable": "Y",
+          "comments": "Criminal Activity description."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_DRUG_MEASURE_TYPE": {
+      "columns": [
+        {
+          "column_name": "DRUG_MEASURE_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "DRUG_MEASURE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Type of drug measurement. [Data Element 22]"
+        },
+        {
+          "column_name": "DRUG_MEASURE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Drug measurement type name."
+        }
+      ]
+    },
+    "NIBRS_ETHNICITY": {
+      "columns": [
+        {
+          "column_name": "ETHNICITY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "ETHNICITY_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Ethnicity code from the tech spec."
+        },
+        {
+          "column_name": "ETHNICITY_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Ethnicity name from the tech spec."
+        }
+      ]
+    },
+    "NIBRS_INCIDENT": {
+      "columns": [
+        {
+          "column_name": "AGENCY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal agency ID. References REF_AGENCY."
+        },
+        {
+          "column_name": "INCIDENT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal unique incident ID."
+        },
+        {
+          "column_name": "NIBRS_MONTH_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "NIBRS month ID. References NIBRS_MONTH."
+        },
+        {
+          "column_name": "INCIDENT_NUMBER",
+          "data_type": "VARCHAR2",
+          "size_limit": 15,
+          "nullable": "Y",
+          "comments": "The number assigned by the reporting agency to each Group A Incident Report to uniquely identify the incident (e.g. The LEA's Case Number). [Data Element 2]"
+        },
+        {
+          "column_name": "CARGO_THEFT_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Indicates whether or not the incident involved a Cargo Theft (Y/N). [Data Element 2A]"
+        },
+        {
+          "column_name": "SUBMISSION_DATE",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "The date the incident was submitted. This is internal metadata."
+        },
+        {
+          "column_name": "INCIDENT_DATE",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "When the incident occurred or the beginning of the time-period in which it occurred. [Data Element 3]"
+        },
+        {
+          "column_name": "REPORT_DATE_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "R = The date of the incident is unknown so the incident date is the date the incident was reported. [Data Element 3]"
+        },
+        {
+          "column_name": "INCIDENT_HOUR",
+          "data_type": "NUMBER",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "The hour when the incident occurred or the beginning of the time period in which it occurred. [Data Element 3]"
+        },
+        {
+          "column_name": "CLEARED_EXCEPT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Used to indicate whether or not the incident is cleared by exceptional means. ID references NIBRS_CLEARED_EXCEPT. NULL if not exceptionally cleared. [Data Element 4]"
+        },
+        {
+          "column_name": "CLEARED_EXCEPT_DATE",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "The date the incident is cleared by exceptional means. NULL if not exceptionally cleared. [Data Element 5]"
+        },
+        {
+          "column_name": "INCIDENT_STATUS",
+          "data_type": "NUMBER",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The publication status for the incident. See PUB_STATUS_DESC. This is internal metadata."
+        },
+        {
+          "column_name": "DATA_HOME",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "There is no staging for NIBRS. Always C."
+        },
+        {
+          "column_name": "DDOCNAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Human-readable unique identifier for this record. This is internal metadata."
+        },
+        {
+          "column_name": "ORIG_FORMAT",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The format the data was in when it was submitted to the system. F = Flat File; X = XML; NULL = Migrated. This is internal metadata."
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Unused."
+        },
+        {
+          "column_name": "DID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "The document ID for this record. This is internal metadata."
+        }
+      ]
+    },
+    "NIBRS_INJURY": {
+      "columns": [
+        {
+          "column_name": "INJURY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "INJURY_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Injury type code. [Data Element 33]"
+        },
+        {
+          "column_name": "INJURY_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Injury type name."
+        }
+      ]
+    },
+    "NIBRS_JUSTIFIABLE_FORCE": {
+      "columns": [
+        {
+          "column_name": "JUSTIFIABLE_FORCE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "JUSTIFIABLE_FORCE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Justifiable homicide circumstance code. [Data Element 32]"
+        },
+        {
+          "column_name": "JUSTIFIABLE_FORCE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Circumstance name."
+        }
+      ]
+    },
+    "NIBRS_LOCATION_TYPE": {
+      "columns": [
+        {
+          "column_name": "LOCATION_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal location ID."
+        },
+        {
+          "column_name": "LOCATION_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Location code from the tech spec. [Data Element 9]"
+        },
+        {
+          "column_name": "LOCATION_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Location name from the tech spec."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_MONTH": {
+      "columns": [
+        {
+          "column_name": "NIBRS_MONTH_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal month ID."
+        },
+        {
+          "column_name": "AGENCY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal agency ID. References REF_AGENCY. [Data Element 1]"
+        },
+        {
+          "column_name": "MONTH_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 2,
+          "nullable": "N",
+          "comments": "The month in the year (1-12)."
+        },
+        {
+          "column_name": "DATA_YEAR",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "The calendar year."
+        },
+        {
+          "column_name": "REPORTED_STATUS",
+          "data_type": "VARCHAR2",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Reported status for the month. I = There in incident data for this month (Incident, Group B Incident, Orphan Data, Arrest, etc.); Z = Agency reported there was zero activity for the month; U = Unreported. [Level 0]"
+        },
+        {
+          "column_name": "REPORT_DATE",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "The provided date for the NIBRS report. For informational purposes only."
+        },
+        {
+          "column_name": "PREPARED_DATE",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "The provided prepared date for the NIBRS report. For informational purposes only."
+        },
+        {
+          "column_name": "UPDATE_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "N",
+          "comments": "Indicates that the data has been updated since the last NIBRS to Summary conversion (Y/N)."
+        },
+        {
+          "column_name": "ORIG_FORMAT",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "N",
+          "comments": "This is the format the report was in when it was first submitted to the system. X = XML; F = Flat File; G = System Generated; U = Unknown. For informational purposes only."
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "The line number in the flat file. For informational purposes only."
+        },
+        {
+          "column_name": "DATA_HOME",
+          "data_type": "VARCHAR2",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "NIBRS does not have staging, so this is always C (Core)."
+        },
+        {
+          "column_name": "DDOCNAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 50,
+          "nullable": "Y",
+          "comments": "Document identifier for this record."
+        },
+        {
+          "column_name": "DID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Ingestion document ID for this record."
+        }
+      ]
+    },
+    "NIBRS_OFFENDER": {
+      "columns": [
+        {
+          "column_name": "OFFENDER_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Unique ID."
+        },
+        {
+          "column_name": "INCIDENT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Incident."
+        },
+        {
+          "column_name": "OFFENDER_SEQ_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "Sequence number from for each offender in an incident. [Data Element 36]"
+        },
+        {
+          "column_name": "AGE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The ID for the age type of an offender when the reported crime occurred. Used to capture non-numeric values for age in years (AGE_NUM). References NIBRS_AGE. [Data Element 37]"
+        },
+        {
+          "column_name": "AGE_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The age in years of an offender when the reported crime occurred. Only used when AGE_ID = 5 (Age in Years). Value is exact age or average. When age range is populated, the system will store the average age here, decimal value truncated. (For data before 2016 it cannot be determined if this value is exact age or average) [Data Element 37]"
+        },
+        {
+          "column_name": "SEX_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The sex (gender) of an offender. (M = Male; F = Female; U = Unknown) [Data Element 38]"
+        },
+        {
+          "column_name": "RACE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The race of an individual victim. References REF_RACE. [Data Element 39]"
+        },
+        {
+          "column_name": "ETHNICITY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The ethnicity of an offender. References NIBRS_ETHNICITY. [Data Element 39A]"
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Unused."
+        },
+        {
+          "column_name": "AGE_RANGE_LOW_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The lower value for the age range of the offender when the reported crime occurred. (This data is not available before 2016) [Data Element 37]"
+        },
+        {
+          "column_name": "AGE_RANGE_HIGH_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The upper value for the age range of the offender when the reported crime occurred. (This data is not available before 2016) [Data Element 37]"
+        }
+      ]
+    },
+    "NIBRS_OFFENSE": {
+      "columns": [
+        {
+          "column_name": "OFFENSE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal unique ID."
+        },
+        {
+          "column_name": "INCIDENT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to parent Incident."
+        },
+        {
+          "column_name": "OFFENSE_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to type of offense. [Data Element 6]"
+        },
+        {
+          "column_name": "ATTEMPT_COMPLETE_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Whether the offense was attempted or completed. A = Attempted; C = Completed [Data Element 7]"
+        },
+        {
+          "column_name": "LOCATION_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to the type of location/premises where each offense took place. [Data Element 9]"
+        },
+        {
+          "column_name": "NUM_PREMISES_ENTERED",
+          "data_type": "NUMBER",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Total number of structures (premises) entered when offense is Burglary and location type is Hotel or Storage Facility. [Data Element 10]"
+        },
+        {
+          "column_name": "METHOD_ENTRY_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Method of entry of a structure when offense is Burglary. F = Force; N = No Force. [Data Element 11]"
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Location in the source flat file (Obsolete)."
+        }
+      ]
+    },
+    "NIBRS_OFFENSE_TYPE": {
+      "columns": [
+        {
+          "column_name": "OFFENSE_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal unique ID for this offense type."
+        },
+        {
+          "column_name": "OFFENSE_CODE",
+          "data_type": "VARCHAR2",
+          "size_limit": 5,
+          "nullable": "Y",
+          "comments": "NIBRS Offense Code. [Data Element 6]"
+        },
+        {
+          "column_name": "OFFENSE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "NIBRS Offense name."
+        },
+        {
+          "column_name": "CRIME_AGAINST",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "The type of entity this is a crime against (Person, Property, Society, Not a Crime - but tracked)."
+        },
+        {
+          "column_name": "CT_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "This offense can be the primary offense in a Cargo Theft (Y/N)."
+        },
+        {
+          "column_name": "HC_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "This offense can be the primary offense in a Hate Crime (Y/N)."
+        },
+        {
+          "column_name": "HC_CODE",
+          "data_type": "VARCHAR2",
+          "size_limit": 5,
+          "nullable": "Y",
+          "comments": "The corresponding Hate Crime offense code from the Hate Crime tech spec."
+        },
+        {
+          "column_name": "OFFENSE_CATEGORY_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "The NIBRS category for this offense."
+        },
+        {
+          "column_name": "COUNT_METHOD",
+          "data_type": "VARCHAR2",
+          "size_limit": 20,
+          "nullable": "Y",
+          "comments": "The method used to count offenses. VICTIM = Count the number of victims of the offense; OFFENSE = Count the number of offenses; SPECIAL = There are special rules around how to count these."
+        },
+        {
+          "column_name": "OFFENSE_GROUP",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Offense Group (A/B)."
+        },
+        {
+          "column_name": "OFFENSE_HIER_LEVEL",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Offense hierarchy level used for NIBRS to Summary conversion."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_PROPERTY": {
+      "columns": [
+        {
+          "column_name": "PROPERTY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal unique record ID."
+        },
+        {
+          "column_name": "INCIDENT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to the associated incident."
+        },
+        {
+          "column_name": "PROP_LOSS_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "ID for the property loss/recovery type. [Data Element 14]"
+        },
+        {
+          "column_name": "STOLEN_COUNT",
+          "data_type": "NUMBER",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "How many motor vehicles were stolen when offense is Motor Vehicle Theft. [Data Element 18]"
+        },
+        {
+          "column_name": "RECOVERED_COUNT",
+          "data_type": "NUMBER",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "How many of the motor vehicles reported stolen in STOLEN_COUNT were recovered. [Data Element 19]"
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Line number from the source NIBRS flat file (Obsolete)."
+        }
+      ]
+    },
+    "NIBRS_PROPERTY_DESC": {
+      "columns": [
+        {
+          "column_name": "PROPERTY_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "Reference to property."
+        },
+        {
+          "column_name": "PROP_DESC_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to property description."
+        },
+        {
+          "column_name": "PROPERTY_VALUE",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "Y",
+          "comments": "Total dollar value (in whole dollars) of the property that was burned (includes damage caused in fighting the fire),counterfeited, destroyed/damaged/vandalized,recovered,seized,stolen,etc...,as a result of the incident. When the value is unknown, one dollar (1) is entered. [Data Element 16]"
+        },
+        {
+          "column_name": "DATE_RECOVERED",
+          "data_type": "DATE",
+          "size_limit": 7,
+          "nullable": "Y",
+          "comments": "Date property was recovered when it was previously stolen within the LEA jurisdiction. [Data Element 17]"
+        },
+        {
+          "column_name": "NIBRS_PROP_DESC_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "Internal ID for this record."
+        }
+      ]
+    },
+    "NIBRS_PROP_DESC_TYPE": {
+      "columns": [
+        {
+          "column_name": "PROP_DESC_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "PROP_DESC_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Property description code. [Data Element 15]"
+        },
+        {
+          "column_name": "PROP_DESC_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Property description text."
+        }
+      ]
+    },
+    "NIBRS_PROP_LOSS_TYPE": {
+      "columns": [
+        {
+          "column_name": "PROP_LOSS_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "ID. Corresponds to the data values in the NIBRS spec. [Data Element 14]"
+        },
+        {
+          "column_name": "PROP_LOSS_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Name of the loss/recovery type."
+        },
+        {
+          "column_name": "PROP_LOSS_DESC",
+          "data_type": "VARCHAR2",
+          "size_limit": 300,
+          "nullable": "Y",
+          "comments": "Property loss/recovery description."
+        }
+      ]
+    },
+    "NIBRS_RELATIONSHIP": {
+      "columns": [
+        {
+          "column_name": "RELATIONSHIP_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "RELATIONSHIP_CODE",
+          "data_type": "CHAR",
+          "size_limit": 2,
+          "nullable": "Y",
+          "comments": "Relationship code. [Data Element 35]"
+        },
+        {
+          "column_name": "RELATIONSHIP_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Relationship name."
+        }
+      ]
+    },
+    "NIBRS_SUSPECTED_DRUG": {
+      "columns": [
+        {
+          "column_name": "SUSPECTED_DRUG_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to drug type."
+        },
+        {
+          "column_name": "PROPERTY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Property."
+        },
+        {
+          "column_name": "EST_DRUG_QTY",
+          "data_type": "NUMBER",
+          "size_limit": 18,
+          "nullable": "Y",
+          "comments": "Estimated quantity of drugs or narcotics seized in a drug case. Mandatory when Offense is Drug/Narcotic Violations, Type Property Loss is Seized, and Property Description is Drugs/Narcotics. [Data Element 21]"
+        },
+        {
+          "column_name": "DRUG_MEASURE_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Type of measurement used in quantifying drugs or narcotics seized in a drug case. [Data Element 22]"
+        },
+        {
+          "column_name": "NIBRS_SUSPECTED_DRUG_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "Unique ID for this record."
+        }
+      ]
+    },
+    "NIBRS_SUSPECTED_DRUG_TYPE": {
+      "columns": [
+        {
+          "column_name": "SUSPECTED_DRUG_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "SUSPECTED_DRUG_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Suspected drug type code. [Data Element 20]"
+        },
+        {
+          "column_name": "SUSPECTED_DRUG_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Suspected drug type description."
+        }
+      ]
+    },
+    "NIBRS_SUSPECT_USING": {
+      "columns": [
+        {
+          "column_name": "SUSPECT_USING_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to Suspected of Using type."
+        },
+        {
+          "column_name": "OFFENSE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Offense."
+        }
+      ]
+    },
+    "NIBRS_USING_LIST": {
+      "columns": [
+        {
+          "column_name": "SUSPECT_USING_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal unique ID."
+        },
+        {
+          "column_name": "SUSPECT_USING_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "Suspected of Using Code. [Data Element 8]"
+        },
+        {
+          "column_name": "SUSPECT_USING_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Suspected of Using name."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_VICTIM": {
+      "columns": [
+        {
+          "column_name": "VICTIM_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Internal ID."
+        },
+        {
+          "column_name": "INCIDENT_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to the Incident."
+        },
+        {
+          "column_name": "VICTIM_SEQ_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "A sequence number for each victim in an incident. [Data Element 23]"
+        },
+        {
+          "column_name": "VICTIM_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Used to categorize the victim associated with the incident. [Data Element 25]"
+        },
+        {
+          "column_name": "ASSIGNMENT_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The victim officer's type of assignment when the LEOKA offense occurred. [Data Element 25B]"
+        },
+        {
+          "column_name": "ACTIVITY_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The type of activity in which the law enforcement officer was engaged at the time the officer was killed or assaulted in the line of duty. [Data Element 25A]"
+        },
+        {
+          "column_name": "OUTSIDE_AGENCY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "Y",
+          "comments": "Reference to the officer agency when an officer from another jurisdiction is killed or assaulted in the line of duty in the reporting agency jurisdiction. No entry is required in this data element when an officer is killed or assaulted in his/her own jurisdiction. [Data Element 25C]"
+        },
+        {
+          "column_name": "AGE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The ID for the age type of an individual victim when the reported crime occurred. Used to capture non-numeric values for age in years (AGE_NUM). References NIBRS_AGE. [Data Element 26]"
+        },
+        {
+          "column_name": "AGE_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The age in years of an individual victim when the reported crime occurred. Only used when AGE_ID = 5 (Age in Years). Value is exact age or average. When age range is populated, the system will store the average age here, decimal value truncated. (For data before 2016 it cannot be determined if this value is exact age or average) [Data Element 26]"
+        },
+        {
+          "column_name": "SEX_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The sex (gender) of an individual victim. (M = Male; F = Female; U = Unknown) [Data Element 27]"
+        },
+        {
+          "column_name": "RACE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The race of an individual victim. References REF_RACE. [Data Element 28]"
+        },
+        {
+          "column_name": "ETHNICITY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "The ethnicity of an individual victim when Type of Victim is Individual or Law Enforcement Officer. References NIBRS_ETHNICITY. [Data Element 29]"
+        },
+        {
+          "column_name": "RESIDENT_STATUS_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The victim was a resident in the reporting agency's jurisdiction at the time of the incident. R = Resident; N = Nonresident [Data Element 30]"
+        },
+        {
+          "column_name": "FF_LINE_NUMBER",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "Y",
+          "comments": "Unused."
+        },
+        {
+          "column_name": "AGE_RANGE_LOW_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The lower value for the age range of the victim when the reported crime occurred. (This data is not available before 2016) [Data Element 26]"
+        },
+        {
+          "column_name": "AGE_RANGE_HIGH_NUM",
+          "data_type": "NUMBER",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "The upper value for the age range of the victim when the reported crime occurred. (This data is not available before 2016) [Data Element 26]"
+        }
+      ]
+    },
+    "NIBRS_VICTIM_CIRCUMSTANCES": {
+      "columns": [
+        {
+          "column_name": "VICTIM_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Victim."
+        },
+        {
+          "column_name": "CIRCUMSTANCES_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to Circumstance type."
+        },
+        {
+          "column_name": "JUSTIFIABLE_FORCE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Reference to Justifiable Force subtype."
+        }
+      ]
+    },
+    "NIBRS_VICTIM_INJURY": {
+      "columns": [
+        {
+          "column_name": "VICTIM_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Victim."
+        },
+        {
+          "column_name": "INJURY_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Reference to Injury type."
+        }
+      ]
+    },
+    "NIBRS_VICTIM_OFFENDER_REL": {
+      "columns": [
+        {
+          "column_name": "VICTIM_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to victim."
+        },
+        {
+          "column_name": "OFFENDER_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to offender. [Data Element 34]"
+        },
+        {
+          "column_name": "RELATIONSHIP_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Relationship type. [Data Element 35]"
+        },
+        {
+          "column_name": "NIBRS_VICTIM_OFFENDER_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "Internal record ID."
+        }
+      ]
+    },
+    "NIBRS_VICTIM_OFFENSE": {
+      "columns": [
+        {
+          "column_name": "VICTIM_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Victim."
+        },
+        {
+          "column_name": "OFFENSE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Reference to Offense."
+        }
+      ]
+    },
+    "NIBRS_VICTIM_TYPE": {
+      "columns": [
+        {
+          "column_name": "VICTIM_TYPE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal ID for the victim type."
+        },
+        {
+          "column_name": "VICTIM_TYPE_CODE",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "NIBRS code for the victim type from tech spec. [Data Element 25]"
+        },
+        {
+          "column_name": "VICTIM_TYPE_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Victim type name from the tech spec."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    },
+    "NIBRS_WEAPON": {
+      "columns": [
+        {
+          "column_name": "WEAPON_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Weapon type ID."
+        },
+        {
+          "column_name": "OFFENSE_ID",
+          "data_type": "NUMBER",
+          "size_limit": 10,
+          "nullable": "N",
+          "comments": "Offense ID."
+        },
+        {
+          "column_name": "NIBRS_WEAPON_ID",
+          "data_type": "NUMBER",
+          "size_limit": null,
+          "nullable": "N",
+          "comments": "Internal sequence-based ID."
+        }
+      ]
+    },
+    "NIBRS_WEAPON_TYPE": {
+      "columns": [
+        {
+          "column_name": "WEAPON_ID",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "N",
+          "comments": "Internal weapon type ID."
+        },
+        {
+          "column_name": "WEAPON_CODE",
+          "data_type": "VARCHAR2",
+          "size_limit": 3,
+          "nullable": "Y",
+          "comments": "Weapon type code. 'A' signifies an automatic weapon. [Data Element 13]"
+        },
+        {
+          "column_name": "WEAPON_NAME",
+          "data_type": "VARCHAR2",
+          "size_limit": 100,
+          "nullable": "Y",
+          "comments": "Weapon type name."
+        },
+        {
+          "column_name": "SHR_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "This weapon type is also valid for SHR (Y/N)."
+        },
+        {
+          "column_name": "OFFENSE_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "N",
+          "comments": "This weapon type is valid to associate with a NIBRS offense (Y/N)."
+        },
+        {
+          "column_name": "ARRESTEE_FLAG",
+          "data_type": "CHAR",
+          "size_limit": 1,
+          "nullable": "N",
+          "comments": "This weapon type is valid to associate with a NIBRS arrestee (Y/N)."
+        },
+        {
+          "column_name": "WEAP_HIER_LEVEL",
+          "data_type": "NUMBER",
+          "size_limit": 1,
+          "nullable": "Y",
+          "comments": "The level of this weapon type in the NIBRS to Summary conversion weapon hierarchy."
+        },
+        {
+          "column_name": "SORT_ORDER",
+          "data_type": "NUMBER",
+          "size_limit": 4,
+          "nullable": "Y",
+          "comments": "Display sort order."
+        }
+      ]
+    }
+  }
+}

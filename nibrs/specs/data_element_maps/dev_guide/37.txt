@@ -1,0 +1,4 @@
+Offender Age Code, Offender Age Description
+01–98 Years Old
+99 Over 98 Years Old
+UNKNOWN Unknown (NIBRS Code = 00)

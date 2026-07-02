@@ -1,0 +1,9 @@
+NIBRS XML Literal Value, NIBRS Code, Description
+NONE 1 None
+BURNED 2 Burned
+COUNTERFEITED 3 Counterfeited/Forged
+DESTROYED_DAMAGED_VANDALIZED 4 Destroyed/Damaged
+RECOVERED 5 Recovered
+SEIZED 6 Seized
+STOLEN 7 Stolen/Etc.
+UNKNOWN 8 Unknown

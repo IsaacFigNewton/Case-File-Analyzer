@@ -1,0 +1,97 @@
+NIBRS XML Literal Value NIBRS
+Code
+Federal Judicial District
+ALABAMA_MIDDLE 002 Alabama, Middle District
+ALABAMA_NORTHERN 001 Alabama, Northern District
+ALABAMA_SOUTHERN 003 Alabama, Southern District
+ALASKA 006 Alaska
+ARIZONA 008 Arizona
+ARKANSAS_EASTERN 009 Arkansas, Eastern District
+ARKANSAS_WESTERN 010 Arkansas, Western District
+CALIFORNIA_CENTRAL 012 California, Central District
+CALIFORNIA_EASTERN 097 California, Eastern District
+CALIFORNIA_NORTHERN 011 California, Northern District
+CALIFORNIA_SOUTHERN 098 California, Southern District
+COLORADO 013 Colorado
+CONNECTICUT 014 Connecticut
+DELAWARE 015 Delaware
+WASHINGTON DC 016 District of Columbia
+FLORIDA_MIDDLE 018 Florida, Middle District
+FLORIDA_NORTHERN 017 Florida, Northern District
+FLORIDA_SOUTHERN 004 Florida, Southern District
+GEORGIA_MIDDLE 020 Georgia, Middle District
+GEORGIA_NORTHERN 019 Georgia, Northern District
+GEORGIA_SOUTHERN 021 Georgia, Southern District
+GUAM 093 Guam
+HAWAII 022 Hawaii
+IDAHO 023 Idaho
+ILLINOIS_CENTRAL 026 Illinois, Central District
+ILLINOIS_NORTHERN 024 Illinois, Northern District
+ILLINOIS_SOUTHERN 025 Illinois, Southern District
+INDIANA_NORTHERN 027 Indiana, Northern District
+INDIANA_SOUTHERN 028 Indiana, Southern District
+IOWA_NORTHERN 029 Iowa, Northern District
+IOWA_SOUTHERN 030 Iowa, Southern District
+KANSAS 031 Kansas
+KENTUCKY_EASTERN 032 Kentucky, Eastern District
+KENTUCKY_WESTERN 033 Kentucky, Western District
+LOUISIANA_EASTERN 034 Louisiana, Eastern District
+LOUISIANA_MIDDLE 095 Louisiana, Middle District
+LOUISIANA_WESTERN 035 Louisiana, Western District
+MAINE 036 Maine
+MARYLAND 037 Maryland
+MASSACHUSETTS 038 Massachusetts
+MICHIGAN_EASTERN 039 Michigan, Eastern District
+MICHIGAN_WESTERN 040 Michigan, Western District
+MINNESOTA 041 Minnesota
+MISSISSIPPI_NORTHERN 042 Mississippi, Northern District
+MISSISSIPPI_SOUTHERN 043 Mississippi, Southern District
+MISSOURI_EASTERN 044 Missouri, Eastern District
+MISSOURI_WESTERN 045 Missouri, Western District
+MONTANA 046 Montana
+NEBRASKA 047 Nebraska
+NEVADA 048 Nevada
+NEW HAMPSHIRE 049 New Hampshire
+NEW JERSEY 050 New Jersey
+NEW MEXICO 051 New Mexico
+NEW YORK_EASTERN 053 New York, Eastern District
+NEW YORK_NORTHERN 052 New York, Northern District
+NEW YORK_SOUTHERN 054 New York, Southern District
+NEW YORK_WESTERN 055 New York, Western District
+NORTH CAROLINA_EASTERN 056 North Carolina, Eastern District
+NORTH CAROLINA_MIDDLE 057 North Carolina, Middle District
+NORTH CAROLINA_WESTERN 058 North Carolina, Western District
+NORTH DAKOTA 059 North Dakota
+MARIANA ISLANDS_NORTHERN 005 Northern Mariana Islands
+OHIO_NORTHERN 060 Ohio, Northern District
+OHIO_SOUTHERN 061 Ohio, Southern District
+OKLAHOMA_EASTERN 063 Oklahoma, Eastern District
+OKLAHOMA_NORTHERN 062 Oklahoma, Northern District
+OKLAHOMA_WESTERN 064 Oklahoma, Western District
+OREGON 065 Oregon
+PENNSYLVANIA_EASTERN 066 Pennsylvania, Eastern District
+PENNSYLVANIA_MIDDLE 067 Pennsylvania, Middle District
+PENNSYLVANIA_WESTERN 068 Pennsylvania, Western District
+PUERTO RICO 069 Puerto Rico
+RHODE ISLAND 070 Rhode Island
+SOUTH CAROLINA 071 South Carolina
+SOUTH DAKOTA 073 South Dakota
+TENNESSEE_EASTERN 074 Tennessee, Eastern
+TENNESSEE_MIDDLE 075 Tennessee, Middle
+TENNESSEE_WESTERN 076 Tennessee, Western
+TEXAS_EASTERN 078 Texas, Eastern
+TEXAS_NORTHERN 079 Texas, Northern
+TEXAS_SOUTHERN 077 Texas, Southern
+TEXAS_WESTERN 080 Texas, Western
+UTAH 081 Utah
+VERMONT 082 Vermont
+VIRGIN ISLANDS 094 Virgin Islands
+VIRGINIA_EASTERN 083 Virginia, Eastern
+VIRGINIA_WESTERN 084 Virginia, Western
+WASHINGTON_EASTERN 085 Washington, Eastern
+WASHINGTON_WESTERN 086 Washington, Western
+WEST VIRGINIA_NORTHERN 087 West Virginia, Northern
+WEST VIRGINIA_SOUTHERN 088 West Virginia, Southern
+WISCONSIN_EASTERN 089 Wisconsin, Eastern
+WISCONSIN_WESTERN 090 Wisconsin, Western
+WYOMING 091 Wyoming

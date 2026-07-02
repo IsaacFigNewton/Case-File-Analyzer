@@ -1,0 +1,11 @@
+Offense Category	NIBRS Code	XML Code	Offense Description	Crime Against
+Bond Default	90K	FAILURE_TO_APPEAR	Failure to Appear*	Society
+Curfew/Loitering/Vagrancy Violations	90B	CURFEW-LOITERING-VAGRANCY_VIOLATIONS	Curfew/Loitering/Vagrancy Violations	Society
+Disorderly Conduct	90C	DISORDERLY_CONDUCT	Disorderly Conduct	Society
+Driving Under the Influence	90D	DRIVING_UNDER_INFLUENCE	Driving Under the Influence	Society
+Family Offenses, Nonviolent	90F	FAMILY_OFFENSES-NONVIOLENT	Family Offenses, Nonviolent	Society
+Federal Resource Violations	90L	FEDERAL_RESOURCE_VIOLATIONS	Federal Resource Violations*	Society
+Liquor Law Violations	90G	LIQUOR_LAW_VIOLATIONS	Liquor Law Violations	Society
+Perjury	90M	PERJURY	Perjury*	Society
+Trespass of Real Property	90J	TRESPASSING	Trespass of Real Property	Society
+All Other Offenses	90Z	ALL_OTHER_OFFENSES	All Other Offenses	Person, Property, or Society

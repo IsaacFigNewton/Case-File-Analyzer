@@ -1,0 +1,584 @@
+{
+	"Submission": {
+		"MessageMetadata": {
+			"MessageDateTime": {
+				"__prefix": "cjis",
+				"__text": "2017-03-23T03:00:00"
+			},
+			"MessageIdentification": {
+				"IdentificationID": {
+					"__prefix": "nc",
+					"__text": "123456"
+				},
+				"__prefix": "cjis"
+			},
+			"MessageImplementationVersion": {
+				"__prefix": "cjis",
+				"__text": "4.1"
+			},
+			"MessageSubmittingOrganization": {
+				"OrganizationAugmentation": {
+					"OrganizationORIIdentification": {
+						"IdentificationID": {
+							"__prefix": "nc",
+							"__text": "FBI111111"
+						},
+						"__prefix": "j"
+					},
+					"__prefix": "j"
+				},
+				"__prefix": "cjis"
+			},
+			"__prefix": "cjis"
+		},
+		"Report": {
+			"ReportHeader": {
+				"NIBRSReportCategoryCode": {
+					"__prefix": "nibrs",
+					"__text": "GROUP A INCIDENT REPORT"
+				},
+				"ReportActionCategoryCode": {
+					"__prefix": "nibrs",
+					"__text": "I"
+				},
+				"ReportDate": {
+					"YearMonthDate": {
+						"__prefix": "nc",
+						"__text": "2016-02"
+					},
+					"__prefix": "nibrs"
+				},
+				"ReportingAgency": {
+					"OrganizationAugmentation": {
+						"OrganizationORIIdentification": {
+							"IdentificationID": {
+								"__prefix": "nc",
+								"__text": "WVNDX0100"
+							},
+							"__prefix": "j"
+						},
+						"__prefix": "j"
+					},
+					"__prefix": "nibrs"
+				},
+				"__prefix": "nibrs"
+			},
+			"Incident": {
+				"ActivityIdentification": {
+					"IdentificationID": {
+						"__prefix": "nc",
+						"__text": "54236732"
+					},
+					"__prefix": "nc"
+				},
+				"ActivityDate": {
+					"DateTime": {
+						"__prefix": "nc",
+						"__text": "2016-02-19T10:00:00"
+					},
+					"__prefix": "nc"
+				},
+				"IncidentAugmentation": [
+					{
+						"IncidentReportDateIndicator": {
+							"__prefix": "cjis",
+							"__text": "false"
+						},
+						"OffenseCargoTheftIndicator": {
+							"__prefix": "j",
+							"__text": "true"
+						},
+						"__prefix": "cjis"
+					},
+					{
+						"IncidentExceptionalClearanceCode": {
+							"__prefix": "j",
+							"__text": "A"
+						},
+						"IncidentExceptionalClearanceDate": {
+							"Date": {
+								"__prefix": "nc",
+								"__text": "2016-02-25"
+							},
+							"__prefix": "j"
+						},
+						"__prefix": "j"
+					}
+				],
+				"__prefix": "nc"
+			},
+			"Offense": {
+				"OffenseUCRCode": {
+					"__prefix": "nibrs",
+					"__text": "64A"
+				},
+				"CriminalActivityCategoryCode": {
+					"__prefix": "nibrs",
+					"__text": "N"
+				},
+				"OffenseFactorBiasMotivationCode": {
+					"__prefix": "j",
+					"__text": "NONE"
+				},
+				"OffenseStructuresEnteredQuantity": {
+					"__prefix": "j",
+					"__text": "1"
+				},
+				"OffenseFactor": {
+					"OffenseFactorCode": {
+						"__prefix": "j",
+						"__text": "N"
+					},
+					"__prefix": "j"
+				},
+				"OffenseEntryPoint": {
+					"PassagePointMethodCode": {
+						"__prefix": "j",
+						"__text": "F"
+					},
+					"__prefix": "j"
+				},
+				"OffenseForce": {
+					"ForceCategoryCode": {
+						"__prefix": "j",
+						"__text": "11A"
+					},
+					"__prefix": "j"
+				},
+				"OffenseAttemptedIndicator": {
+					"__prefix": "j",
+					"__text": "false"
+				},
+				"_s:id": "Offense1",
+				"__prefix": "j"
+			},
+			"Location": {
+				"LocationCategoryCode": {
+					"__prefix": "nibrs",
+					"__text": "58"
+				},
+				"_s:id": "Location1",
+				"__prefix": "nc"
+			},
+			"Item": {
+				"ItemStatus": {
+					"ItemStatusCode": {
+						"__prefix": "cjis",
+						"__text": "NONE"
+					},
+					"__prefix": "nc"
+				},
+				"ItemValue": {
+					"ItemValueAmount": {
+						"Amount": {
+							"__prefix": "nc",
+							"__text": "12000"
+						},
+						"__prefix": "nc"
+					},
+					"ItemValueDate": {
+						"Date": {
+							"__prefix": "nc",
+							"__text": "2016-02-24"
+						},
+						"__prefix": "nc"
+					},
+					"__prefix": "nc"
+				},
+				"ItemCategoryNIBRSPropertyCategoryCode": {
+					"__prefix": "j",
+					"__text": "01"
+				},
+				"ItemQuantity": {
+					"__prefix": "nc",
+					"__text": "1"
+				},
+				"__prefix": "nc"
+			},
+			"Substance": {
+				"DrugCategoryCode": {
+					"__prefix": "j",
+					"__text": "X"
+				},
+				"SubstanceQuantityMeasure": {
+					"MeasureDecimalValue": {
+						"__prefix": "nc",
+						"__text": "1.5"
+					},
+					"SubstanceUnitCode": {
+						"__prefix": "j",
+						"__text": "XX"
+					},
+					"__prefix": "nc"
+				},
+				"__prefix": "nc"
+			},
+			"Person": [
+				{
+					"PersonAgeMeasure": {
+						"MeasureIntegerValue": {
+							"__prefix": "nc",
+							"__text": "32"
+						},
+						"__prefix": "nc"
+					},
+					"PersonEthnicityCode": {
+						"__prefix": "j",
+						"__text": "N"
+					},
+					"PersonRaceNDExCode": {
+						"__prefix": "j",
+						"__text": "B"
+					},
+					"PersonResidentCode": {
+						"__prefix": "j",
+						"__text": "R"
+					},
+					"PersonSexCode": {
+						"__prefix": "j",
+						"__text": "M"
+					},
+					"_s:id": "PersonVictim1",
+					"__prefix": "nc"
+				},
+				{
+					"PersonAgeMeasure": {
+						"MeasureValueText": {
+							"__prefix": "nc",
+							"__text": "BABY"
+						},
+						"__prefix": "nc"
+					},
+					"PersonEthnicityCode": {
+						"__prefix": "j",
+						"__text": "U"
+					},
+					"PersonRaceNDExCode": {
+						"__prefix": "j",
+						"__text": "W"
+					},
+					"PersonResidentCode": {
+						"__prefix": "j",
+						"__text": "R"
+					},
+					"PersonSexCode": {
+						"__prefix": "j",
+						"__text": "M"
+					},
+					"_s:id": "PersonVictim2",
+					"__prefix": "nc"
+				},
+				{
+					"PersonAgeMeasure": {
+						"MeasureIntegerRange": {
+							"RangeMaximumIntegerValue": {
+								"__prefix": "nc",
+								"__text": "30"
+							},
+							"RangeMinimumIntegerValue": {
+								"__prefix": "nc",
+								"__text": "25"
+							},
+							"__prefix": "nc"
+						},
+						"__prefix": "nc"
+					},
+					"PersonEthnicityCode": {
+						"__prefix": "j",
+						"__text": "N"
+					},
+					"PersonRaceNDExCode": {
+						"__prefix": "j",
+						"__text": "W"
+					},
+					"PersonSexCode": {
+						"__prefix": "j",
+						"__text": "F"
+					},
+					"_s:id": "PersonSubject1",
+					"__prefix": "nc"
+				},
+				{
+					"PersonAgeMeasure": {
+						"MeasureIntegerValue": {
+							"__prefix": "nc",
+							"__text": "25"
+						},
+						"__prefix": "nc"
+					},
+					"PersonEthnicityCode": {
+						"__prefix": "j",
+						"__text": "N"
+					},
+					"PersonRaceNDExCode": {
+						"__prefix": "j",
+						"__text": "W"
+					},
+					"PersonResidentCode": {
+						"__prefix": "j",
+						"__text": "R"
+					},
+					"PersonSexCode": {
+						"__prefix": "j",
+						"__text": "F"
+					},
+					"_s:id": "PersonArrestee1",
+					"__prefix": "nc"
+				}
+			],
+			"EnforcementOfficial": {
+				"RoleOfPerson": {
+					"_s:ref": "PersonVictim1",
+					"__prefix": "nc"
+				},
+				"EnforcementOfficialActivityCategoryCode": {
+					"__prefix": "j",
+					"__text": "10"
+				},
+				"EnforcementOfficialAssignmentCategoryCode": {
+					"__prefix": "j",
+					"__text": "G"
+				},
+				"EnforcementOfficialUnit": {
+					"OrganizationAugmentation": {
+						"OrganizationORIIdentification": {
+							"IdentificationID": {
+								"__prefix": "nc",
+								"__text": "WVNDX01"
+							},
+							"__prefix": "j"
+						},
+						"__prefix": "j"
+					},
+					"__prefix": "j"
+				},
+				"__prefix": "j"
+			},
+			"Victim": [
+				{
+					"RoleOfPerson": {
+						"_s:ref": "PersonVictim1",
+						"__prefix": "nc"
+					},
+					"VictimSequenceNumberText": {
+						"__prefix": "j",
+						"__text": "1"
+					},
+					"VictimInjury": {
+						"InjuryCategoryCode": {
+							"__prefix": "j",
+							"__text": "N"
+						},
+						"__prefix": "j"
+					},
+					"VictimCategoryCode": {
+						"__prefix": "j",
+						"__text": "L"
+					},
+					"VictimAggravatedAssaultHomicideFactorCode": {
+						"__prefix": "j",
+						"__text": "01"
+					},
+					"VictimJustifiableHomicideFactorCode": {
+						"__prefix": "j",
+						"__text": "C"
+					},
+					"_s:id": "Victim1",
+					"__prefix": "j"
+				},
+				{
+					"RoleOfPerson": {
+						"_s:ref": "PersonVictim2",
+						"__prefix": "nc"
+					},
+					"VictimSequenceNumberText": {
+						"__prefix": "j",
+						"__text": "2"
+					},
+					"VictimInjury": {
+						"InjuryCategoryCode": {
+							"__prefix": "j",
+							"__text": "N"
+						},
+						"__prefix": "j"
+					},
+					"VictimCategoryCode": {
+						"__prefix": "j",
+						"__text": "I"
+					},
+					"VictimAggravatedAssaultHomicideFactorCode": {
+						"__prefix": "j",
+						"__text": "10"
+					},
+					"VictimJustifiableHomicideFactorCode": {
+						"__prefix": "j",
+						"__text": "G"
+					},
+					"_s:id": "Victim2",
+					"__prefix": "j"
+				}
+			],
+			"Subject": {
+				"RoleOfPerson": {
+					"_s:ref": "PersonSubject1",
+					"__prefix": "nc"
+				},
+				"SubjectSequenceNumberText": {
+					"__prefix": "j",
+					"__text": "1"
+				},
+				"_s:id": "Subject1",
+				"__prefix": "j"
+			},
+			"Arrestee": {
+				"RoleOfPerson": {
+					"_s:ref": "PersonArrestee1",
+					"__prefix": "nc"
+				},
+				"ArrestSequenceID": {
+					"__prefix": "j",
+					"__text": "1"
+				},
+				"ArresteeArmedWithCode": {
+					"__prefix": "j",
+					"__text": "12"
+				},
+				"ArresteeJuvenileDispositionCode": {
+					"__prefix": "j",
+					"__text": "H"
+				},
+				"ArrestSubjectCountCode": {
+					"__prefix": "j",
+					"__text": "N"
+				},
+				"_s:id": "Arrestee1",
+				"__prefix": "j"
+			},
+			"Arrest": {
+				"ActivityIdentification": {
+					"IdentificationID": {
+						"__prefix": "nc",
+						"__text": "12345"
+					},
+					"__prefix": "nc"
+				},
+				"ActivityDate": {
+					"Date": {
+						"__prefix": "nc",
+						"__text": "2016-02-28"
+					},
+					"__prefix": "nc"
+				},
+				"ArrestCharge": {
+					"ChargeUCRCode": {
+						"__prefix": "nibrs",
+						"__text": "64A"
+					},
+					"__prefix": "j"
+				},
+				"ArrestCategoryCode": {
+					"__prefix": "j",
+					"__text": "O"
+				},
+				"_s:id": "Arrest1",
+				"__prefix": "j"
+			},
+			"ArrestSubjectAssociation": {
+				"Activity": {
+					"_s:ref": "Arrest1",
+					"__prefix": "nc"
+				},
+				"Subject": {
+					"_s:ref": "Arrestee1",
+					"__prefix": "j"
+				},
+				"__prefix": "j"
+			},
+			"OffenseLocationAssociation": {
+				"Offense": {
+					"_s:ref": "Offense1",
+					"__prefix": "j"
+				},
+				"Location": {
+					"_s:ref": "Location1",
+					"__prefix": "nc"
+				},
+				"__prefix": "j"
+			},
+			"OffenseVictimAssociation": [
+				{
+					"Offense": {
+						"_s:ref": "Offense1",
+						"__prefix": "j"
+					},
+					"Victim": {
+						"_s:ref": "Victim1",
+						"__prefix": "j"
+					},
+					"__prefix": "j"
+				},
+				{
+					"Offense": {
+						"_s:ref": "Offense1",
+						"__prefix": "j"
+					},
+					"Victim": {
+						"_s:ref": "Victim2",
+						"__prefix": "j"
+					},
+					"__prefix": "j"
+				}
+			],
+			"SubjectVictimAssociation": [
+				{
+					"Subject": {
+						"_s:ref": "Subject1",
+						"__prefix": "j"
+					},
+					"Victim": {
+						"_s:ref": "Victim1",
+						"__prefix": "j"
+					},
+					"VictimToSubjectRelationshipCode": {
+						"__prefix": "j",
+						"__text": "Acquaintance"
+					},
+					"_s:id": "SubjectVictimAssocSP1",
+					"__prefix": "j"
+				},
+				{
+					"Subject": {
+						"_s:ref": "Subject1",
+						"__prefix": "j"
+					},
+					"Victim": {
+						"_s:ref": "Victim2",
+						"__prefix": "j"
+					},
+					"VictimToSubjectRelationshipCode": {
+						"__prefix": "j",
+						"__text": "Stranger"
+					},
+					"_s:id": "SubjectVictimAssocSP2",
+					"__prefix": "j"
+				}
+			],
+			"__prefix": "nibrs"
+		},
+		"_xmlns:nibrs": "http://fbi.gov/cjis/nibrs/4.0",
+		"_xmlns:cjis": "http://fbi.gov/cjis/1.0",
+		"_xmlns:cjiscodes": "http://fbi.gov/cjis/cjis-codes/1.0",
+		"_xmlns:i": "http://release.niem.gov/niem/appinfo/3.0/",
+		"_xmlns:ucr": "http://release.niem.gov/niem/codes/fbi_ucr/3.2/",
+		"_xmlns:j": "http://release.niem.gov/niem/domains/jxdm/5.2/",
+		"_xmlns:term": "http://release.niem.gov/niem/localTerminology/3.0/",
+		"_xmlns:nc": "http://release.niem.gov/niem/niem-core/3.0/",
+		"_xmlns:niem-xsd": "http://release.niem.gov/niem/proxy/xsd/3.0/",
+		"_xmlns:s": "http://release.niem.gov/niem/structures/3.0/",
+		"_xmlns:xsi": "http://www.w3.org/2001/XMLSchema-instance",
+		"_xmlns:xsd": "http://www.w3.org/2001/XMLSchema",
+		"_xmlns:nibrscodes": "http://fbi.gov/cjis/nibrs/nibrs-codes/4.0",
+		"_xsi:schemaLocation": "http://fbi.gov/cjis/nibrs/4.0 ../base-xsd/nibrs/4.0/nibrs.xsd",
+		"__prefix": "nibrs"
+	}
+}

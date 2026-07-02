@@ -1,0 +1,72 @@
+Offense Category	NIBRS Code	XML Code	Offense Description	Crime Against
+Animal Cruelty Offenses	720	CRUELTY_TO_ANIMALS	Animal Cruelty	Society
+Arson	200	ARSON	Arson	Property
+Assault Offenses	13A	AGGRAVATED_ASSAULT	Aggravated Assault	Person
+Assault Offenses	13B	ASSAULT-SIMPLE	Simple Assault	Person
+Assault Offenses	13C	INTIMIDATION	Intimidation	Person
+Bribery	510	BRIBERY	Bribery	Property
+Burglary/Breaking & Entering	220	BURGLARY-BREAKING_ENTERING	Burglary/Breaking & Entering	Property
+Commerce Violations	58A	IMPORT_VIOLATIONS	Import Violations*	Society
+Commerce Violations	58B	EXPORT_VIOLATIONS	Export Violations*	Society
+Commerce Violations	61A	FEDERAL_LIQUOR_OFFENSES	Federal Liquor Offenses*	Society
+Commerce Violations	61B	FEDERAL_TOBACCO_OFFENSES	Federal Tobacco Offenses*	Society
+Commerce Violations	620	WILDLIFE_TRAFFICKING	Wildlife Trafficking*	Society
+Counterfeiting/Forgery	250	COUNTERFEIT-FORGERY	Counterfeiting/Forgery	Property
+Destruction/Damage/Vandalism of Property	290	DAMAGE-DESTRUCTION-VANDALISM_OF_PROPERTY	Destruction/Damage/Vandalism of Property	Property
+Drug/Narcotic Offenses	35A	DRUG-NARCOTIC_VIOLATIONS	Drug/Narcotic Violations	Society
+Drug/Narcotic Offenses	35B	DRUG-EQUIPMENT_VIOLATIONS	Drug Equipment Violations	Society
+Embezzlement	270	EMBEZZLEMENT	Embezzlement	Property
+Espionage	103	ESPIONAGE	Espionage*	Society
+Extortion/Blackmail	210	EXTORTION-BLACKMAIL	Extortion/Blackmail	Property
+Fraud Offenses	26A	FRAUD-FALSE_PRETENSES-SWINDLE-CONFIDENCE_GAME	False Pretenses/Swindle/Confidence Game	Property
+Fraud Offenses	26B	FRAUD-CREDIT_CARD-AUTOMATIC_TELLER_MACHINE	Credit Card/Automated Teller Machine Fraud	Property
+Fraud Offenses	26C	FRAUD-IMPERSONATION	Impersonation	Property
+Fraud Offenses	26D	FRAUD-WELFARE_FRAUD	Welfare Fraud	Property
+Fraud Offenses	26E	FRAUD-BY_WIRE	Wire Fraud	Property
+Fraud Offenses	26F	IDENTITY_THEFT	Identity Theft	Property
+Fraud Offenses	26G	HACKING-COMPUTER_INVASION	Hacking/Computer Invasion	Property
+Fraud Offenses	26H	MONEY_LAUNDERING	Money Laundering*	Society
+Fugitive Offenses	49A	FUGITIVE-HARBORING_ESCAPEE-CONCEALING_FROM_ARREST	Harboring Escapee/Concealing from Arrest*	Society
+Fugitive Offenses	49B	FUGITIVE-FLIGHT_TO_AVOID_PROSECUTION	Flight to Avoid Prosecution*	Society
+Fugitive Offenses	49C	FUGITIVE-FLIGHT_TO_AVOID_DEPORTATION	Flight to Avoid Deportation*	Society
+Gambling Offenses	39A	BETTING-WAGERING	Betting/Wagering	Society
+Gambling Offenses	39B	GAMBLING-OPERATING_PROMOTING_ASSISTING	Operating/Promoting/Assisting Gambling	Society
+Gambling Offenses	39C	GAMBLING-EQUIPMENT_VIOLATION	Gambling Equipment Violations	Society
+Gambling Offenses	39D	SPORTS_TAMPERING	Sports Tampering	Society
+Homicide Offenses	09A	MANSLAUGHTER_NONNEGLIGENT-MURDER	Murder and Nonnegligent Manslaughter	Person
+Homicide Offenses	09B	MANSLAUGHTER_NEGLIGENT	Negligent Manslaughter	Person
+Homicide Offenses	09C	JUSTIFIABLE_HOMICIDE	Justifiable Homicide	Not a Crime
+Human Trafficking	64A	HUMAN_TRAFFICKING-COMMERCIAL_SEX_ACTS	Human Trafficking, Commercial Sex Acts	Person
+Human Trafficking	64B	HUMAN_TRAFFICKING-INVOLUNTARY_SERVITURE	Human Trafficking, Involuntary Servitude	Person
+Immigration Violations	30A	IMMIGRATION-ILLEGAL_ENTRY_INTO_US	Illegal Entry into the United States*	Society
+Immigration Violations	30B	IMMIGRATION-FALSE_CITIZENSHIP	False Citizenship*	Society
+Immigration Violations	30C	IMMIGRATION-SMUGGLING_ALIENS	Smuggling Aliens*	Society
+Immigration Violations	30D	IMMIGRATION-RE_ENTRY_AFTER_DEPORTATION	Re-entry after Deportation*	Society
+Kidnapping/Abduction	100	KIDNAPPING-ABDUCTION	Kidnapping/Abduction	Person
+Larceny/Theft Offenses	23A	POCKET_PICKING	Pocket-picking	Property
+Larceny/Theft Offenses	23B	PURSE_SNATCHING	Purse-snatching	Property
+Larceny/Theft Offenses	23C	SHOPLIFTING	Shoplifting	Property
+Larceny/Theft Offenses	23D	LARCENY-FROM_BUILDING	Theft From Building	Property
+Larceny/Theft Offenses	23E	LARCENY-FROM_COIN_OPERATED_MACHINE	Theft From Coin-Operated Machine or Device	Property
+Larceny/Theft Offenses	23F	LARCENY-FROM_AUTO	Theft From Motor Vehicle	Property
+Larceny/Theft Offenses	23G	LARCENY-PARTS_FROM_VEHICLE	Theft of Motor Vehicle Parts or Accessories	Property
+Larceny/Theft Offenses	23H	LARCENY	All Other Larceny	Property
+Motor Vehicle Theft	240	MOTOR_VEHICLE_THEFT	Motor Vehicle Theft	Property
+Pornography/Obscene Material	370	OBSCENE_MATERIAL-PORNOGRAPHY	Pornography/Obscene Material	Society
+Prostitution Offenses	40A	PROSTITUTION	Prostitution	Society
+Prostitution Offenses	40B	PROSTITUTION-ASSISTING_OR_PROMOTING	Assisting or Promoting Prostitution	Society
+Prostitution Offenses	40C	PROSTITUTION-PURCHASING	Purchasing Prostitution	Society
+Robbery	120	ROBBERY	Robbery	Property
+Sex Offenses	11A	RAPE	Rape	Person
+Sex Offenses	11B	SODOMY	Sodomy	Person
+Sex Offenses	11C	SEX_ASSAULT-OBJECT	Sexual Assault With An Object	Person
+Sex Offenses	11D	FONDLING	Fondling	Person
+Sex Offenses	36A	INCEST	Incest	Person
+Sex Offenses	36B	RAPE-STATUTORY	Statutory Rape	Person
+Sex Offenses	360	SEX_OFFENDER_REGISTRATION_VIOLATION	Failure to Register as a Sex Offender*	Society
+Stolen Property Offenses	280	STOLEN_PROPERTY_OFFENSES	Stolen Property Offenses	Property
+Treason	101	TREASON	Treason*	Society
+Weapon Law Violations	520	WEAPON_LAW_VIOLATIONS	Weapon Law Violations	Society
+Weapon Law Violations	521	FIREARM_ACT_VIOLATION	Violation of National Firearm Act of 1934*	Society
+Weapon Law Violations	522	WEAPONS_OF_MASS_DESTRUCTION	Weapons of Mass Destruction*	Society
+Weapon Law Violations	526	EXPLOSIVES	Explosives*	Society

@@ -1,0 +1,3 @@
+Disposition of Arrestee Under 18 Code, Disposition of Arrestee Under 18 Description
+H Handled Within Department (released to parents, released with warning, etc.)
+R Referred to Other Authorities (turned over to juvenile court, probation department, welfare agency, other police agency, criminal or adult court, etc.)

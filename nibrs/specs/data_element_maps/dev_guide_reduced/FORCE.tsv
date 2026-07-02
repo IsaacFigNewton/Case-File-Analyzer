@@ -1,0 +1,23 @@
+Force Code	Force Description
+11	Firearm
+11A	Firearm (Automatic)
+12	Handgun
+12A	Handgun (Automatic)
+13	Rifle
+13A	Rifle (Automatic)
+14	Shotgun
+14A	Shotgun (Automatic)
+15	Other Firearm
+15A	Other Firearm (Automatic)
+20	Knife/Cutting Instrument (knives, razors, hatchets, axes, cleavers, scissors, glass, broken bottles, ice picks, etc.)
+30	Blunt Object (baseball bats, butt of handgun, clubs, bricks, jack handles, tire irons, bottles, etc.)
+35	Motor Vehicle/Vessel
+40	Personal Weapons (hands, fist, feet, arms, teeth, etc.)
+50	Poison
+60	Explosives
+65	Fire/Incendiary Device
+70	Drugs/Narcotics/Sleeping Pills
+85	Asphyxiation
+90	Other (BB guns, pellet guns, tasers, pepper spray, stun guns, etc.)
+95	Unknown
+99	None (Mutually Exclusive)

@@ -1,0 +1,36 @@
+source_node,relation_type,target_node
+Case 2023-04785,HASIDENTIFIER,2023-04785
+Case 2023-04785,HASSTARTDATE,12-04-2023
+Case 2023-04785,HASCRIMETYPE,Witness Tampering
+Case 2023-04785,HASVICTIM,Jane Doe
+Case 2023-04785,HASSUSPECT,Antonio Tony Bananas Bananelli
+Case 2023-04785,HASVERBALTHREAT,"If You Know What'S Good For You, You'Ll Keep Your Mouth Shut At That Trial Next Week. We Know Where You Live. We'Re Watching You."
+Case 2023-04785,HASVERBALTHREAT,You'Re Next
+Case 2023-04785,HASEVIDENCE,Recording Of Threatening Voicemail
+Case 2023-04785,HASEVIDENCE,Note Left With Mutilated Cat Corpse
+Case 2023-04785,HASEVENT,Threatening Phone Call Event
+Case 2023-04785,HASEVENT,Cat Corpse Discovery Event
+Antonio Tony Bananas Bananelli,HASDATEOFBIRTH,21-03-1972
+Threatening Phone Call Event,HASFRAME,Threatening Phone Call
+Threatening Phone Call Event,HASPATIENT,Jane Doe
+Cat Corpse Discovery Event,HASFRAME,Cat Corpse Discovery
+Cat Corpse Discovery Event,HASPATIENT,Jane Doe
+Case 2023-04785,HASOFFICERNAME,Jane Smith
+Case 2023-04785,HASOFFICERNAME,Michael Williams
+Case 2023-04785,HASBADGENUMBER,4587
+Case 2023-04785,HASBADGENUMBER,7293
+Case 2023-04785,HASADDITIONALNOTES,Open And Ongoing Investigation Related To Witness Tampering
+Case 2023-04785,HASPSYCHOLOGICALHARM,Psychological Intimidation And Fear
+Case 2023-04785,HASSUSPECT,Organized Crime Syndicate
+Case 2023-04785,HASVICTIMSTATEMENTS,True
+Case 2023-04785,HASFINGERPRINTSCOLLECTED,False
+Case 2023-04785,HASEVENT,Racketeering Trial Event
+Officer Jane Smith,HASNAME,Jane Smith
+Officer Michael Williams,HASNAME,Michael Williams
+Antonio Tony Bananas Bananelli,HASPROFESSION,Alleged Mobster
+Organized Crime Syndicate,ISORGANIZATIONTYPE,Crime Syndicate
+Racketeering Trial Event,HASFRAME,Racketeering Trial
+Racketeering Trial Event,HASPATIENT,Antonio Tony Bananas Bananelli
+Racketeering Trial Event,HASAGENT,Jane Doe
+Threatening Phone Call Event,HASAGENT,Antonio Tony Bananas Bananelli
+Cat Corpse Discovery Event,HASAGENT,Antonio Tony Bananas Bananelli

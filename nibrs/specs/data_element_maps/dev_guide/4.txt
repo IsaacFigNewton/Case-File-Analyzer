@@ -1,0 +1,7 @@
+Exceptional Clearance Code, Definition
+A Death of Offender
+B Prosecution Declined (by the prosecutor for a reason other than lack of probable cause)
+C In Custody of Other Jurisdiction (includes extradition denied)
+D Victim Refused to Cooperate (in the prosecution)
+E Juvenile/No Custody (the handling of a juvenile without taking him/her into custody, but rather by oral or written notice given to the parents or legal guardian in a case involving a minor offense, such as petty larceny).
+N Not Applicable (not cleared exceptionally).

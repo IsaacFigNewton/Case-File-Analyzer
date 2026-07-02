@@ -1,0 +1,4 @@
+Arrestee Age Code, Arrestee Age Description
+01–98 Years Old
+99 Over 98 Years Old
+UNKNOWN Unknown

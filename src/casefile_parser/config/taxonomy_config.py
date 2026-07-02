@@ -1,0 +1,66 @@
+import os
+import ast
+from pathlib import Path
+
+import pandas as pd
+
+# Get taxonomy path relative to this file
+_TAXONOMY_DIR = Path(__file__).parent.parent / "taxonomies"
+# load all taxonomies into a dict of dataframes
+TAXONOMIES = {
+    filename.split(".")[0]: pd.read_csv(_TAXONOMY_DIR / filename, sep="\t")
+    # Get all taxonomies in the directory
+    for filename in os.listdir(_TAXONOMY_DIR)
+    if filename.endswith(".tsv")
+}
+
+
+# Clean the OBJECTS taxonomy dataframe
+# Parse the Path column from string representation to an actual list
+def safe_parse_path(x):
+    if pd.isna(x):
+        return []
+    try:
+        # Replace 'nan' with None in the string before evaluating
+        x_clean = x.replace('nan', 'None')
+        parsed = ast.literal_eval(x_clean)
+        # Filter out None values from the list
+        return [item for item in parsed if item is not None]
+    except:
+        return []
+TAXONOMIES["OBJECT"]['Path'] = TAXONOMIES["OBJECT"]['Path'].apply(safe_parse_path)
+
+
+# Get names of class columns associated with each dataframe
+taxonomy_class_col_lists = {
+    # use the first class column with "Description" in it
+    filename: [c for c in TAXONOMIES[filename].columns if "Description" in c]
+    # Get all taxonomies in the directory
+    for filename in TAXONOMIES.keys()
+    # except the object taxonomy, because it's more complicated
+    if filename != "OBJECT"
+}
+taxonomy_class_cols = dict()
+for filename in taxonomy_class_col_lists.keys():
+    try:
+        taxonomy_class_cols[filename] = taxonomy_class_col_lists[filename][0]
+    except IndexError as e:
+        print(f"WARNING: No column with 'Description' in name for {filename}.tsv taxonomy. Falling back to last column in dataframe...")
+        taxonomy_class_cols[filename] = TAXONOMIES[filename].columns[-1]
+
+
+# config taxonomy branches' filters
+WEAPON_ROOTS = {'Weapons'}
+WEAPON_BRANCH_NOT = {'Gun Care & Accessories'}
+TOOL_ROOTS = {'Tools'}
+def weapon_branch_filter(x):
+    return (
+        len(x["Path"]) > 1
+        and x["Path"][0] in WEAPON_ROOTS.union(TOOL_ROOTS)
+        and x["Path"][1] not in WEAPON_BRANCH_NOT
+    )
+CLOTHING_ROOTS = {'Clothing', 'Clothing Accessories', 'Costumes & Accessories'}
+def clothing_branch_filter(x):
+    return (
+        len(x["Path"]) > 0
+        and x["Path"][0] in CLOTHING_ROOTS)

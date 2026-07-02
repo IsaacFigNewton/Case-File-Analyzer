@@ -1,0 +1,64 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "casefile_parser"
+version = "0.2.0"
+description = "A package for parsing case files from natural language text into JSON format."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [
+    {name = "Isaac Rudnick" },
+]
+dependencies = [
+    "boto3",
+    "glirel",
+    "langchain_core",
+    "langchain_aws",
+    "langchain_experimental",
+    "langgraph",
+    "loguru",
+    "networkx",
+    "numpy",
+    "pandas",
+    "pydantic",
+    "python-dotenv",
+    "scikit-learn",
+    "scipy",
+    "sentence_transformers",
+    "spacy",
+]
+
+[project.optional-dependencies]
+anthropic = ["langchain-anthropic"]
+openai = ["langchain-openai"]
+cohere = ["langchain-cohere"]
+all-providers = [
+    "langchain-anthropic",
+    "langchain-openai",
+    "langchain-cohere"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.package-data]
+"casefile_parser.taxonomies" = [
+    "casefile_parser/taxonomies/*.tsv",
+    "casefile_parser/taxonomies/*.json",
+    "casefile_parser/taxonomies/*.pkl",
+]
+"casefile_parser.schemas.json_parser" = [
+    "casefile_parser/schemas/json_parser/*.csv",
+    "casefile_parser/schemas/json_parser/*.txt",
+    "casefile_parser/schemas/json_parser/*.json"
+]
+"casefile_parser.schemas.triplet_parser" = [
+    "casefile_parser/schemas/triplet_parser/*.csv",
+    "casefile_parser/schemas/triplet_parser/*.txt",
+    "casefile_parser/schemas/triplet_parser/*.json"
+]

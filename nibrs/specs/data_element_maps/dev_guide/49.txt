@@ -1,0 +1,7 @@
+Arrestee Race Code, Arrestee Race Description
+W White
+B Black or African American
+I American Indian or Alaska Native
+A Asian
+P Native Hawaiian or Other Pacific Islander
+U Unknown

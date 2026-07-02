@@ -1,0 +1,43 @@
+NIBRS XML Literal Value NIBRS
+Code Description
+ANTIWHITE 11 Anti-White
+ANTIBLACK_AFRICAN AMERICAN 12 Anti-Black or African American
+ANTIAMERICAN INDIAN_ALASKAN NATIVE 13 Anti-American Indian or Alaskan
+Native
+ANTIASIAN 14 Anti-Asian
+ANTIMULTIRACIAL GROUP 15 Anti-Multiple Races, Group
+ANTINATIVEHAWAIIAN_OTHERPACIFICISLANDER 16 Anti-Native Hawaiian or Other
+Pacific Islander
+ANTIJEWISH 21 Anti-Jewish
+ANTICATHOLIC 22 Anti-Catholic
+ANTIPROTESTANT 23 Anti-Protestant
+ANTIISLAMIC 24 Anti-Islamic (Muslim)
+ANTIOTHER RELIGION 25 Anti-Other Religion
+ANTIMULTIRELIGIOUS GROUP 26 Anti-Multiple Religions, Group
+ANTIATHEIST_AGNOSTIC 27 Anti-Atheism/ Agnosticism
+ANTICHURCH OF JESUS CHRIST 28 Anti-Church of Jesus Christ
+ANTIJEHOVAHWITNESS 29 Anti-Jehovah's Witness
+ANTIARAB 31 Anti-Arab
+ANTIHISPANIC_LATINO 32 Anti-Hispanic or Latino
+ANTIOTHER ETHNICITY_NATIONAL ORIGIN 33 Anti-Other Race/Ethnicity/Ancestry
+ANTIMALE HOMOSEXUAL 41 Anti-Gay
+ANTIFEMALE HOMOSEXUAL 42 Anti-Lesbian
+ANTIHOMOSEXUAL 43 Anti-Lesbian, Gay, Bisexual, or
+Transgender (Mixed Group)
+ANTIHETEROSEXUAL 44 Anti-Heterosexual
+ANTIBISEXUAL 45 Anti-Bisexual
+ANTIPHYSICAL DISABILITY 51 Anti-Physical Disability
+ANTIMENTAL DISABILITY 52 Anti-Mental Disability
+ANTIMALE 61 Anti-Male
+ANTIFEMALE 62 Anti-Female
+ANTITRANSGENDER 71 Anti-Transgender
+ANTIGENDER_NONCONFORMING 72 Anti-Gender Non-Conforming
+ANTIEASTERNORTHODOX 81 Anti-Eastern Orthodox (Russian,
+Greek, Other)
+ANTIOTHER CHRISTIAN 82 Anti-Other Christian
+ANTIBUDDHIST 83 Anti-Buddhist
+ANTIHINDU 84 Anti-Hindu
+ANTISIKH 85 Anti-Sikh
+NONE 88 None (no bias)
+UNKNOWN 99 Unknown (offender's motivation
+not known)

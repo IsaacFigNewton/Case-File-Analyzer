@@ -1,0 +1,290 @@
+{
+  "inference_priorities": {
+    "order": [
+      "schema_violations",
+      "event_agent_patterns",
+      "event_patient_patterns", 
+      "orphaned_connections",
+      "hierarchical_patterns"
+    ],
+    "description": "Rules are applied in this order to prevent conflicts"
+  },
+  "inference_rules": {
+    "schema_violations": {
+      "description": "Direct corrections for schema violations",
+      "rules": [
+        {
+          "name": "direct_weapon_to_evidence",
+          "description": "CaseFile→hasWeapon→X should be CaseFile→hasEvidence→X",
+          "pattern": {
+            "source_type": "CaseFile",
+            "relation": "hasWeapon",
+            "target_type": "*"
+          },
+          "correction": {
+            "relation": "hasEvidence"
+          },
+          "confidence": 1.0
+        },
+        {
+          "name": "direct_tool_to_evidence",
+          "description": "CaseFile→hasTool→X should be CaseFile→hasEvidence→X",
+          "pattern": {
+            "source_type": "CaseFile",
+            "relation": "hasTool",
+            "target_type": "*"
+          },
+          "correction": {
+            "relation": "hasEvidence"
+          },
+          "confidence": 1.0
+        },
+        {
+          "name": "uppercase_relations",
+          "description": "Fix uppercase relations to camelCase",
+          "pattern": {
+            "source_type": "*",
+            "relation_pattern": "^[A-Z]+$",
+            "target_type": "*"
+          },
+          "correction": {
+            "relation_case": "camelCase"
+          },
+          "confidence": 1.0
+        }
+      ]
+    },
+    "event_agent_patterns": {
+      "description": "Infer suspect relationships from event agent patterns",
+      "rules": [
+        {
+          "name": "event_agent_to_suspect",
+          "description": "Event→hasAgent→Person + Person→hasWeapon→X ⟹ CaseFile→hasSuspect→Person",
+          "pattern": {
+            "antecedent": [
+              {"source": "Event", "relation": "hasAgent", "target": "Person"},
+              {"source": "Person", "relation": "hasWeapon", "target": "*"}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasSuspect", "target": "Person"}
+          ],
+          "confidence": 0.8
+        },
+        {
+          "name": "threatening_agent_to_suspect",
+          "description": "Event with threatening frame + hasAgent ⟹ suspect",
+          "pattern": {
+            "antecedent": [
+              {"source": "Event", "relation": "hasFrame", "target_pattern": ".*(threaten|intimidat|coer).*"},
+              {"source": "Event", "relation": "hasAgent", "target": "Person"}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasSuspect", "target": "Person"}
+          ],
+          "confidence": 0.7
+        },
+        {
+          "name": "violent_agent_to_suspect",
+          "description": "Event with violent frame + hasAgent ⟹ suspect",
+          "pattern": {
+            "antecedent": [
+              {"source": "Event", "relation": "hasFrame", "target_pattern": ".*(assault|attack|hit|stab|shoot).*"},
+              {"source": "Event", "relation": "hasAgent", "target": "Person"}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasSuspect", "target": "Person"}
+          ],
+          "confidence": 0.75
+        }
+      ]
+    },
+    "event_patient_patterns": {
+      "description": "Infer victim relationships from event patient patterns",
+      "rules": [
+        {
+          "name": "event_patient_to_victim",
+          "description": "Event→hasPatient→Person ⟹ CaseFile→hasVictim→Person",
+          "pattern": {
+            "antecedent": [
+              {"source": "Event", "relation": "hasPatient", "target": "Person"}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasVictim", "target": "Person"}
+          ],
+          "confidence": 0.85
+        },
+        {
+          "name": "harm_to_victim_inference",
+          "description": "Person with harm attributes ⟹ victim",
+          "pattern": {
+            "antecedent": [
+              {"source": "CaseFile", "relation": "hasPhysicalHarm", "target": "*"},
+              {"source": "Event", "relation": "hasPatient", "target": "Person"}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasVictim", "target": "Person"}
+          ],
+          "confidence": 0.9
+        }
+      ]
+    },
+    "orphaned_connections": {
+      "description": "Connect orphaned entities to CaseFile",
+      "rules": [
+        {
+          "name": "orphaned_event_connection",
+          "description": "Event exists but not connected to CaseFile ⟹ connect",
+          "pattern": {
+            "antecedent": [
+              {"exists": "Event"},
+              {"not_exists": {"source": "CaseFile", "relation": "hasEvent", "target": "Event"}}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasEvent", "target": "Event"}
+          ],
+          "confidence": 0.95
+        },
+        {
+          "name": "orphaned_person_with_attributes",
+          "description": "Person with crime-related attributes should connect to CaseFile",
+          "pattern": {
+            "antecedent": [
+              {"source": "Person", "relation_pattern": "has(Weapon|Tool|DateOfBirth|Name)", "target": "*"},
+              {"not_exists": {"source": "CaseFile", "relation_pattern": "has(Victim|Suspect)", "target": "Person"}}
+            ]
+          },
+          "consequent": [
+            {"source": "CaseFile", "relation": "hasSuspect", "target": "Person"}
+          ],
+          "confidence": 0.6
+        }
+      ]
+    },
+    "hierarchical_patterns": {
+      "description": "Infer missing hierarchical connections",
+      "rules": [
+        {
+          "name": "person_weapon_hierarchy",
+          "description": "Person→hasWeapon→X ⟹ X should be Object type",
+          "pattern": {
+            "antecedent": [
+              {"source": "Person", "relation": "hasWeapon", "target": "*"}
+            ]
+          },
+          "consequent": [
+            {"infer_type": "Object", "for": "target"}
+          ],
+          "confidence": 0.8
+        },
+        {
+          "name": "organization_weapon_hierarchy",
+          "description": "Organization→hasWeapon→X ⟹ X should be Object type",
+          "pattern": {
+            "antecedent": [
+              {"source": "Organization", "relation": "hasWeapon", "target": "*"}
+            ]
+          },
+          "consequent": [
+            {"infer_type": "Object", "for": "target"}
+          ],
+          "confidence": 0.8
+        }
+      ]
+    }
+  },
+  "confidence_thresholds": {
+    "minimum_confidence": 0.7,
+    "high_confidence": 0.85,
+    "description": "Rules below minimum_confidence are ignored"
+  },
+  "relation_case_mappings": {
+    "HASIDENTIFIER": "hasIdentifier",
+    "HASSTARTDATE": "hasStartDate", 
+    "HASENDDATE": "hasEndDate",
+    "HASSTARTTIME": "hasStartTime",
+    "HASENDTIME": "hasEndTime",
+    "HASCRIMETYPE": "hasCrimeType",
+    "HASADDRESS": "hasAddress",
+    "HASSTREET": "hasStreet",
+    "HASCITY": "hasCity",
+    "HASLANDMARK": "hasLandmark",
+    "HASENVIRONMENTTYPE": "hasEnvironmentType",
+    "HASVICTIM": "hasVictim",
+    "HASSUSPECT": "hasSuspect",
+    "HASPHYSICALFORCE": "hasPhysicalForce",
+    "HASVERBALTHREAT": "hasVerbalThreat",
+    "HASOTHERCOERCION": "hasOtherCoercion",
+    "HASESCAPEMETHODTYPE": "hasEscapeMethodType",
+    "HASESCAPEMETHODDETAILS": "hasEscapeMethodDetails",
+    "HASFINGERPRINTSCOLLECTED": "hasFingerprintsCollected",
+    "HASFOOTAGECOLLECTED": "hasFootageCollected",
+    "HASFOOTAGEUNCERTAINTY": "hasFootageUncertainty",
+    "HASWITNESSSTATEMENTS": "hasWitnessStatements",
+    "HASVICTIMSTATEMENTS": "hasVictimStatements",
+    "HASPHYSICALHARM": "hasPhysicalHarm",
+    "HASPSYCHOLOGICALHARM": "hasPsychologicalHarm",
+    "HASEVIDENCE": "hasEvidence",
+    "HASDAMAGEDOBJECT": "hasDamagedObject",
+    "HASSTOLENOBJECT": "hasStolenObject",
+    "HASEVENT": "hasEvent",
+    "HASADDITIONALNOTES": "hasAdditionalNotes",
+    "HASOFFICERNAME": "hasOfficerName",
+    "HASBADGENUMBER": "hasBadgeNumber",
+    "HASDEPARTMENTNAME": "hasDepartmentName",
+    "HASRECORDINGDESCRIPTION": "hasRecordingDescription",
+    "HASSURVEILLANCEFOOTAGE": "hasSurveillanceFootage",
+    "HASTIMESTAMP": "hasTimestamp",
+    "HASSEQUENCENUMBER": "hasSequenceNumber",
+    "HASFRAME": "hasFrame",
+    "HASAGENT": "hasAgent",
+    "HASPATIENT": "hasPatient",
+    "HASTHEME": "hasTheme",
+    "HASNAME": "hasName",
+    "HASAGE": "hasAge",
+    "HASMINIMUMAGE": "hasMinimumAge",
+    "HASMAXIMUMAGE": "hasMaximumAge",
+    "HASWEIGHT": "hasWeight",
+    "HASMINIMUMWEIGHT": "hasMinimumWeight",
+    "HASMAXIMUMWEIGHT": "hasMaximumWeight",
+    "HASGENDER": "hasGender",
+    "HASHEIGHT": "hasHeight",
+    "HASBUILD": "hasBuild",
+    "HASPROFESSION": "hasProfession",
+    "HASDISTINGUISHINGFEATURE": "hasDistinguishingFeature",
+    "HASPHONENUMBER": "hasPhoneNumber",
+    "HASDATEOFBIRTH": "hasDateOfBirth",
+    "HASOUTERWEAR": "hasOuterwear",
+    "HASSHIRT": "hasShirt",
+    "HASPANTS": "hasPants",
+    "HASSHOES": "hasShoes",
+    "HASACCESSORY": "hasAccessory",
+    "HASTOOL": "hasTool",
+    "HASWEAPON": "hasWeapon",
+    "HASORGANIZATIONNAME": "hasOrganizationName",
+    "ISORGANIZATIONTYPE": "isOrganizationType",
+    "SUBCLASSOF": "subClassOf",
+    "HASDAMAGELEVEL": "hasDamageLevel",
+    "HASVALUE": "hasValue",
+    "HASDESCRIPTION": "hasDescription",
+    "HASCOLOR": "hasColor"
+  },
+  "validation_patterns": {
+    "required_casefile_connections": [
+      "CaseFile must have at least one hasEvent, hasVictim, or hasSuspect relation",
+      "Event nodes should connect to CaseFile via hasEvent",
+      "Person nodes involved in Events should connect to CaseFile as victim or suspect"
+    ],
+    "forbidden_patterns": [
+      {
+        "pattern": {"source": "*", "relation": "hasDescription", "target": "*"},
+        "reason": "hasDescription not in schema - should be rejected"
+      }
+    ]
+  }
+}

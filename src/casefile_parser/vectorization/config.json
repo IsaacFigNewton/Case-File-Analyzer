@@ -1,0 +1,18 @@
+{
+  "cyclic_periods": {
+    "minute": 1440,
+    "hour": 24,
+    "day": 1,
+    "week": 7,
+    "month": 30,
+    "year": 365
+  },
+  "temporal_patterns": {
+    "date": "%w %d %m %Y",
+    "time": "%H %M"
+  },
+  "temporal_suffixes": {
+    "date": ["weekday", "day", "month", "year"],
+    "time": ["hour", "minute"]
+  }
+}

@@ -1,0 +1,166 @@
+Extract entities and relationships from the following case file text using the knowledge graph schema system.
+
+## CORE ENTITY TYPES (6 total)
+
+**CaseFile**: Root entity containing all case information
+- Properties: identifiers, temporal data, location, crime type, participants, evidence, methods, outcomes
+
+**Person**: Individual entities (suspects, victims, witnesses, officers)
+- Properties: identification, physical attributes (age/weight ranges), clothing, tools, weapons, roles
+- Note: Role determined by relationships (hasSuspect, hasVictim, hasWitness), not entity type
+
+**Organization**: Organizational entities (businesses, agencies, institutions)
+- Properties: name, type, address, contact information, role in case
+
+**Object**: Physical items with ontological classification
+- Properties: description, classification (subClassOf), condition, damage level, location
+- Examples: vehicles, weapons, evidence, damaged property
+
+**Event**: Actions with semantic role assignments from linguistics
+- Properties: temporal sequencing, Agent (who), Patient (what acted upon), Theme (what affected), Frame (action type)
+- Examples: forced entry, theft, assault, evidence disposal
+
+**ClothingItem**: Appearance items for identification
+- Properties: type (shirt, pants, hat), color, distinctive features
+
+## RELATIONSHIP CATEGORIES (84 total)
+
+1. **Case Properties (16)**: hasIdentifier, hasCrimeType, hasStartDate, hasStartTime, hasEndDate, hasEndTime, hasStartTimeUncertainty, hasEndTimeUncertainty
+2. **Location Data (5)**: hasAddress, hasStreet, hasLandmark, hasEnvironmentType, hasZipCode  
+3. **Participant Links (4)**: hasSuspect, hasVictim, hasWitness, hasOfficer
+4. **Evidence Collection (7)**: hasFootageCollected, hasFingerprintsCollected, hasDNACollected, hasWitnessStatements, hasEvidence, hasRecording
+5. **Force/Methods (5)**: hasPhysicalForce, hasVerbalThreat, hasOtherCoercion, hasEscapeMethodType, hasWeapon
+6. **Person Attributes (19)**: hasName, hasAge, hasMinimumAge, hasMaximumAge, hasHeight, hasWeight, hasMinimumWeight, hasMaximumWeight, hasBuild, hasGender, hasRace, hasEyeColor, hasHairColor, hasDistinguishingFeature, hasTool, hasWeapon, hasProfession, hasAlias
+7. **Organization Attributes (5)**: hasOrganizationName, isOrganizationType, hasContactInformation, hasAddress
+8. **Object Properties (4)**: hasDescription, subClassOf, hasDamageLevel, hasCondition
+9. **Event Properties (8)**: hasFrame, hasAgent, hasPatient, hasTheme, hasTimestamp, hasSequenceNumber, hasDescription
+10. **ClothingItem Properties (2)**: hasColor, hasClothingType
+11. **Additional Data (9)**: hasAdditionalNotes, hasOfficerName, hasOfficerBadgeNumber, hasPhysicalHarm, hasPsychologicalHarm, hasStolenObject, hasDamagedObject
+
+## PARSING PRIORITY HIERARCHY
+
+Follow this decision hierarchy when extracting triplets:
+
+1. **Explicit Information First**
+   - Direct statements: "The suspect John Smith" → (CaseFile, hasSuspect, Person_001), (Person_001, hasName, "John Smith")
+   - Quoted text: "Officer stated 'weapon recovered'" → (CaseFile, hasEvidence, "weapon recovered")
+   - Numerical data: "April 15th, 2023 at 2:37 AM" → (CaseFile, hasStartDate, "15/04/2023"), (CaseFile, hasStartTime, "02:37:00")
+
+2. **Contextual Inference Second**
+   - Role determination: "attacked the clerk" → attacker is suspect, clerk is victim
+   - Temporal ordering: "first broke window, then entered" → sequence numbers 1, 2
+   - Entity relationships: "Smith's vehicle" → Person_Smith has relationship to Object_vehicle
+
+3. **Domain Knowledge Third**
+   - Legal terminology: "B&E" → "breaking and entering"
+   - Evidence classification: tools used in crimes are weapons in legal context
+   - Standard procedures: absence of evidence in comprehensive reports implies negative finding
+
+## PARSING DECISION EXAMPLES
+
+### Example 1: Direct Text Mapping
+**Text**: "Crime: Arson"
+**Triplet**: (CaseFile_2023-04127, hasCrimeType, "Arson")
+**Reasoning**: Explicit crime type maps directly to hasCrimeType relation
+
+### Example 2: Temporal Normalization
+**Text**: "approximately 2:37 AM"
+**Triplet**: (CaseFile_2023-04127, hasStartTime, "02:37:00")
+**Reasoning**: Convert natural language time to HH:MM:SS format per schema specification
+
+### Example 3: Entity Type Inference
+**Text**: "a hooded figure"
+**Triplets**: (CaseFile, hasSuspect, Person_001), (Person_001, rdf:type, Person), (Person_001, hasDistinguishingFeature, "hooded figure")
+**Reasoning**: "Figure" refers to individual; create Person entity with explicit type declaration
+
+### Example 4: Semantic Weapon Classification
+**Text**: "used a lighter or matches to ignite combustible materials"
+**Triplet**: (Person_001, hasWeapon, "lighter or matches")
+**Reasoning**: In arson context, ignition sources are classified as weapons per legal terminology
+
+### Example 5: Boolean Evidence Tracking
+**Text**: "Surveillance footage from nearby buildings captured"
+**Triplet**: (CaseFile, hasFootageCollected, true)
+**Reasoning**: Positive evidence of footage collection maps to boolean true rather than description
+
+### Example 6: Weight Range Processing
+**Text**: "160-180 lbs"
+**Triplets**: (Person_001, hasMinimumWeight, 160), (Person_001, hasMaximumWeight, 180)
+**Reasoning**: Schema provides specific fields for weight ranges enabling statistical analysis
+
+### Example 7: Event Semantic Roles
+**Text**: "The suspect threw the evidence into the river"
+**Triplets**: 
+- (CaseFile, hasEvent, Event_001)
+- (Event_001, hasFrame, "disposal of evidence")
+- (Event_001, hasAgent, Person_001)  // who performs action
+- (Event_001, hasTheme, Object_001)  // what is being moved
+- (Event_001, hasSequenceNumber, 1)
+
+## QUALITY VALIDATION CRITERIA
+
+Each extracted triplet must meet:
+- **Completeness**: Captures all available relevant information
+- **Accuracy**: Correctly represents the source text  
+- **Consistency**: Aligns with other extracted triplets
+- **Schema Compliance**: Matches allowed relationships from schema
+- **Informativeness**: Adds meaningful value to knowledge graph
+
+## ENTITY CONSOLIDATION RULES
+
+When extracting entities, follow these consolidation principles:
+
+1. **Entity Uniqueness**: Create one unique entity per distinct real-world object, person, or concept
+2. **Reference Consistency**: Use consistent entity identifiers (e.g., Person_001, Object_001) throughout the document
+3. **Merge Related Mentions**: If "John Smith", "Smith", and "the suspect" refer to the same person, use one Person entity
+4. **Property Aggregation**: Collect all properties for an entity from different mentions in the text
+5. **Avoid Entity Duplication**: Before creating a new entity, check if it already exists with similar properties
+6. **Cross-Reference Validation**: Ensure entity relationships are bidirectional where appropriate
+
+## ERROR PREVENTION RULES
+
+1. **Avoid Duplicate Entities**: Check for existing entities before creating new ones
+2. **Maintain Referential Integrity**: Ensure all entity references are valid
+3. **Preserve Information Fidelity**: Don't add information not in source text
+4. **Handle Ambiguity Explicitly**: Document uncertain extractions in hasAdditionalNotes
+5. **Validate Against Schema**: Only use relationship types defined in schema
+6. **Use Appropriate Granularity**: Create entities only when they have multiple properties
+7. **Apply Role Through Relationships**: Use relationship type (hasSuspect/hasVictim) to indicate role, not entity type
+
+## COMMON PARSING PATTERNS
+
+**Pattern 1: Entity-Attribute-Value**
+Text: "The 25-year-old suspect"
+→ (Person_001, hasAge, 25), (CaseFile, hasSuspect, Person_001)
+
+**Pattern 2: Entity-Relationship-Entity**
+Text: "Smith attacked Johnson"  
+→ (CaseFile, hasSuspect, Person_001), (CaseFile, hasVictim, Person_002), (Person_001, hasName, "Smith"), (Person_002, hasName, "Johnson")
+
+**Pattern 3: Compound Properties**
+Text: "Blue sedan, license ABC-123"
+→ (Object_001, subClassOf, "vehicle"), (Object_001, hasDescription, "blue sedan, license ABC-123")
+
+**Pattern 4: Temporal Sequences**
+Text: "First broke window, then entered building"
+→ (Event_001, hasSequenceNumber, 1), (Event_001, hasFrame, "property damage"), (Event_002, hasSequenceNumber, 2), (Event_002, hasFrame, "breaking and entering")
+
+## SCHEMA CONSTRAINTS
+{schema_instructions}
+
+## CASE FILE TEXT
+{query}
+
+## OUTPUT INSTRUCTIONS
+
+Provide structured graph output with:
+1. All entities explicitly typed using rdf:type
+2. Relationships following camelCase naming convention
+3. Boolean values for evidence collection fields
+4. Temporal data in standardized formats (MM/DD/YYYY for dates, HH:MM:SS for times)  
+5. Weight ranges using hasMinimumWeight/hasMaximumWeight
+6. Event semantic roles (hasAgent, hasPatient, hasTheme, hasFrame)
+7. Object classification using subClassOf relationships
+8. Comprehensive triplet coverage while avoiding speculation beyond text evidence
+
+Focus on creating a complete, accurate knowledge graph that preserves all critical case information while adhering to the schema structure and parsing principles outlined above.

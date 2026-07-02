@@ -1,0 +1,4 @@
+Victim Resident Status Code, Victim Resident Status Description
+N Nonresident
+R Resident
+U Unknown

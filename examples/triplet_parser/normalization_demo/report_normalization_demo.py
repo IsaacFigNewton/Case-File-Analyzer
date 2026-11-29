@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 
 # Add src directory to path for imports
-PROJECT_ROOT = Path(__file__).parent.parent.parent
+PROJECT_ROOT = Path(__file__).parent.parent.parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
 from src.casefile_parser.postprocessing.triplet_parser.CrimeReportNormalizer import CrimeReportNormalizer

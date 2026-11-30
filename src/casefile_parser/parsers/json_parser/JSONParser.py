@@ -250,20 +250,34 @@ Extract all relevant information about the incident, including case ID, crime ty
             state['error'] = str(e)
             return state
 
-    def _extract_case_file(self, document: str) -> Optional[CaseFileParsed]:
+    def _extract_case_file(self, document: str, max_retries: int = 3) -> Optional[CaseFileParsed]:
         """
-        Extract CaseFileParsed using available LLM chain.
+        Extract CaseFileParsed using available LLM chain with automatic fallback.
+
+        Args:
+            document: Document text to parse
+            max_retries: Maximum number of provider fallback attempts (default: 3)
+
+        Returns:
+            Parsed CaseFileParsed object or None if all providers fail
         """
-        try:
-            # Get LLM provider
-            llm = self.llm_provider_manager.get_provider()
+        last_error = None
 
-            # Use json_mode to get structured output as dict, then construct without validators
-            from langchain_core.output_parsers import JsonOutputParser
-            parser = JsonOutputParser(pydantic_object=CaseFileParsed)
+        for attempt in range(max_retries):
+            try:
+                # Get LLM provider (will use current or fallback to next)
+                llm = self.llm_provider_manager.get_provider()
+                current_provider = self.llm_provider_manager.current_provider
 
-            # Create prompt
-            prompt_text = f"""Parse the following police report into structured JSON data according to the schema below.
+                if attempt > 0:
+                    self.logger.info(f"Retry attempt {attempt + 1}/{max_retries} using provider: {current_provider}")
+
+                # Use json_mode to get structured output as dict, then construct without validators
+                from langchain_core.output_parsers import JsonOutputParser
+                parser = JsonOutputParser(pydantic_object=CaseFileParsed)
+
+                # Create prompt
+                prompt_text = f"""Parse the following police report into structured JSON data according to the schema below.
 
 {parser.get_format_instructions()}
 
@@ -272,35 +286,65 @@ Police Report:
 
 Return only valid JSON, no additional text."""
 
-            # Invoke LLM
-            result = llm.invoke(prompt_text)
+                # Invoke LLM
+                result = llm.invoke(prompt_text)
 
-            # Parse the result
-            if hasattr(result, 'content'):
-                result_text = result.content
-            else:
-                result_text = str(result)
+                # Parse the result
+                if hasattr(result, 'content'):
+                    result_text = result.content
+                else:
+                    result_text = str(result)
 
-            self.logger.debug(f"Raw LLM result: {result_text[:500]}")
+                self.logger.debug(f"Raw LLM result: {result_text[:500]}")
 
-            # Extract JSON from markdown code blocks if present
-            import re
-            json_match = re.search(r'```json\s*(\{.*?\})\s*```', result_text, re.DOTALL)
-            if json_match:
-                result_text = json_match.group(1)
+                # Extract JSON from markdown code blocks if present
+                import re
+                json_match = re.search(r'```json\s*(\{.*?\})\s*```', result_text, re.DOTALL)
+                if json_match:
+                    result_text = json_match.group(1)
 
-            # Parse JSON and construct model without running validators
-            import json
-            data = json.loads(result_text)
-            casefile = CaseFileParsed.model_construct(**data)
+                # Parse JSON and construct model without running validators
+                import json
+                data = json.loads(result_text)
+                casefile = CaseFileParsed.model_construct(**data)
 
-            return casefile
+                return casefile
 
-        except Exception as e:
-            self.logger.error(f"Error extracting case file: {e}")
-            import traceback
-            self.logger.error(traceback.format_exc())
-            return None
+            except Exception as e:
+                last_error = e
+                error_str = str(e)
+                self.logger.error(f"Error extracting case file with {self.llm_provider_manager.current_provider}: {error_str}")
+
+                # Check if error is retryable (API errors, rate limits, insufficient credits, etc.)
+                is_retryable = any(keyword in error_str.lower() for keyword in [
+                    'badrequest', 'rate limit', 'credit', 'quota', 'timeout',
+                    'service unavailable', '429', '500', '502', '503'
+                ])
+
+                if is_retryable and attempt < max_retries - 1:
+                    # Try to fallback to next provider
+                    self.logger.info(f"Attempting fallback to next provider...")
+                    next_llm = self.llm_provider_manager.fallback_to_next_provider()
+
+                    if next_llm is None:
+                        self.logger.warning("No more providers available for fallback")
+                        import traceback
+                        self.logger.error(traceback.format_exc())
+                        break
+                    else:
+                        self.logger.info(f"Falling back to provider: {self.llm_provider_manager.current_provider}")
+                        continue
+                else:
+                    # Non-retryable error or max retries reached
+                    import traceback
+                    self.logger.error(traceback.format_exc())
+                    break
+
+        # All attempts failed
+        if last_error:
+            self.logger.error(f"All {max_retries} attempts failed. Last error: {last_error}")
+
+        return None
 
     def _extract_json_fields(self, state: JSONEnrichmentState) -> JSONEnrichmentState:
         """

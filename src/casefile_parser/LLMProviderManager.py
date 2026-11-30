@@ -84,33 +84,56 @@ class LLMProviderManager:
     from the original LangchainParser, reducing complexity and improving maintainability.
     """
     
-    # Default model mappings (extracted from original LangchainParser)
+    # Default model mappings (synchronized with provider_config.json)
+    # Maps both Bedrock format (anthropic.model-v1:0) and direct Anthropic format (model-id)
     DEFAULT_MODEL_MAPPINGS = {
-        "anthropic.claude-3-haiku-20240307-v1:0": {
-            "anthropic": "claude-3-haiku-20240307",
-            "openai": "gpt-3.5-turbo",
+        # Bedrock format mappings
+        "anthropic.claude-3-5-haiku-20241022-v1:0": {
+            "bedrock": "anthropic.claude-3-5-haiku-20241022-v1:0",
+            "anthropic": "claude-3-5-haiku-20241022",
             "cohere": "command"
         },
-        "anthropic.claude-3-sonnet-20240229-v1:0": {
-            "anthropic": "claude-3-sonnet-20240229",
-            "openai": "gpt-4",
+        "anthropic.claude-sonnet-4-20250514-v1:0": {
+            "bedrock": "anthropic.claude-sonnet-4-20250514-v1:0",
+            "anthropic": "claude-sonnet-4-20250514",
             "cohere": "command-r"
         },
-        "anthropic.claude-3-opus-20240229-v1:0": {
-            "anthropic": "claude-3-opus-20240229",
-            "openai": "gpt-4-turbo",
+        "anthropic.claude-opus-4-20250514-v1:0": {
+            "bedrock": "anthropic.claude-opus-4-20250514-v1:0",
+            "anthropic": "claude-opus-4-20250514",
             "cohere": "command-r-plus"
         },
         "anthropic.claude-3-5-sonnet-20240620-v1:0": {
+            "bedrock": "anthropic.claude-3-5-sonnet-20240620-v1:0",
             "anthropic": "claude-3-5-sonnet-20240620",
-            "openai": "gpt-4-turbo",
+            "cohere": "command-r-plus"
+        },
+        # Direct Anthropic format mappings
+        "claude-3-5-haiku-20241022": {
+            "bedrock": "anthropic.claude-3-5-haiku-20241022-v1:0",
+            "anthropic": "claude-3-5-haiku-20241022",
+            "cohere": "command"
+        },
+        "claude-sonnet-4-20250514": {
+            "bedrock": "anthropic.claude-sonnet-4-20250514-v1:0",
+            "anthropic": "claude-sonnet-4-20250514",
+            "cohere": "command-r"
+        },
+        "claude-opus-4-20250514": {
+            "bedrock": "anthropic.claude-opus-4-20250514-v1:0",
+            "anthropic": "claude-opus-4-20250514",
+            "cohere": "command-r-plus"
+        },
+        "claude-3-5-sonnet-20240620": {
+            "bedrock": "anthropic.claude-3-5-sonnet-20240620-v1:0",
+            "anthropic": "claude-3-5-sonnet-20240620",
             "cohere": "command-r-plus"
         }
     }
     
-    def __init__(self, 
+    def __init__(self,
                  config: Optional[Union[Dict, str, Path]] = None,
-                 model_id: str = "anthropic.claude-3-haiku-20240307-v1:0",
+                 model_id: str = "claude-sonnet-4-20250514",
                  max_tokens: int = 4096,
                  temperature: float = 0.0,
                  top_k: int = 250,
@@ -173,26 +196,20 @@ class LLMProviderManager:
         self.providers = {
             "bedrock": ProviderConfig(
                 name="bedrock",
-                models=["anthropic.claude-3-haiku-20240307-v1:0", "anthropic.claude-3-sonnet-20240229-v1:0"],
+                models=["anthropic.claude-3-haiku-20240307-v1:0", "anthropic.claude-sonnet-4-20250514-v1:0",
+                        "anthropic.claude-opus-4-20250514-v1:0", "anthropic.claude-3-5-sonnet-20240620-v1:0"],
                 requires_api_key=False,
                 import_available=BEDROCK_AVAILABLE,
                 import_error=str(_bedrock_import_error) if _bedrock_import_error else None
             ),
             "anthropic": ProviderConfig(
-                name="anthropic", 
-                models=["claude-3-haiku-20240307", "claude-3-sonnet-20240229"],
+                name="anthropic",
+                models=["claude-3-5-haiku-20241022", "claude-sonnet-4-20250514",
+                        "claude-opus-4-20250514", "claude-3-5-sonnet-20240620"],
                 requires_api_key=True,
                 env_var="ANTHROPIC_API_KEY",
                 import_available=ANTHROPIC_AVAILABLE,
                 import_error=str(_anthropic_import_error) if _anthropic_import_error else None
-            ),
-            "openai": ProviderConfig(
-                name="openai",
-                models=["gpt-3.5-turbo", "gpt-4", "gpt-4-turbo"],
-                requires_api_key=True,
-                env_var="OPENAI_API_KEY",
-                import_available=OPENAI_AVAILABLE,
-                import_error=str(_openai_import_error) if _openai_import_error else None
             ),
             "cohere": ProviderConfig(
                 name="cohere",
@@ -284,14 +301,15 @@ class LLMProviderManager:
     def get_available_providers(self) -> List[str]:
         """Get list of available provider names in priority order."""
         available = []
-        
-        # Priority order: bedrock (no API key needed), then others
-        priority_order = ["bedrock", "anthropic", "openai", "cohere"]
-        
+
+        # Priority order: bedrock (no API key needed), anthropic, cohere
+        # Note: OpenAI removed from fallback chain per user request
+        priority_order = ["bedrock", "anthropic", "cohere"]
+
         for provider_name in priority_order:
             if provider_name in self.providers and self.is_provider_available(provider_name):
                 available.append(provider_name)
-        
+
         # Add any other registered providers not in priority list
         for provider_name in self.providers:
             if provider_name not in priority_order and self.is_provider_available(provider_name):

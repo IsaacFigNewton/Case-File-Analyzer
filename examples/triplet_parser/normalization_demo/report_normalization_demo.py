@@ -15,7 +15,7 @@ def demonstrate_normalization():
     """Demonstrate the normalization process"""
     
     # Use absolute paths relative to project root
-    schema_path = PROJECT_ROOT / "src" / "casefile_parser" / "schemas" / "triplet_parser" / "CaseFileSchema.csv"
+    schema_path = PROJECT_ROOT / "src" / "casefile_parser" / "parsing_schemas" / "triplet_parser" / "CaseFileSchema.csv"
     sample_path = PROJECT_ROOT / "samples" / "parsed" / f"{filename}.csv"
     
     # Load your data

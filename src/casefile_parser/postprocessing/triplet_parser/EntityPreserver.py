@@ -9,6 +9,11 @@ import re
 from typing import List, Set, Dict, Optional
 import logging
 from ...config.config import IDENTIFIER_PATTERNS
+from ...config.entity_preservation import (
+    PRESERVE_COMPOUNDS,
+    SAFE_DECOMPOSITION_PATTERNS,
+    IGNORED_LEADING_WORDS,
+)
 
 
 class EntityPreserver:
@@ -42,24 +47,9 @@ class EntityPreserver:
             else:
                 self._identifier_patterns[pattern_name] = re.compile(pattern_string)
         
-        # Common compound terms that should be preserved
-        self.preserve_compounds = {
-            # Crime types
-            'Witness Tampering', 'Identity Theft', 'Credit Card Fraud', 'Domestic Violence',
-            'Public Intoxication', 'Disorderly Conduct', 'Breaking and Entering',
-            
-            # Location types
-            'Apartment Complex', 'Shopping Center', 'Parking Lot', 'Gas Station',
-            'Office Building', 'Residential Area', 'Commercial District',
-            
-            # Evidence types
-            'Security Footage', 'Surveillance Camera', 'Audio Recording', 'Voice Mail',
-            'Text Message', 'Phone Records', 'Credit Card Statement', 'Bank Statement',
-            
-            # Titles and roles
-            'Police Officer', 'Detective', 'District Attorney', 'Public Defender',
-            'Emergency Medical', 'Fire Department', 'Social Worker'
-        }
+        # Compound terms that should be preserved, from config/entity_preservation.json
+        self.preserve_compounds = set(PRESERVE_COMPOUNDS)
+        self._safe_decomposition_patterns = [re.compile(p) for p in SAFE_DECOMPOSITION_PATTERNS]
         
         # Convert to case-insensitive set for fast lookup
         self.preserve_compounds_lower = {term.lower() for term in self.preserve_compounds}
@@ -124,7 +114,7 @@ class EntityPreserver:
             if self._proper_noun_pattern.match(word):
                 # Allow common words at the start that might be capitalized, 
                 # but preserve single uppercase letters as they are likely proper nouns/identifiers
-                if i == 0 and len(word) > 1 and word.lower() in ['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for']:
+                if i == 0 and len(word) > 1 and word.lower() in IGNORED_LEADING_WORDS:
                     continue
                 return True
         
@@ -146,14 +136,10 @@ class EntityPreserver:
         """
         term_lower = term.lower()
         
-        # Safe patterns for decomposition - VERY restrictive list
-        safe_decomposition_patterns = [
-            # Only very specific tool + type patterns that are unambiguous
-            r'\b(prying|cutting|digging)\s+tool\b',
-        ]
-        
-        for pattern in safe_decomposition_patterns:
-            if re.search(pattern, term_lower):
+        # Safe patterns for decomposition (config/entity_preservation.json) -
+        # keep this list VERY restrictive
+        for pattern in self._safe_decomposition_patterns:
+            if pattern.search(term_lower):
                 return True
         
         # Default to preservation - err on the side of caution

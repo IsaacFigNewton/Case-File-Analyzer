@@ -1,0 +1,9 @@
+{
+  "object_branches": {
+    "description": "Branches of the OBJECT taxonomy, matched against the first two entries of each row's Path. A weapon or tool has Path[0] in weapon_roots or tool_roots and Path[1] not in weapon_branch_exclude; clothing has Path[0] in clothing_roots.",
+    "weapon_roots": ["Weapons"],
+    "weapon_branch_exclude": ["Gun Care & Accessories"],
+    "tool_roots": ["Tools"],
+    "clothing_roots": ["Clothing", "Clothing Accessories", "Costumes & Accessories"]
+  }
+}

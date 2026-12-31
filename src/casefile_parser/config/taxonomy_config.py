@@ -11,13 +11,16 @@ Also defines:
     holds its class labels (the first column with "Description" in its name,
     or the last column if there is none).
   - weapon_branch_filter / clothing_branch_filter: row filters that select
-    the weapon-and-tool and clothing branches of the OBJECT taxonomy.
+    the weapon-and-tool and clothing branches of the OBJECT taxonomy. The
+    branch names (WEAPON_ROOTS, TOOL_ROOTS, ...) come from taxonomy_config.json.
 """
 import os
 import ast
 from pathlib import Path
 
 import pandas as pd
+
+from ._loader import load_json
 
 # Get taxonomy path relative to this file
 _TAXONOMY_DIR = Path(__file__).parent.parent / "taxonomies"
@@ -64,17 +67,18 @@ for filename in taxonomy_class_col_lists.keys():
         taxonomy_class_cols[filename] = TAXONOMIES[filename].columns[-1]
 
 
-# config taxonomy branches' filters
-WEAPON_ROOTS = {'Weapons'}
-WEAPON_BRANCH_NOT = {'Gun Care & Accessories'}
-TOOL_ROOTS = {'Tools'}
+# OBJECT taxonomy branches, from taxonomy_config.json
+_OBJECT_BRANCHES = load_json("taxonomy_config.json")["object_branches"]
+WEAPON_ROOTS = set(_OBJECT_BRANCHES["weapon_roots"])
+WEAPON_BRANCH_NOT = set(_OBJECT_BRANCHES["weapon_branch_exclude"])
+TOOL_ROOTS = set(_OBJECT_BRANCHES["tool_roots"])
+CLOTHING_ROOTS = set(_OBJECT_BRANCHES["clothing_roots"])
 def weapon_branch_filter(x):
     return (
         len(x["Path"]) > 1
         and x["Path"][0] in WEAPON_ROOTS.union(TOOL_ROOTS)
         and x["Path"][1] not in WEAPON_BRANCH_NOT
     )
-CLOTHING_ROOTS = {'Clothing', 'Clothing Accessories', 'Costumes & Accessories'}
 def clothing_branch_filter(x):
     return (
         len(x["Path"]) > 0

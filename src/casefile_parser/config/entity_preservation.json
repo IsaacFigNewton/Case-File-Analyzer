@@ -1,0 +1,27 @@
+{
+  "preserve_compounds": {
+    "description": "Terms EntityPreserver always keeps whole (matched case-insensitively), grouped for readability.",
+    "crime_types": [
+      "Witness Tampering", "Identity Theft", "Credit Card Fraud", "Domestic Violence",
+      "Public Intoxication", "Disorderly Conduct", "Breaking and Entering"
+    ],
+    "location_types": [
+      "Apartment Complex", "Shopping Center", "Parking Lot", "Gas Station",
+      "Office Building", "Residential Area", "Commercial District"
+    ],
+    "evidence_types": [
+      "Security Footage", "Surveillance Camera", "Audio Recording", "Voice Mail",
+      "Text Message", "Phone Records", "Credit Card Statement", "Bank Statement"
+    ],
+    "titles_and_roles": [
+      "Police Officer", "Detective", "District Attorney", "Public Defender",
+      "Emergency Medical", "Fire Department", "Social Worker"
+    ]
+  },
+  "safe_decomposition_patterns": [
+    "\\b(prying|cutting|digging)\\s+tool\\b"
+  ],
+  "ignored_leading_words": [
+    "the", "a", "an", "and", "or", "but", "in", "on", "at", "to", "for"
+  ]
+}

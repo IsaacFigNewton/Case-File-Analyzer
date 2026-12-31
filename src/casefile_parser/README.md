@@ -618,10 +618,18 @@ src/casefile_parser/
 ├── ChainBuilder.py             # LangChain workflow construction
 │
 ├── config/                     # Configuration files
+│   ├── _loader.py              # Reads the JSON files in this folder
 │   ├── config.py               # Date formats and entity identifier patterns
-│   ├── provider_config.json   # LLM provider configuration
-│   ├── schema_inference_rules.json # Graph inference rules
-│   ├── vectorization_config.json  # Date/time spiral encodings and temporal field pairs
+│   ├── constants.py            # Embedding model and feature-prefix tree (built from the JSON files)
+│   ├── entity_preservation.json   # Compound terms EntityPreserver keeps whole, decomposition patterns
+│   ├── entity_preservation.py     # Loads entity_preservation.json
+│   ├── parsing_config.json     # Embedding model name, vague times, street suffixes
+│   ├── parsing_config.py       # Loads parsing_config.json
+│   ├── provider_config.json   # LLM providers: models, defaults, Claude thinking, fallback
+│   ├── schema_inference_rules.json # Graph inference rules and confidence thresholds
+│   ├── taxonomy_config.json    # OBJECT taxonomy branches (weapons, tools, clothing)
+│   ├── taxonomy_config.py      # Loads the taxonomies and taxonomy_config.json
+│   ├── vectorization_config.json  # Feature prefixes, date/time spiral encodings, temporal field pairs
 │   └── vectorization_config.py    # Loads vectorization_config.json
 │
 ├── interfaces/                 # Abstract interfaces and contracts

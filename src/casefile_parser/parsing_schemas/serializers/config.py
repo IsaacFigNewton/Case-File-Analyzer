@@ -2,8 +2,9 @@
 Lookup tables and prebuilt serializers used by the parsing schemas.
 
   - VAGUE_TIMES: approximate (hour, minute) for words like "morning" or
-    "midnight".
-  - STREET_SUFFIXES: street suffixes recognized when parsing addresses.
+    "midnight", longest word first (from config/parsing_config.json).
+  - STREET_SUFFIXES: street suffixes recognized when parsing addresses
+    (from config/parsing_config.json).
   - TAXONOMIC_SERIALIZERS: a CategoricalSerializer for each taxonomy, plus
     OBJECT, CLOTHING and WEAPON_TOOL serializers over the OBJECT taxonomy.
     These are built (and the taxonomy classes embedded) at import time.
@@ -20,38 +21,9 @@ from ...config.taxonomy_config import (
 
 from ...parsing_schemas.serializers.CategoricalSerializer import CategoricalSerializer
 
-# Mapping of vague times to approximate hours
-VAGUE_TIMES = {
-    "morning": (9, 0),
-    "afternoon": (15, 0),
-    "evening": (19, 0),
-    "night": (21, 0),
-    "noon": (12, 0),
-    "midnight": (0, 0),
-}
+# VAGUE_TIMES and STREET_SUFFIXES come from config/parsing_config.json
+from ...config.parsing_config import VAGUE_TIMES, STREET_SUFFIXES
 
-# Mapping of common street suffixes to their normalized form
-STREET_SUFFIXES = {
-    'ave',
-    'avenue',
-    'blvd',
-    'boulevard',
-    'cir',
-    'circle',
-    'court',
-    'ct',
-    'dr',
-    'drive',
-    'lane',
-    'ln',
-    'pl',
-    'place',
-    'rd',
-    'road',
-    'st',
-    'street',
-    'way'
-  }
 def has_data(info: ValidationInfo) -> bool:
     """Check if validation info has raw data available."""
     return hasattr(info, 'data') and 'raw' in info.data

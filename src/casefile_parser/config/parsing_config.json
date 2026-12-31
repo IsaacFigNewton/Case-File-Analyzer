@@ -1,0 +1,24 @@
+{
+  "embedding_model": "all-MiniLM-L6-v2",
+  "vague_times": {
+    "description": "Approximate [hour, minute] for time words. When a time string contains several of these words, the longest one wins ('midnight' over 'night', 'afternoon' over 'noon').",
+    "morning": [9, 0],
+    "afternoon": [15, 0],
+    "evening": [19, 0],
+    "night": [21, 0],
+    "noon": [12, 0],
+    "midnight": [0, 0]
+  },
+  "street_suffixes": [
+    "ave", "avenue",
+    "blvd", "boulevard",
+    "cir", "circle",
+    "court", "ct",
+    "dr", "drive",
+    "lane", "ln",
+    "pl", "place",
+    "rd", "road",
+    "st", "street",
+    "way"
+  ]
+}

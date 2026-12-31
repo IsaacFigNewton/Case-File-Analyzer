@@ -3,6 +3,38 @@
     ["dates_start", "dates_end"],
     ["times_start", "times_end"]
   ],
+  "feature_prefixes": {
+    "description": "Column-name prefixes PrefixTreeSeqClassifier uses by default to group vectorized columns into categories; words are joined by delim.",
+    "delim": "_",
+    "prefixes": [
+      "crime_against",
+      "offense",
+      "dates_start",
+      "dates_end",
+      "times_start",
+      "times_end",
+      "location_city",
+      "victim_person",
+      "victim_organization",
+      "victim_age",
+      "victim_gender",
+      "victim_height",
+      "suspect_person",
+      "suspect_organization",
+      "suspect_age",
+      "suspect_gender",
+      "suspect_height",
+      "suspect_has",
+      "weapon",
+      "drug",
+      "damaged",
+      "stolen",
+      "evidence_collected",
+      "evidence_collected_statement",
+      "suspect_motives",
+      "escape_method_object"
+    ]
+  },
   "spiral_encodings": {
     "date": {
       "description": "Dates in days: month * 30.44 + day + year * 365.25. One turn of the spiral is one year.",

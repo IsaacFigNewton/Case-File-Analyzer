@@ -254,11 +254,15 @@ class TestLLMProviderManager:
         
         # Verify ChatBedrock was called with correct parameters
         # Sampling params are not sent; provider is explicit for global. profiles
-        mock_bedrock.assert_called_once_with(
-            model="global.anthropic.claude-sonnet-5-6",
-            provider="anthropic",
-            max_tokens=manager.max_tokens,
-        )
+        mock_bedrock.assert_called_once()
+        kwargs = mock_bedrock.call_args.kwargs
+        assert kwargs["model"] == "global.anthropic.claude-sonnet-5-6"
+        assert kwargs["provider"] == "anthropic"
+        assert kwargs["max_tokens"] == manager.max_tokens
+        # fallback_strategy.timeout_seconds is sent as a botocore Config
+        timeout = manager.fallback_strategy["timeout_seconds"]
+        assert kwargs["config"].read_timeout == timeout
+        assert kwargs["config"].connect_timeout == timeout
         assert result == mock_llm
 
     @patch('casefile_parser.LLMProviderManager.ChatBedrock')
@@ -290,6 +294,9 @@ class TestLLMProviderManager:
             model="claude-sonnet-5-6",  # Mapped model ID
             api_key="test-anthropic-key",
             max_tokens=manager.max_tokens,
+            # Default model is Claude Sonnet 5.6: always thinks, so low effort
+            model_kwargs={"extra_body": {"output_config": {"effort": "low"}}},
+            timeout=manager.fallback_strategy["timeout_seconds"],
         )
         assert result == mock_llm
     
@@ -307,7 +314,8 @@ class TestLLMProviderManager:
             model="gpt-6.2-sol",  # Mapped model ID
             api_key="test-openai-key",
             max_tokens=manager.max_tokens,
-            temperature=manager.temperature
+            temperature=manager.temperature,
+            timeout=manager.fallback_strategy["timeout_seconds"],
         )
         assert result == mock_llm
     
@@ -325,7 +333,8 @@ class TestLLMProviderManager:
             model="command-a-03-2025",  # Mapped model ID
             cohere_api_key="test-cohere-key",
             max_tokens=manager.max_tokens,
-            temperature=manager.temperature
+            temperature=manager.temperature,
+            timeout_seconds=manager.fallback_strategy["timeout_seconds"],
         )
         assert result == mock_llm
     
@@ -491,6 +500,168 @@ class TestConvenienceFunctions:
         # At least one provider should be available (anthropic is mocked with API key)
         assert len(providers) > 0
         assert "anthropic" in providers
+
+
+class TestConfigDrivenSettings:
+    """default_parameters, fallback_strategy and provider env_vars come from the config."""
+
+    @pytest.fixture(autouse=True)
+    def env(self):
+        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test-anthropic-key"}, clear=True):
+            yield
+
+    @staticmethod
+    def packaged_config():
+        return LLMProviderManager._read_config_file(LLMProviderManager.DEFAULT_CONFIG_PATH)
+
+    def test_default_parameters_come_from_config(self):
+        config = {"default_model": "m", "default_parameters": {"max_tokens": 1234, "temperature": 0.3}}
+        manager = LLMProviderManager(config=config)
+        assert manager.max_tokens == 1234
+        assert manager.temperature == 0.3
+
+    def test_explicit_arguments_override_config(self):
+        config = {"default_model": "m", "default_parameters": {"max_tokens": 1234, "temperature": 0.3}}
+        manager = LLMProviderManager(config=config, max_tokens=99, temperature=0.0)
+        assert manager.max_tokens == 99
+        assert manager.temperature == 0.0
+
+    def test_missing_default_parameters_use_fallbacks(self):
+        manager = LLMProviderManager(config={"default_model": "m"})
+        assert manager.max_tokens == LLMProviderManager.FALLBACK_DEFAULT_PARAMETERS["max_tokens"]
+        assert manager.temperature == LLMProviderManager.FALLBACK_DEFAULT_PARAMETERS["temperature"]
+
+    def test_packaged_config_defaults(self):
+        config = self.packaged_config()
+        manager = LLMProviderManager()
+        assert manager.max_tokens == config["default_parameters"]["max_tokens"]
+        assert manager.temperature == config["default_parameters"]["temperature"]
+        for key, value in config["fallback_strategy"].items():
+            assert manager.fallback_strategy[key] == value
+
+    def test_fallback_strategy_merges_with_defaults(self):
+        manager = LLMProviderManager(config={"default_model": "m", "fallback_strategy": {"retry_attempts": 5}})
+        assert manager.fallback_strategy["retry_attempts"] == 5
+        assert manager.fallback_strategy["retryable_errors"] == \
+            LLMProviderManager.FALLBACK_STRATEGY_DEFAULTS["retryable_errors"]
+
+    @pytest.mark.parametrize("strategy, expected", [
+        ({"retry_attempts": 2}, 3),
+        ({"retry_attempts": 0}, 1),
+        ({"retry_attempts": 4, "enabled": False}, 1),
+    ])
+    def test_max_attempts(self, strategy, expected):
+        manager = LLMProviderManager(config={"default_model": "m", "fallback_strategy": strategy})
+        assert manager.max_attempts() == expected
+
+    def test_is_retryable_error_uses_configured_keywords(self):
+        manager = LLMProviderManager(config={
+            "default_model": "m", "fallback_strategy": {"retryable_errors": ["Overloaded"]}
+        })
+        assert manager.is_retryable_error(Exception("API is overloaded right now"))
+        assert not manager.is_retryable_error(Exception("429 Too Many Requests"))
+
+    def test_backoff_seconds_grows_by_multiplier(self):
+        manager = LLMProviderManager(config={
+            "default_model": "m",
+            "fallback_strategy": {"initial_backoff_seconds": 1.5, "backoff_multiplier": 2.0},
+        })
+        assert [manager.backoff_seconds(n) for n in (1, 2, 3)] == [1.5, 3.0, 6.0]
+
+    def test_no_backoff_by_default(self):
+        manager = LLMProviderManager(config={"default_model": "m"})
+        assert manager.backoff_seconds(1) == 0.0
+
+    def test_env_var_comes_from_config(self):
+        config = {"default_model": "m", "providers": {"anthropic": {"env_var": "MY_CLAUDE_KEY"}}}
+        manager = LLMProviderManager(config=config)
+        assert manager.providers["anthropic"].env_var == "MY_CLAUDE_KEY"
+        assert manager.providers["anthropic"].requires_api_key is True  # from PROVIDER_DEFAULTS
+
+        assert not manager.is_provider_available("anthropic")
+        with patch.dict(os.environ, {"MY_CLAUDE_KEY": "k"}):
+            assert manager._get_api_key("anthropic") == "k"
+
+    def test_get_api_key_names_missing_env_var(self):
+        config = {"default_model": "m", "providers": {"openai": {"env_var": "MY_OPENAI_KEY"}}}
+        manager = LLMProviderManager(config=config)
+        with pytest.raises(ValueError, match="MY_OPENAI_KEY"):
+            manager._get_api_key("openai")
+
+    @patch('casefile_parser.LLMProviderManager.ChatAnthropic')
+    def test_no_timeout_kwarg_when_timeout_is_none(self, mock_anthropic):
+        manager = LLMProviderManager(config={"default_model": "m", "fallback_strategy": {"timeout_seconds": None}})
+        with patch('casefile_parser.LLMProviderManager.ANTHROPIC_AVAILABLE', True):
+            manager._setup_anthropic_llm()
+        assert "timeout" not in mock_anthropic.call_args.kwargs
+
+
+class TestClaudeThinkingSettings:
+    """default_parameters.claude_thinking: thinking off on Haiku 5.5, low effort elsewhere."""
+
+    @pytest.fixture(autouse=True)
+    def env(self):
+        with patch.dict(os.environ, {"ANTHROPIC_API_KEY": "test-anthropic-key"}, clear=True), \
+             patch('casefile_parser.LLMProviderManager.BEDROCK_AVAILABLE', True), \
+             patch('casefile_parser.LLMProviderManager.ANTHROPIC_AVAILABLE', True):
+            yield
+
+    @pytest.mark.parametrize("model_id, expected", [
+        ("global.anthropic.claude-haiku-5-5", {"thinking": {"type": "disabled"}}),
+        ("claude-haiku-5-5", {"thinking": {"type": "disabled"}}),
+        ("global.anthropic.claude-sonnet-5-6", {"effort": "low"}),
+        ("global.anthropic.claude-opus-5-6", {"effort": "low"}),
+        ("claude-fable-5-2", {"effort": "low"}),
+        ("unmapped-model", {}),
+    ])
+    def test_packaged_settings_by_model(self, model_id, expected):
+        assert LLMProviderManager(model_id=model_id).claude_thinking_settings() == expected
+
+    def test_no_model_is_sent_disabled_except_haiku(self):
+        """Sonnet 5.6, Opus 5.6 and Fable 5.2 return a 400 for thinking type disabled."""
+        table = LLMProviderManager._read_config_file(
+            LLMProviderManager.DEFAULT_CONFIG_PATH
+        )["default_parameters"]["claude_thinking"]
+        for model, settings in table.items():
+            if isinstance(settings, dict) and settings.get("thinking", {}).get("type") == "disabled":
+                assert model.startswith("claude-haiku-5-5")
+                assert settings.get("effort") in (None, "low", "medium", "high")
+
+    @patch('casefile_parser.LLMProviderManager.ChatBedrock')
+    def test_bedrock_haiku_sends_thinking_disabled(self, mock_bedrock):
+        LLMProviderManager(model_id="global.anthropic.claude-haiku-5-5")._setup_bedrock_llm()
+        assert mock_bedrock.call_args.kwargs["model_kwargs"] == {"thinking": {"type": "disabled"}}
+
+    @patch('casefile_parser.LLMProviderManager.ChatBedrock')
+    def test_bedrock_sonnet_sends_low_effort(self, mock_bedrock):
+        LLMProviderManager(model_id="global.anthropic.claude-sonnet-5-6")._setup_bedrock_llm()
+        assert mock_bedrock.call_args.kwargs["model_kwargs"] == {"output_config": {"effort": "low"}}
+
+    @patch('casefile_parser.LLMProviderManager.ChatBedrock')
+    def test_bedrock_model_without_settings_sends_no_model_kwargs(self, mock_bedrock):
+        LLMProviderManager(model_id="unmapped-model")._setup_bedrock_llm()
+        assert "model_kwargs" not in mock_bedrock.call_args.kwargs
+
+    @patch('casefile_parser.LLMProviderManager.ChatAnthropic')
+    def test_anthropic_haiku_uses_thinking_field(self, mock_anthropic):
+        LLMProviderManager(model_id="claude-haiku-5-5")._setup_anthropic_llm()
+        kwargs = mock_anthropic.call_args.kwargs
+        assert kwargs["thinking"] == {"type": "disabled"}
+        assert "model_kwargs" not in kwargs
+
+    def test_real_chat_anthropic_request_bodies(self):
+        """The settings reach the request payload ChatAnthropic builds."""
+        pytest.importorskip("langchain_anthropic")
+        from langchain_core.messages import HumanMessage
+
+        haiku = LLMProviderManager(model_id="claude-haiku-5-5")._setup_anthropic_llm()
+        payload = haiku._get_request_payload([HumanMessage("hi")])
+        assert payload["thinking"] == {"type": "disabled"}
+
+        sonnet = LLMProviderManager(model_id="claude-sonnet-5-6")._setup_anthropic_llm()
+        payload = sonnet._get_request_payload([HumanMessage("hi")])
+        assert payload["extra_body"] == {"output_config": {"effort": "low"}}
+        assert "thinking" not in payload
 
 
 class TestProviderConfig:

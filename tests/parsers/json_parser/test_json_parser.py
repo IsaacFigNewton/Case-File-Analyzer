@@ -29,6 +29,9 @@ class TestJSONParser(unittest.TestCase):
         mock_llm = Mock()
         mock_llm_manager.get_provider.return_value = mock_llm
         mock_llm_manager.get_available_providers.return_value = ['bedrock']
+        mock_llm_manager.max_attempts.return_value = 3
+        mock_llm_manager.is_retryable_error.return_value = False
+        mock_llm_manager.backoff_seconds.return_value = 0.0
         mock_llm_manager.model_config = {
             'model_id': 'global.anthropic.claude-haiku-5-5',
             'temperature': 0.0,
@@ -77,6 +80,50 @@ class TestJSONParser(unittest.TestCase):
 
         self.assertIsNotNone(case_file)
         self.assertEqual(case_file.incident_case_id, "2023-002")
+
+    def test_extract_case_file_uses_fallback_provider_on_retry(self):
+        """After a retryable error, the next attempt uses the provider fallback switched to."""
+        from langchain_core.messages import AIMessage
+
+        manager = self.parser.llm_provider_manager
+        manager.current_provider = "bedrock"
+        manager.get_provider.return_value.invoke.side_effect = Exception("429 rate limit")
+        fallback_llm = Mock()
+        fallback_llm.invoke.return_value = AIMessage(content='{"incident_case_id": "2023-003"}')
+        manager.fallback_to_next_provider.return_value = fallback_llm
+        manager.is_retryable_error.return_value = True
+        manager.backoff_seconds.return_value = 0.5
+        manager.get_provider.reset_mock(return_value=False, side_effect=False)  # __init__ calls it too
+
+        with patch('casefile_parser.parsers.json_parser.JSONParser.time.sleep') as mock_sleep:
+            case_file = self.parser._extract_case_file("Report text")
+
+        self.assertEqual(case_file.incident_case_id, "2023-003")
+        manager.get_provider.assert_called_once()
+        manager.backoff_seconds.assert_called_once_with(1)
+        mock_sleep.assert_called_once_with(0.5)
+
+    def test_extract_case_file_attempts_follow_max_attempts(self):
+        """With no max_retries, the number of attempts comes from the manager's max_attempts()."""
+        manager = self.parser.llm_provider_manager
+        manager.current_provider = "bedrock"
+        failing_llm = manager.get_provider.return_value
+        failing_llm.invoke.side_effect = Exception("503 service unavailable")
+        manager.fallback_to_next_provider.return_value = failing_llm
+        manager.is_retryable_error.return_value = True
+        manager.max_attempts.return_value = 2
+
+        self.assertIsNone(self.parser._extract_case_file("Report text"))
+        self.assertEqual(failing_llm.invoke.call_count, 2)
+
+    def test_extract_case_file_stops_on_non_retryable_error(self):
+        manager = self.parser.llm_provider_manager
+        manager.current_provider = "bedrock"
+        manager.get_provider.return_value.invoke.side_effect = Exception("schema error")
+        manager.is_retryable_error.return_value = False
+
+        self.assertIsNone(self.parser._extract_case_file("Report text"))
+        manager.fallback_to_next_provider.assert_not_called()
 
     def test_parser_initialization(self):
         """Test that JSONParser initializes correctly."""

@@ -250,23 +250,30 @@ Extract all relevant information about the incident, including case ID, crime ty
             state['error'] = str(e)
             return state
 
-    def _extract_case_file(self, document: str, max_retries: int = 3) -> Optional[CaseFileParsed]:
+    def _extract_case_file(self, document: str, max_retries: Optional[int] = None) -> Optional[CaseFileParsed]:
         """
         Extract CaseFileParsed using available LLM chain with automatic fallback.
 
         Args:
             document: Document text to parse
-            max_retries: Maximum number of provider fallback attempts (default: 3)
+            max_retries: Total attempts, each after the first on the next available
+                provider. None uses the provider config's fallback_strategy
+                (1 + retry_attempts, or 1 if fallback is disabled)
 
         Returns:
             Parsed CaseFileParsed object or None if all providers fail
         """
+        if max_retries is None:
+            max_retries = self.llm_provider_manager.max_attempts()
         last_error = None
+        llm = None
 
         for attempt in range(max_retries):
             try:
-                # Get LLM provider (will use current or fallback to next)
-                llm = self.llm_provider_manager.get_provider()
+                # First attempt: best available provider. Later attempts reuse the
+                # provider fallback_to_next_provider() switched to.
+                if llm is None:
+                    llm = self.llm_provider_manager.get_provider()
                 current_provider = self.llm_provider_manager.current_provider
 
                 if attempt > 0:
@@ -318,13 +325,16 @@ Return only valid JSON, no additional text."""
                 error_str = str(e)
                 self.logger.error(f"Error extracting case file with {self.llm_provider_manager.current_provider}: {error_str}")
 
-                # Check if error is retryable (API errors, rate limits, insufficient credits, etc.)
-                is_retryable = any(keyword in error_str.lower() for keyword in [
-                    'badrequest', 'rate limit', 'credit', 'quota', 'timeout',
-                    'service unavailable', '429', '500', '502', '503'
-                ])
+                # Retryable errors (rate limits, credits, timeouts, ...) are listed in the
+                # provider config's fallback_strategy.retryable_errors
+                is_retryable = self.llm_provider_manager.is_retryable_error(e)
 
                 if is_retryable and attempt < max_retries - 1:
+                    delay = self.llm_provider_manager.backoff_seconds(attempt + 1)
+                    if delay > 0:
+                        self.logger.info(f"Waiting {delay:.1f}s before retrying...")
+                        time.sleep(delay)
+
                     # Try to fallback to next provider
                     self.logger.info(f"Attempting fallback to next provider...")
                     next_llm = self.llm_provider_manager.fallback_to_next_provider()
@@ -335,6 +345,7 @@ Return only valid JSON, no additional text."""
                         self.logger.error(traceback.format_exc())
                         break
                     else:
+                        llm = next_llm
                         self.logger.info(f"Falling back to provider: {self.llm_provider_manager.current_provider}")
                         continue
                 else:

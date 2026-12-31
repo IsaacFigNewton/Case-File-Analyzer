@@ -114,6 +114,40 @@ class TestInferenceEngineInitialization:
         assert 'inference_rules' in engine.rules
         assert len(engine.case_mappings) > 0
     
+    def test_min_confidence_defaults_to_rules_file(self, mock_schema_validator, sample_inference_rules):
+        """With no min_confidence, the rules file's minimum_confidence applies."""
+        sample_inference_rules["confidence_thresholds"]["minimum_confidence"] = 0.85
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            json.dump(sample_inference_rules, f)
+            rules_file = f.name
+
+        engine = SchemaInferenceEngine(inference_rules_file=rules_file, schema_validator=mock_schema_validator)
+        assert engine.min_confidence == 0.85
+
+    def test_explicit_min_confidence_overrides_rules_file(self, mock_schema_validator, sample_inference_rules):
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            json.dump(sample_inference_rules, f)
+            rules_file = f.name
+
+        engine = SchemaInferenceEngine(
+            inference_rules_file=rules_file, schema_validator=mock_schema_validator, min_confidence=0.5
+        )
+        assert engine.min_confidence == 0.5
+
+    def test_min_confidence_without_threshold_in_rules(self, mock_schema_validator, sample_inference_rules):
+        del sample_inference_rules["confidence_thresholds"]
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.json', delete=False) as f:
+            json.dump(sample_inference_rules, f)
+            rules_file = f.name
+
+        engine = SchemaInferenceEngine(inference_rules_file=rules_file, schema_validator=mock_schema_validator)
+        assert engine.min_confidence == SchemaInferenceEngine.DEFAULT_MIN_CONFIDENCE
+
+    def test_packaged_rules_file_sets_min_confidence(self, mock_schema_validator):
+        engine = SchemaInferenceEngine(schema_validator=mock_schema_validator)
+        expected = engine.rules["confidence_thresholds"]["minimum_confidence"]
+        assert engine.min_confidence == expected
+
     def test_init_with_invalid_rules_file(self, mock_schema_validator):
         """Test initialization with invalid rules file."""
         engine = SchemaInferenceEngine(

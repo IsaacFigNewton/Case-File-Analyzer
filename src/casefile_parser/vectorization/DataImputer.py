@@ -13,6 +13,8 @@ import pandas as pd
 import numpy as np
 from typing import List, Tuple
 
+from ..config.vectorization_config import TEMPORAL_FIELD_PAIRS
+
 
 class DataImputer:
     """Handle missing data imputation for vectorized case files."""
@@ -38,10 +40,7 @@ class DataImputer:
             Tuple of (cleaned DataFrame, log messages)
         """
         if field_pairs is None:
-            field_pairs = [
-                ('dates_start', 'dates_end'),
-                ('times_start', 'times_end')
-            ]
+            field_pairs = TEMPORAL_FIELD_PAIRS
 
         cleaned_df = df.copy()
         log = []

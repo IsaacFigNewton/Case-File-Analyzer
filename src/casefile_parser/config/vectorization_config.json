@@ -1,0 +1,22 @@
+{
+  "temporal_field_pairs": [
+    ["dates_start", "dates_end"],
+    ["times_start", "times_end"]
+  ],
+  "spiral_encodings": {
+    "date": {
+      "description": "Dates in days: month * 30.44 + day + year * 365.25. One turn of the spiral is one year.",
+      "formats": ["%Y-%m-%d"],
+      "components": ["month", "day", "year"],
+      "weights": [30.44, 1, 365.25],
+      "cycle_length": 365.25
+    },
+    "time": {
+      "description": "Times in minutes: hour * 60 + minute. One turn of the spiral is one day.",
+      "formats": ["%H:%M", "%H:%M:%S"],
+      "components": ["hour", "minute"],
+      "weights": [60, 1],
+      "cycle_length": 1440
+    }
+  }
+}

@@ -9,16 +9,22 @@ Classes:
     TemporalProcessor: Static methods for temporal data processing
 """
 
+from datetime import datetime
+from typing import List, Optional, Sequence
+
 import pandas as pd
+
+from ..config.vectorization_config import TEMPORAL_FIELD_PAIRS, DATE_ENCODING, TIME_ENCODING
 
 
 class TemporalProcessor:
     """Handle temporal data cleaning and component extraction."""
 
     @staticmethod
-    def clean_temporal_fields(df, field_pairs=[('dates_start', 'dates_end'),
-                                                ('times_start', 'times_end')]):
-        """Apply bidirectional filling for temporal field pairs."""
+    def clean_temporal_fields(df, field_pairs=None):
+        """Apply bidirectional filling for temporal field pairs (default: TEMPORAL_FIELD_PAIRS)."""
+        if field_pairs is None:
+            field_pairs = TEMPORAL_FIELD_PAIRS
         cleaned_df = df.copy()
         log = []
 
@@ -43,26 +49,36 @@ class TemporalProcessor:
         return cleaned_df, log
 
     @staticmethod
+    def parse_components(value, formats: Sequence[str], components: Sequence[str]) -> Optional[List[int]]:
+        """
+        Parse a string with the first of `formats` that matches and return the
+        named datetime attributes in `components`, in order. None if the value
+        is missing or no format matches.
+        """
+        if pd.isna(value):
+            return None
+        value = str(value).strip()
+        for fmt in formats:
+            try:
+                dt = datetime.strptime(value, fmt)
+            except ValueError:
+                continue
+            return [getattr(dt, name) for name in components]
+        return None
+
+    @staticmethod
     def parse_date_components(date_str):
-        """Convert 'YYYY-MM-DD' string to [month, day, year] list."""
-        if pd.isna(date_str):
-            return None
-        try:
-            parts = date_str.split('-')
-            return [int(parts[1]), int(parts[2]), int(parts[0])]  # [month, day, year]
-        except:
-            return None
+        """Parse a date with the configured formats; [month, day, year] by default."""
+        return TemporalProcessor.parse_components(
+            date_str, DATE_ENCODING["formats"], DATE_ENCODING["components"]
+        )
 
     @staticmethod
     def parse_time_components(time_str):
-        """Convert 'HH:MM' string to [hour, minute] list."""
-        if pd.isna(time_str):
-            return None
-        try:
-            parts = time_str.split(':')
-            return [int(parts[0]), int(parts[1])]  # [hour, minute]
-        except:
-            return None
+        """Parse a time with the configured formats; [hour, minute] by default."""
+        return TemporalProcessor.parse_components(
+            time_str, TIME_ENCODING["formats"], TIME_ENCODING["components"]
+        )
 
     @staticmethod
     def extract_time_components_viz(df, start_col, end_col, is_date=True):

@@ -79,12 +79,33 @@
   },
   "default_parameters": {
     "max_tokens": 4096,
-    "temperature": 0.0
+    "temperature": 0.0,
+    "claude_thinking": {
+      "description": "Thinking settings sent to Claude (Bedrock and Anthropic API), keyed by Claude API model ID; Bedrock IDs resolve through model_mappings. 'thinking' is the request's thinking field and 'effort' goes in output_config.effort. Claude Haiku 5.5 is the only one of these models that can turn thinking off ({\"type\": \"disabled\"}, at effort high or lower). Claude Sonnet 5.6, Opus 5.6 and Fable 5.2 always think and return a 400 for 'disabled', so they run at low effort, the closest setting.",
+      "claude-haiku-5-5": {"thinking": {"type": "disabled"}},
+      "claude-sonnet-5-6": {"effort": "low"},
+      "claude-opus-5-6": {"effort": "low"},
+      "claude-fable-5-2": {"effort": "low"}
+    }
   },
   "fallback_strategy": {
     "enabled": true,
     "retry_attempts": 2,
     "timeout_seconds": 30,
-    "backoff_multiplier": 2.0
+    "initial_backoff_seconds": 1.0,
+    "backoff_multiplier": 2.0,
+    "retryable_errors": [
+      "badrequest",
+      "rate limit",
+      "credit",
+      "quota",
+      "timeout",
+      "service unavailable",
+      "429",
+      "500",
+      "502",
+      "503"
+    ],
+    "description": "On a retryable error, wait initial_backoff_seconds * backoff_multiplier^(n-1) before retry n, then retry with the next available provider, up to retry_attempts times. timeout_seconds is the per-request timeout sent to each provider. retryable_errors are matched case-insensitively against the error message."
   }
 }

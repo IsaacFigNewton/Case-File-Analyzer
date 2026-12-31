@@ -64,15 +64,15 @@ class ITripletParser(ILangGraphParser):
                            defaults to its "default_model")
                          - temperature: Sampling temperature, used by OpenAI and Cohere only
                            (Claude models reject non-default sampling parameters)
-                         - max_tokens: Maximum tokens for generation
+                         - max_tokens: Maximum tokens for generation (optional;
+                           defaults to provider_config.json's default_parameters)
             max_enrichment_steps: Maximum number of iterative enrichment passes
         """
         self.logger = logging.getLogger(__name__)
         
         # Initialize model configuration
-        self.model_config = model_config or {
-            "max_tokens": 4096
-        }
+        # Empty: LLMProviderManager takes its defaults from provider_config.json
+        self.model_config = model_config or {}
         
         # Initialize components
         self.llm_provider_manager = llm_provider_manager or LLMProviderManager(**self.model_config)

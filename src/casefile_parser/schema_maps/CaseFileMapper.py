@@ -16,8 +16,8 @@ import pandas as pd
 
 from .helpers.IMapper import IMapper
 from ..vectorization.TemporalProcessor import TemporalProcessor
-from ..vectorization.CyclicVectorizer import *
-from ..vectorization.SpiralVectorizer import *
+from ..vectorization.SpiralVectorizer import SpiralVectorizer
+from ..config.vectorization_config import DATE_ENCODING, TIME_ENCODING
 from ..vectorizers.config import TAXONOMIC_VECTORIZERS, has_data
 
 from ..parsing_schemas.json_parser.types.Listlike import Listlike
@@ -33,8 +33,8 @@ from .MotiveMapper import MotiveMapper
 from ..vectorization_schemas.CaseFileVectorized import CaseFileVectorized
 
 temporal_processor = TemporalProcessor()
-date_vectorizer = SpiralVectorizer([30.44, 365.25, 1])
-time_vectorizer = SpiralVectorizer([60, 24])
+date_vectorizer = SpiralVectorizer(DATE_ENCODING["weights"], DATE_ENCODING["cycle_length"])
+time_vectorizer = SpiralVectorizer(TIME_ENCODING["weights"], TIME_ENCODING["cycle_length"])
 
 person_mapper = PersonMapper()
 group_mapper = GroupOfPeopleMapper()

@@ -44,11 +44,15 @@ class SchemaInferenceEngine:
     and correct schema violations while following the principle of conservative
     inference to maintain precision.
     """
+
+    # Used when min_confidence isn't given and the rules file has no
+    # confidence_thresholds.minimum_confidence
+    DEFAULT_MIN_CONFIDENCE = 0.7
     
     def __init__(self, 
                  inference_rules_file: Optional[str] = None,
                  schema_validator=None,
-                 min_confidence: float = 0.7,
+                 min_confidence: Optional[float] = None,
                  logger: Optional[logging.Logger] = None):
         """
         Initialize inference engine.
@@ -56,20 +60,25 @@ class SchemaInferenceEngine:
         Args:
             inference_rules_file: Path to JSON inference rules file
             schema_validator: SchemaValidator instance for validation
-            min_confidence: Minimum confidence threshold for rule application
+            min_confidence: Minimum confidence threshold for rule application. None uses
+                the rules file's confidence_thresholds.minimum_confidence
             logger: Optional logger instance
         """
         self.logger = logger or logging.getLogger(__name__)
         self.schema_validator = schema_validator
-        self.min_confidence = min_confidence
         
         # Load inference rules
         if inference_rules_file:
             self.rules_file = inference_rules_file
         else:
-            self.rules_file = str(Path(__file__).parent / "schema_inference_rules.json")
+            self.rules_file = str(Path(__file__).parents[2] / "config" / "schema_inference_rules.json")
         
         self.rules = self._load_inference_rules()
+        if min_confidence is None:
+            min_confidence = self.rules.get('confidence_thresholds', {}).get(
+                'minimum_confidence', self.DEFAULT_MIN_CONFIDENCE
+            )
+        self.min_confidence = min_confidence
         self.case_mappings = self.rules.get('relation_case_mappings', {})
         
         # If no case mappings in rules file, build from schema
@@ -100,7 +109,7 @@ class SchemaInferenceEngine:
             # Return minimal rules structure to prevent crashes
             return {
                 'inference_rules': {},
-                'confidence_thresholds': {'minimum_confidence': 0.7},
+                'confidence_thresholds': {'minimum_confidence': self.DEFAULT_MIN_CONFIDENCE},
                 'relation_case_mappings': {}
             }
     

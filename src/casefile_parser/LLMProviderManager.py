@@ -16,6 +16,7 @@ from pathlib import Path
 # Provider imports with error handling
 try:
     import boto3
+    from botocore.config import Config as BotocoreConfig
     from botocore.exceptions import ClientError
     from langchain_aws.chat_models import ChatBedrock
     BEDROCK_AVAILABLE = True
@@ -89,34 +90,66 @@ class LLMProviderManager:
     # equivalent model on that provider.
     DEFAULT_CONFIG_PATH = Path(__file__).parent / "config" / "provider_config.json"
 
+    # Used when the config has no "default_parameters" entry for a setting
+    FALLBACK_DEFAULT_PARAMETERS: Dict[str, Any] = {"max_tokens": 4096, "temperature": 0.0}
+
+    # Used for any setting the config's "fallback_strategy" leaves out
+    FALLBACK_STRATEGY_DEFAULTS: Dict[str, Any] = {
+        "enabled": True,
+        "retry_attempts": 2,
+        "timeout_seconds": None,
+        "initial_backoff_seconds": 0.0,
+        "backoff_multiplier": 2.0,
+        "retryable_errors": [
+            "badrequest", "rate limit", "credit", "quota", "timeout",
+            "service unavailable", "429", "500", "502", "503",
+        ],
+    }
+
+    # Used when the config's "providers" entry gives no env_var / requires_api_key
+    PROVIDER_DEFAULTS: Dict[str, Dict[str, Any]] = {
+        "bedrock": {"requires_api_key": False, "env_var": None},
+        "anthropic": {"requires_api_key": True, "env_var": "ANTHROPIC_API_KEY"},
+        "openai": {"requires_api_key": True, "env_var": "OPENAI_API_KEY"},
+        "cohere": {"requires_api_key": True, "env_var": "COHERE_API_KEY"},
+    }
+
     def __init__(self,
                  config: Optional[Union[Dict, str, Path]] = None,
                  model_id: Optional[str] = None,
-                 max_tokens: int = 4096,
-                 temperature: float = 0.0,
+                 max_tokens: Optional[int] = None,
+                 temperature: Optional[float] = None,
                  top_k: int = 250,
                  top_p: float = 1.0):
         """
         Initialize LLM Provider Manager.
-        
+
         Args:
             config: Configuration dict, file path, or None to load DEFAULT_CONFIG_PATH
             model_id: Primary model ID to use: a Bedrock ID or Claude API ID from the config's
                 model_mappings. None uses the config's "default_model"
-            max_tokens: Maximum tokens for responses
-            temperature: Temperature for OpenAI and Cohere (never sent to Claude via Bedrock or Anthropic)
+            max_tokens: Maximum tokens for responses. None uses the config's
+                default_parameters.max_tokens
+            temperature: Temperature for OpenAI and Cohere (never sent to Claude via Bedrock
+                or Anthropic). None uses the config's default_parameters.temperature
             top_k: Top-k sampling parameter (not sent to any provider)
             top_p: Top-p (nucleus) sampling parameter (not sent to any provider)
         """
-        self.max_tokens = max_tokens
-        self.temperature = temperature
         self.top_k = top_k
         self.top_p = top_p
-        
+
         self.logger = logging.getLogger(__name__)
-        
+
         # Load configuration
         self.config = self._load_configuration(config)
+
+        default_parameters = {**self.FALLBACK_DEFAULT_PARAMETERS, **self.config.get("default_parameters", {})}
+        self.max_tokens = max_tokens if max_tokens is not None else default_parameters["max_tokens"]
+        self.temperature = temperature if temperature is not None else default_parameters["temperature"]
+        self.fallback_strategy: Dict[str, Any] = {
+            **self.FALLBACK_STRATEGY_DEFAULTS, **self.config.get("fallback_strategy", {})
+        }
+
         self.model_id = model_id or self._default_model_id(self.config)
         self.model_mappings: Dict[str, Dict[str, str]] = self.config.get("model_mappings", {})
         self._model_index = self._build_model_index(self.model_mappings)
@@ -186,40 +219,84 @@ class LLMProviderManager:
         return self.config.get("providers", {}).get(provider_name, {}).get("models", [])
 
     def _register_default_providers(self):
-        """Register default providers with their configurations."""
-        self.providers = {
-            "bedrock": ProviderConfig(
-                name="bedrock",
-                models=self._configured_models("bedrock"),
-                requires_api_key=False,
-                import_available=BEDROCK_AVAILABLE,
-                import_error=str(_bedrock_import_error) if _bedrock_import_error else None
-            ),
-            "anthropic": ProviderConfig(
-                name="anthropic",
-                models=self._configured_models("anthropic"),
-                requires_api_key=True,
-                env_var="ANTHROPIC_API_KEY",
-                import_available=ANTHROPIC_AVAILABLE,
-                import_error=str(_anthropic_import_error) if _anthropic_import_error else None
-            ),
-            "openai": ProviderConfig(
-                name="openai",
-                models=self._configured_models("openai"),
-                requires_api_key=True,
-                env_var="OPENAI_API_KEY",
-                import_available=OPENAI_AVAILABLE,
-                import_error=str(_openai_import_error) if _openai_import_error else None
-            ),
-            "cohere": ProviderConfig(
-                name="cohere",
-                models=self._configured_models("cohere"),
-                requires_api_key=True,
-                env_var="COHERE_API_KEY",
-                import_available=COHERE_AVAILABLE,
-                import_error=str(_cohere_import_error) if _cohere_import_error else None
-            )
+        """
+        Register default providers. Each provider's requires_api_key and env_var
+        come from the config's "providers" section, else from PROVIDER_DEFAULTS.
+        """
+        imports = {
+            "bedrock": (BEDROCK_AVAILABLE, _bedrock_import_error),
+            "anthropic": (ANTHROPIC_AVAILABLE, _anthropic_import_error),
+            "openai": (OPENAI_AVAILABLE, _openai_import_error),
+            "cohere": (COHERE_AVAILABLE, _cohere_import_error),
         }
+        config_providers = self.config.get("providers", {})
+        self.providers = {}
+        for name, (import_available, import_error) in imports.items():
+            settings = {**self.PROVIDER_DEFAULTS[name], **config_providers.get(name, {})}
+            self.providers[name] = ProviderConfig(
+                name=name,
+                models=self._configured_models(name),
+                requires_api_key=settings["requires_api_key"],
+                env_var=settings.get("env_var"),
+                import_available=import_available,
+                import_error=str(import_error) if import_error else None
+            )
+
+    def _get_api_key(self, provider_name: str) -> str:
+        """The API key for a provider, read from its configured env_var."""
+        env_var = self.providers[provider_name].env_var
+        api_key = os.getenv(env_var) if env_var else None
+        if not api_key:
+            raise ValueError(f"{env_var} environment variable is required")
+        return api_key
+
+    def _timeout_kwargs(self, provider_name: str) -> Dict[str, Any]:
+        """Constructor arguments that set the fallback_strategy's timeout_seconds, if any."""
+        timeout = self.fallback_strategy.get("timeout_seconds")
+        if timeout is None:
+            return {}
+        if provider_name == "bedrock":
+            return {"config": BotocoreConfig(connect_timeout=timeout, read_timeout=timeout)}
+        if provider_name == "cohere":
+            return {"timeout_seconds": timeout}
+        return {"timeout": timeout}
+
+    def claude_thinking_settings(self) -> Dict[str, Any]:
+        """
+        This model's entry in default_parameters.claude_thinking ({"thinking": {...}}
+        and/or {"effort": "..."}), looked up by its Claude API ID; {} if it has none.
+        """
+        table = self.config.get("default_parameters", {}).get("claude_thinking", {})
+        key = self._model_index.get(self.model_id, {}).get("anthropic", self.model_id)
+        settings = table.get(key)
+        return dict(settings) if isinstance(settings, dict) else {}
+
+    def _claude_body_fields(self) -> Dict[str, Any]:
+        """claude_thinking_settings() as Messages API request fields."""
+        settings = self.claude_thinking_settings()
+        fields: Dict[str, Any] = {}
+        if settings.get("thinking"):
+            fields["thinking"] = dict(settings["thinking"])
+        if settings.get("effort"):
+            fields["output_config"] = {"effort": settings["effort"]}
+        return fields
+
+    def max_attempts(self) -> int:
+        """Total extraction attempts: 1, plus retry_attempts if fallback is enabled."""
+        if not self.fallback_strategy.get("enabled", True):
+            return 1
+        return 1 + max(0, int(self.fallback_strategy.get("retry_attempts", 0)))
+
+    def is_retryable_error(self, error: Union[Exception, str]) -> bool:
+        """True if the error message contains one of the configured retryable_errors."""
+        message = str(error).lower()
+        return any(keyword.lower() in message for keyword in self.fallback_strategy.get("retryable_errors", []))
+
+    def backoff_seconds(self, retry_number: int) -> float:
+        """Seconds to wait before retry number retry_number (1 for the first retry)."""
+        initial = float(self.fallback_strategy.get("initial_backoff_seconds") or 0.0)
+        multiplier = float(self.fallback_strategy.get("backoff_multiplier", 1.0))
+        return initial * multiplier ** max(0, retry_number - 1)
     
     def register_provider(self, name: str, provider_config: ProviderConfig):
         """Register a new provider dynamically."""
@@ -329,11 +406,15 @@ class LLMProviderManager:
         model_id = self.get_mapped_model_id("bedrock")
         # No temperature/top_p/top_k: Claude Haiku 5.5, Sonnet 5.6, Opus 5.6 and
         # Fable 5.2 reject top_k and any non-default temperature/top_p with a 400.
-        # They run adaptive thinking, steered by effort (default "medium").
+        # Thinking and effort come from default_parameters.claude_thinking; ChatBedrock
+        # merges model_kwargs into the InvokeModel request body.
+        body_fields = self._claude_body_fields()
         llm = ChatBedrock(
             model=model_id,
             provider=self._bedrock_provider(model_id),
             max_tokens=self.max_tokens,
+            **({"model_kwargs": body_fields} if body_fields else {}),
+            **self._timeout_kwargs("bedrock"),
         )
         self.logger.info(f"Initialized AWS Bedrock with model: {model_id}")
         return llm
@@ -353,16 +434,24 @@ class LLMProviderManager:
         if not ANTHROPIC_AVAILABLE:
             raise ImportError(f"Anthropic not available: {_anthropic_import_error}")
         
-        api_key = os.getenv("ANTHROPIC_API_KEY")
-        if not api_key:
-            raise ValueError("ANTHROPIC_API_KEY environment variable is required")
+        api_key = self._get_api_key("anthropic")
         
         model_id = self.get_mapped_model_id("anthropic")
         # No temperature/top_p/top_k, for the same reason as _setup_bedrock_llm.
+        # thinking uses ChatAnthropic's own field; output_config goes through
+        # extra_body because the installed anthropic SDK has no parameter for it.
+        body_fields = self._claude_body_fields()
+        thinking_kwargs: Dict[str, Any] = {}
+        if "thinking" in body_fields:
+            thinking_kwargs["thinking"] = body_fields.pop("thinking")
+        if body_fields:
+            thinking_kwargs["model_kwargs"] = {"extra_body": body_fields}
         llm = ChatAnthropic(
             model=model_id,
             api_key=api_key,
             max_tokens=self.max_tokens,
+            **thinking_kwargs,
+            **self._timeout_kwargs("anthropic"),
         )
         self.logger.info(f"Initialized Anthropic Claude with model: {model_id}")
         return llm
@@ -372,16 +461,15 @@ class LLMProviderManager:
         if not OPENAI_AVAILABLE:
             raise ImportError(f"OpenAI not available: {_openai_import_error}")
         
-        api_key = os.getenv("OPENAI_API_KEY")
-        if not api_key:
-            raise ValueError("OPENAI_API_KEY environment variable is required")
+        api_key = self._get_api_key("openai")
         
         model_id = self.get_mapped_model_id("openai")
         llm = ChatOpenAI(
             model=model_id,
             api_key=api_key,
             max_tokens=self.max_tokens,
-            temperature=self.temperature
+            temperature=self.temperature,
+            **self._timeout_kwargs("openai"),
         )
         self.logger.info(f"Initialized OpenAI with model: {model_id}")
         return llm
@@ -391,16 +479,15 @@ class LLMProviderManager:
         if not COHERE_AVAILABLE:
             raise ImportError(f"Cohere not available: {_cohere_import_error}")
         
-        api_key = os.getenv("COHERE_API_KEY")
-        if not api_key:
-            raise ValueError("COHERE_API_KEY environment variable is required")
+        api_key = self._get_api_key("cohere")
         
         model_id = self.get_mapped_model_id("cohere")
         llm = ChatCohere(
             model=model_id,
             cohere_api_key=api_key,
             max_tokens=self.max_tokens,
-            temperature=self.temperature
+            temperature=self.temperature,
+            **self._timeout_kwargs("cohere"),
         )
         self.logger.info(f"Initialized Cohere with model: {model_id}")
         return llm

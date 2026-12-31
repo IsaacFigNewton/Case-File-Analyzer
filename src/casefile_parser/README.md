@@ -619,7 +619,10 @@ src/casefile_parser/
 │
 ├── config/                     # Configuration files
 │   ├── config.py               # Date formats and entity identifier patterns
-│   └── provider_config.json   # LLM provider configuration
+│   ├── provider_config.json   # LLM provider configuration
+│   ├── schema_inference_rules.json # Graph inference rules
+│   ├── vectorization_config.json  # Date/time spiral encodings and temporal field pairs
+│   └── vectorization_config.py    # Loads vectorization_config.json
 │
 ├── interfaces/                 # Abstract interfaces and contracts
 │   ├── __init__.py
@@ -653,7 +656,6 @@ src/casefile_parser/
 │       ├── EntityRegistry.py
 │       ├── SchemaInferenceEngine.py
 │       ├── SchemaValidator.py
-│       ├── schema_inference_rules.json # Graph inference rules
 │       └── TripletParser.py
 │
 ├── schemas/                    # Data models and validation

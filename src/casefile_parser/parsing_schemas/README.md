@@ -312,7 +312,7 @@ Defines the complete knowledge graph schema with 84 relationship types across 6 
 11. **Additional Data** (9): Notes, harm assessment, evidence
 
 #### Schema Inference Rules
-**Location**: `../postprocessing/triplet_parser/schema_inference_rules.json` (loaded by `SchemaInferenceEngine`)
+**Location**: `../config/schema_inference_rules.json` (loaded by `SchemaInferenceEngine`)
 
 Comprehensive rule system for graph completion and validation:
 

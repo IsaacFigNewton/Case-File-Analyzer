@@ -159,7 +159,7 @@ Located in `src/casefile_parser/schemas/json_parser/`:
 
 ### Graph Schema Structure
 
-Located in `src/casefile_parser/schemas/triplet_parser/`:
+Located in `src/casefile_parser/parsing_schemas/triplet_parser/`:
 - **GraphNode**: Entities with types and properties
 - **GraphRelationship**: Typed relationships between entities
 - **GraphEnrichmentState**: Workflow state management

@@ -1,6 +1,6 @@
 """
-Comprehensive test suite for the enhanced CaseFileManager with JSON support.
-Tests both CSV and JSON functionality to ensure backward compatibility and new features.
+Test suite for CaseFileManager and its storage backends.
+Covers CSV edge-list and JSON case file loading and storage.
 """
 
 import pytest
@@ -18,22 +18,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
 from casefile_parser.storage.CaseFileManager import CaseFileManager
 from casefile_parser.storage.backends.LocalStorageBackend import LocalStorageBackend
 from casefile_parser.storage.backends.S3StorageBackend import S3StorageBackend
+from casefile_parser.parsing_schemas.json_parser.CaseFileParsed import CaseFileParsed
 
-# Define missing exception classes for backward compatibility
-class CaseFileValidationError(Exception):
-    """Exception raised for case file validation errors."""
-    pass
-
-class CaseFileFormatError(Exception):
-    """Exception raised for case file format errors."""
-    pass
-
-# Define missing enum for backward compatibility
-from enum import Enum
-class CaseFileFormat(Enum):
-    """Enum for case file formats."""
-    JSON_SCHEMA = "json"
-    EDGE_LIST = "csv"
 
 class TestStorageBackends:
     """Test storage backend implementations."""
@@ -68,6 +54,17 @@ class TestStorageBackends:
             assert len(csv_files) == 1
             assert any("file1.json" in f for f in json_files)
             assert any("file2.json" in f for f in json_files)
+
+    def test_local_storage_json_written_once(self):
+        """A dict is serialized to JSON once, and a JSON string is written unchanged."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            backend = LocalStorageBackend(temp_dir)
+
+            backend.write_file("from_dict.json", {"a": 1}, "application/json")
+            backend.write_file("from_str.json", '{"a": 1}', "application/json")
+
+            assert json.loads(backend.read_file("from_dict.json")) == {"a": 1}
+            assert json.loads(backend.read_file("from_str.json")) == {"a": 1}
     
     def test_local_storage_path_traversal_protection(self):
         """Test that LocalStorageBackend protects against path traversal."""
@@ -128,367 +125,185 @@ class TestStorageBackends:
         )
 
 
-class TestCaseFileManagerBackwardCompatibility:
-    """Test that existing CSV functionality remains unchanged."""
-    
-    def test_csv_loading_compatibility(self):
-        """Test that CSV loading still works exactly as before."""
+def _write(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(content, encoding="utf-8")
+
+
+class TestCaseFileManagerCSV:
+    """CSV edge-list loading and storage."""
+
+    def test_csv_loading(self):
+        """Unparsed .txt files load into a DataFrame; parsed .csv edge lists get a filename column."""
         with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(dataset_path=temp_dir)
-            
-            # Create test CSV files
-            in_dir = "crime-reports"
-            out_dir = "crime-reports/parsed"
-            
-            # Create directories
-            (Path(temp_dir) / in_dir).mkdir(parents=True)
-            (Path(temp_dir) / out_dir).mkdir(parents=True)
-            
-            # Create test input file
-            test_content = "This is a test crime report."
-            with open(Path(temp_dir) / in_dir / "test_case.txt", "w") as f:
-                f.write(test_content)
-            
-            # Create test parsed file  
-            test_csv_data = pd.DataFrame({
-                'source': ['John Doe', 'Jane Smith'],
-                'target': ['Bank', 'Car'],
-                'relation': ['robbed', 'stole']
-            })
-            test_csv_data.to_csv(Path(temp_dir) / out_dir / "test_case.csv", index=False)
-            
-            # Test loading - should work exactly as before
-            unparsed_df, parsed_df = manager.load_casefiles(
-                in_dir=in_dir + "/",
-                out_dir=out_dir + "/",
-                sample_size=10
+            manager = CaseFileManager(
+                dataset_path=temp_dir,
+                in_dir="crime-reports/",
+                out_dir="crime-reports/parsed/",
+                in_file_ext="txt",
+                out_file_ext="csv",
             )
-            
-            # Verify results
-            assert len(unparsed_df) == 1
-            assert unparsed_df.iloc[0]['filename'] == 'test_case'
-            assert unparsed_df.iloc[0]['contents'] == test_content
-            
+            root = Path(temp_dir)
+            _write(root / "crime-reports" / "new_case.txt", "This is a test crime report.")
+            _write(root / "crime-reports" / "done_case.txt", "Already parsed.")
+            (root / "crime-reports" / "parsed").mkdir()
+            pd.DataFrame({
+                "source": ["John Doe", "Jane Smith"],
+                "target": ["Bank", "Car"],
+                "relation": ["robbed", "stole"],
+            }).to_csv(root / "crime-reports" / "parsed" / "done_case.csv", index=False)
+
+            unparsed_df, parsed_df = manager.load_casefiles(sample_size=10, fmt=pd.DataFrame)
+
+            # done_case already has a parsed file, so only new_case is unparsed
+            assert list(unparsed_df["filename"]) == ["new_case"]
+            assert unparsed_df.iloc[0]["contents"] == "This is a test crime report."
+
             assert len(parsed_df) == 2
-            assert 'filename' in parsed_df.columns
-            assert parsed_df.iloc[0]['filename'] == 'test_case'
-    
-    def test_csv_storage_compatibility(self):
-        """Test that CSV storage still works exactly as before."""
+            assert set(parsed_df["filename"]) == {"done_case"}
+            assert list(parsed_df["source"]) == ["John Doe", "Jane Smith"]
+
+    def test_csv_storage(self):
+        """A DataFrame is split into one .csv per filename, without the filename column."""
         with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(dataset_path=temp_dir)
-            
-            # Create test data to store
-            test_data = pd.DataFrame({
-                'filename': ['case1', 'case1', 'case2'],
-                'source': ['A', 'B', 'C'],
-                'target': ['D', 'E', 'F'],
-                'relation': ['rel1', 'rel2', 'rel3']
-            })
-            
-            out_dir = "crime-reports/parsed/"
-            manager.store_casefiles(test_data, out_dir=out_dir)
-            
-            # Verify files were created
-            output_path = Path(temp_dir) / "crime-reports/parsed"
-            assert (output_path / "case1.csv").exists()
-            assert (output_path / "case2.csv").exists()
-            
-            # Verify content
+            manager = CaseFileManager(
+                dataset_path=temp_dir,
+                out_dir="crime-reports/parsed/",
+                out_file_ext="csv",
+            )
+            manager.store_casefiles(pd.DataFrame({
+                "filename": ["case1", "case1", "case2"],
+                "source": ["A", "B", "C"],
+                "target": ["D", "E", "F"],
+                "relation": ["rel1", "rel2", "rel3"],
+            }))
+
+            output_path = Path(temp_dir) / "crime-reports" / "parsed"
             case1_df = pd.read_csv(output_path / "case1.csv")
-            assert len(case1_df) == 2
-            assert list(case1_df['source']) == ['A', 'B']
-            
             case2_df = pd.read_csv(output_path / "case2.csv")
-            assert len(case2_df) == 1
-            assert list(case2_df['source']) == ['C']
+
+            assert list(case1_df["source"]) == ["A", "B"]
+            assert list(case2_df["source"]) == ["C"]
+            assert "filename" not in case1_df.columns
 
 
-class TestCaseFileManagerJSONFunctionality:
-    """Test new JSON functionality."""
-    
-    def test_json_loading_basic(self):
-        """Test basic JSON file loading."""
+class TestCaseFileManagerJSON:
+    """JSON case file loading and storage."""
+
+    @staticmethod
+    def _manager(temp_dir: str) -> CaseFileManager:
+        return CaseFileManager(
+            dataset_path=temp_dir,
+            in_dir="crime-reports/",
+            out_dir="crime-reports/parsed/",
+            in_file_ext="txt",
+            out_file_ext="json",
+        )
+
+    def test_json_loading_as_casefile_parsed(self):
+        """Parsed .json files load as validated CaseFileParsed instances."""
         with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(
-                dataset_path=temp_dir,
-                validate_json_schema=False  # Disable validation for basic test
-            )
-            
-            in_dir = "crime-reports"
-            out_dir = "crime-reports/parsed"
-            
-            # Create directories
-            (Path(temp_dir) / in_dir).mkdir(parents=True)
-            (Path(temp_dir) / out_dir).mkdir(parents=True)
-            
-            # Create test JSON files
-            test_unparsed = {
-                "incident_case_id": "2023-001",
-                "primary_offense_type": "burglary",
-                "additional_notes": "Test case"
-            }
-            
-            test_parsed = {
-                "incident_case_id": "2023-002", 
-                "primary_offense_type": "theft",
-                "victims_and_targets": ["John Doe"],
-                "suspects_and_aggressors": ["Jane Smith"]
-            }
-            
-            with open(Path(temp_dir) / in_dir / "unparsed.json", "w") as f:
-                json.dump(test_unparsed, f)
-            
-            with open(Path(temp_dir) / out_dir / "parsed.json", "w") as f:
-                json.dump(test_parsed, f)
-            
-            # Test loading
-            unparsed_files, parsed_files = manager.load_casefiles_json(
-                in_dir=in_dir + "/",
-                out_dir=out_dir + "/",
-                validate_schema=False
-            )
-            
-            # Verify results
-            assert len(unparsed_files) == 1
-            assert unparsed_files[0]['filename'] == 'unparsed'
-            assert unparsed_files[0]['incident_case_id'] == '2023-001'
-            
+            manager = self._manager(temp_dir)
+            root = Path(temp_dir)
+            _write(root / "crime-reports" / "unparsed.txt", "Raw report text")
+            _write(root / "crime-reports" / "parsed" / "parsed.json",
+                   json.dumps({"incident_case_id": "2023-002"}))
+
+            unparsed_df, parsed_files = manager.load_casefiles(fmt=CaseFileParsed)
+
+            assert list(unparsed_df["filename"]) == ["unparsed"]
             assert len(parsed_files) == 1
-            assert parsed_files[0]['filename'] == 'parsed'
-            assert parsed_files[0]['incident_case_id'] == '2023-002'
-    
-    def test_json_storage_basic(self):
-        """Test basic JSON file storage."""
+            assert isinstance(parsed_files[0], CaseFileParsed)
+            assert parsed_files[0].incident_case_id == "2023-002"
+
+    def test_json_loading_as_dataframe(self):
+        """fmt=pd.DataFrame flattens each parsed file into a row with a filename column."""
         with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(
-                dataset_path=temp_dir,
-                validate_json_schema=False
-            )
-            
-            # Test data
-            test_files = [
-                {
-                    "filename": "case1",
-                    "incident_case_id": "2023-001",
-                    "primary_offense_type": "burglary"
-                },
-                {
-                    "filename": "case2",
-                    "incident_case_id": "2023-002",
-                    "primary_offense_type": "theft"
-                }
-            ]
-            
-            out_dir = "crime-reports/parsed/"
-            manager.store_casefiles_json(test_files, out_dir=out_dir, validate_schema=False)
-            
-            # Verify files were created
-            output_path = Path(temp_dir) / "crime-reports/parsed"
-            assert (output_path / "case1.json").exists()
+            manager = self._manager(temp_dir)
+            _write(Path(temp_dir) / "crime-reports" / "parsed" / "parsed.json",
+                   json.dumps({"incident_case_id": "2023-002"}))
+
+            _, parsed_df = manager.load_casefiles(fmt=pd.DataFrame)
+
+            assert list(parsed_df["filename"]) == ["parsed"]
+            assert parsed_df.iloc[0]["incident_case_id"] == "2023-002"
+
+    def test_json_storage(self):
+        """Each dict is written to <filename>.json, encoded once, without its filename key."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manager = self._manager(temp_dir)
+            manager.store_casefiles([
+                {"filename": "case1", "incident_case_id": "2023-001"},
+                {"filename": "case2", "incident_case_id": "2023-002"},
+            ])
+
+            output_path = Path(temp_dir) / "crime-reports" / "parsed"
+            case1_data = json.loads((output_path / "case1.json").read_text(encoding="utf-8"))
+
             assert (output_path / "case2.json").exists()
-            
-            # Verify content
-            with open(output_path / "case1.json", "r") as f:
-                case1_data = json.load(f)
             assert case1_data["incident_case_id"] == "2023-001"
-            assert "filename" not in case1_data  # Should be excluded from stored data
-    
-    def test_json_validation_errors(self):
-        """Test JSON validation error handling."""
+            assert "filename" not in case1_data
+
+    def test_json_store_then_load_round_trip(self):
+        """Stored case files load back with the same contents."""
         with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(
-                dataset_path=temp_dir,
-                validate_json_schema=False  # Start with validation disabled
-            )
-            
-            # Enable validation and mock to raise errors
-            manager.validate_json_schema = True
-            def mock_validate(data):
-                raise CaseFileValidationError("Mock validation error")
-            
-            manager._validate_casefile_json = mock_validate
-            
-            # Create invalid JSON file in out_dir (parsed files)
-            out_dir = "crime-reports/parsed"
-            (Path(temp_dir) / out_dir).mkdir(parents=True)
-            
-            invalid_json = {"invalid": "data"}
-            with open(Path(temp_dir) / out_dir / "invalid.json", "w") as f:
-                json.dump(invalid_json, f)
-            
-            # Test that validation error is raised when loading parsed files
-            with pytest.raises(CaseFileValidationError):
-                manager.load_casefiles_json(
-                    in_dir="empty/",  # No unparsed files
-                    out_dir=out_dir + "/",
-                    validate_schema=True
-                )
-    
-    def test_format_conversion_csv_to_json(self):
-        """Test CSV to JSON format conversion."""
-        manager = CaseFileManager(validate_json_schema=False)
-        
-        # Create test CSV data
-        csv_data = pd.DataFrame({
-            'filename': ['case1', 'case1', 'case2'],
-            'source': ['John Doe', 'Jane Smith', 'Bob Wilson'],
-            'target': ['Bank', 'Car', 'Store'],
-            'relation': ['robbed', 'stole', 'robbed']
-        })
-        
-        # Convert to JSON
-        json_files = manager.csv_to_json_schema(csv_data)
-        
-        # Verify conversion
-        assert len(json_files) == 2
-        assert json_files[0]['filename'] == 'case1'
-        assert json_files[0]['incident_case_id'] == 'case1'
-        assert 'Converted from CSV edge list' in json_files[0]['additional_notes']
-    
-    def test_format_conversion_json_to_csv(self):
-        """Test JSON to CSV format conversion."""
-        manager = CaseFileManager(validate_json_schema=False)
-        
-        # Create test JSON data
-        json_files = [
-            {
-                "filename": "case1",
-                "incident_case_id": "2023-001",
-                "primary_offense_type": "burglary",
-                "victims_and_targets": ["John Doe"],
-                "suspects_and_aggressors": ["Jane Smith"]
-            },
-            {
-                "filename": "case2",
-                "incident_case_id": "2023-002",
-                "primary_offense_type": "theft",
-                "victims_and_targets": ["Bob Wilson"],
-                "harm_objects_stolen": [{"name": "wallet", "value": 50}]
-            }
-        ]
-        
-        # Convert to CSV
-        csv_df = manager.json_schema_to_csv(json_files)
-        
-        # Verify conversion
-        assert len(csv_df) > 0
-        assert 'filename' in csv_df.columns
-        assert 'source' in csv_df.columns
-        assert 'target' in csv_df.columns
-        assert 'relation' in csv_df.columns
-        
-        # Check that both cases are represented
-        assert 'case1' in csv_df['filename'].values
-        assert 'case2' in csv_df['filename'].values
-    
-    def test_auto_detection_json_preferred(self):
-        """Test auto-detection with JSON preference."""
-        with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(
-                dataset_path=temp_dir,
-                validate_json_schema=False
-            )
-            
-            in_dir = "crime-reports"
-            (Path(temp_dir) / in_dir).mkdir(parents=True)
-            
-            # Create both JSON and TXT files
-            with open(Path(temp_dir) / in_dir / "case1.json", "w") as f:
-                json.dump({"test": "json"}, f)
-            
-            with open(Path(temp_dir) / in_dir / "case1.txt", "w") as f:
-                f.write("test txt content")
-            
-            # Auto-detection should prefer JSON
-            result = manager.load_casefiles_auto(
-                in_dir=in_dir + "/",
-                preferred_format=CaseFileFormat.JSON_SCHEMA,
-                validate_schema=False
-            )
-            
-            # Should return JSON format (lists, not DataFrames)
-            unparsed, parsed = result
-            assert isinstance(unparsed, list)
-            assert isinstance(parsed, list)
-    
-    def test_auto_detection_csv_fallback(self):
-        """Test auto-detection with CSV fallback."""
-        with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(
-                dataset_path=temp_dir,
-                validate_json_schema=False
-            )
-            
-            in_dir = "crime-reports"
-            (Path(temp_dir) / in_dir).mkdir(parents=True)
-            
-            # Create only TXT files
-            with open(Path(temp_dir) / in_dir / "case1.txt", "w") as f:
-                f.write("test txt content")
-            
-            # Auto-detection should fallback to CSV
-            result = manager.load_casefiles_auto(
-                in_dir=in_dir + "/",
-                preferred_format=CaseFileFormat.JSON_SCHEMA
-            )
-            
-            # Should return CSV format (DataFrames)
-            unparsed, parsed = result
-            assert isinstance(unparsed, pd.DataFrame)
-            assert isinstance(parsed, pd.DataFrame)
+            manager = self._manager(temp_dir)
+            manager.store_casefiles([{"filename": "case1", "incident_case_id": "2023-001"}])
+
+            _, parsed_files = manager.load_casefiles(fmt=CaseFileParsed)
+
+            assert [c.incident_case_id for c in parsed_files] == ["2023-001"]
 
 
 class TestCaseFileManagerErrorHandling:
-    """Test error handling and edge cases."""
-    
-    def test_invalid_json_format_error(self):
-        """Test handling of invalid JSON files."""
+    """Error handling and edge cases."""
+
+    def test_invalid_json_parsed_file(self):
+        """An unreadable parsed .json file yields a placeholder instead of raising."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manager = TestCaseFileManagerJSON._manager(temp_dir)
+            _write(Path(temp_dir) / "crime-reports" / "parsed" / "invalid.json", "{ invalid json content")
+
+            _, parsed_files = manager.load_casefiles(fmt=CaseFileParsed)
+            _, parsed_df = manager.load_casefiles(fmt=pd.DataFrame)
+
+            assert parsed_files == [CaseFileParsed()]
+            assert list(parsed_df["filename"]) == ["invalid"]
+            assert "error" in parsed_df.columns
+
+    def test_invalid_fmt_is_rejected(self):
+        """A parsed file requested in an unsupported fmt raises ValueError."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manager = TestCaseFileManagerJSON._manager(temp_dir)
+            _write(Path(temp_dir) / "crime-reports" / "parsed" / "parsed.json",
+                   json.dumps({"incident_case_id": "2023-002"}))
+
+            with pytest.raises(ValueError, match="fmt argument must be"):
+                manager._load_single_parsed_file("parsed", fmt=dict)
+
+    def test_missing_filename_error(self):
+        """Storage needs a filename key on every case file."""
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manager = TestCaseFileManagerJSON._manager(temp_dir)
+            with pytest.raises(ValueError, match="must have 'filename' key"):
+                manager.store_casefiles([{"no_filename": "test"}])
+
+    def test_empty_directories(self):
+        """Empty directories load as an empty DataFrame and an empty list."""
         with tempfile.TemporaryDirectory() as temp_dir:
             manager = CaseFileManager(
                 dataset_path=temp_dir,
-                validate_json_schema=False
+                in_dir="empty-dir/",
+                out_dir="empty-parsed/",
+                out_file_ext="json",
             )
-            
-            in_dir = "crime-reports"
-            (Path(temp_dir) / in_dir).mkdir(parents=True)
-            
-            # Create invalid JSON file
-            with open(Path(temp_dir) / in_dir / "invalid.json", "w") as f:
-                f.write("{ invalid json content")
-            
-            # Should raise CaseFileFormatError
-            with pytest.raises(CaseFileFormatError):
-                manager.load_casefiles_json(in_dir=in_dir + "/")
-    
-    def test_missing_filename_error(self):
-        """Test error handling for missing filename."""
-        manager = CaseFileManager(validate_json_schema=False)
-        
-        # Test JSON storage without filename
-        invalid_data = [{"no_filename": "test"}]
-        with pytest.raises(ValueError, match="must have 'filename' key"):
-            manager.store_casefiles_json(invalid_data)
-        
-        # Test CSV conversion without filename  
-        invalid_csv = pd.DataFrame({'source': ['A'], 'target': ['B']})
-        with pytest.raises(ValueError, match="must have 'filename' column"):
-            manager.csv_to_json_schema(invalid_csv)
-    
-    def test_empty_directories(self):
-        """Test handling of empty directories."""
-        with tempfile.TemporaryDirectory() as temp_dir:
-            manager = CaseFileManager(dataset_path=temp_dir)
-            
-            in_dir = "empty-dir"
-            out_dir = "empty-parsed"
-            (Path(temp_dir) / in_dir).mkdir(parents=True)
-            (Path(temp_dir) / out_dir).mkdir(parents=True)
-            
-            # Should handle empty directories gracefully
-            unparsed, parsed = manager.load_casefiles_json(in_dir=in_dir + "/", out_dir=out_dir + "/")
-            assert len(unparsed) == 0
-            assert len(parsed) == 0
+            (Path(temp_dir) / "empty-dir").mkdir()
+            (Path(temp_dir) / "empty-parsed").mkdir()
+
+            unparsed_df, parsed_files = manager.load_casefiles(fmt=CaseFileParsed)
+
+            assert len(unparsed_df) == 0
+            assert parsed_files == []
 
 
 if __name__ == "__main__":

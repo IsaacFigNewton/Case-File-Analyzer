@@ -432,13 +432,13 @@ classDiagram
     }
 
     class CaseFileManager {
-        +load_casefiles() Tuple[pd.DataFrame, pd.DataFrame]
-        +load_casefiles_json() Tuple[List[Dict], List[Union[Dict, CaseFile]]]
-        +store_casefiles() None
-        +store_casefiles_json() None
-        +load_casefiles_auto() Union[Tuple[pd.DataFrame, pd.DataFrame], Tuple[List[Dict], List[Union[Dict, CaseFile]]]]
-        +csv_to_json_schema() List[Dict]
-        +json_schema_to_csv() pd.DataFrame
+        +load_casefiles(sample_size: int, fmt: type) Tuple[pd.DataFrame, List[str] | List[CaseFileParsed] | pd.DataFrame]
+        +store_casefiles(parsed_files: pd.DataFrame | List[Dict | CaseFileParsed]) None
+    }
+
+    class SchemaMapper {
+        +csv_to_json_schema(csv_df: pd.DataFrame) List[Dict]
+        +json_schema_to_csv(casefiles: List[Dict | CaseFileParsed]) pd.DataFrame
     }
 
     class LLMProviderManager {

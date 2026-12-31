@@ -26,6 +26,7 @@ tests/
 ├── test_casefile_manager.py        # Case file management tests
 ├── test_examples_parser.py         # Example parsing tests
 ├── test_llm_provider_manager.py    # LLM provider management tests
+├── test_schema_mapper.py           # CSV edge list <-> JSON schema conversion tests
 └── test_structured_logger.py       # Structured logging tests
 ```
 
@@ -85,7 +86,8 @@ pytest --cov=src --cov-report=html --cov-report=term-missing
 
 ### Core Functionality Tests
 
-- **CaseFileManager** (`test_casefile_manager.py`): Tests file management, format detection, storage backends (local and S3), and validation
+- **CaseFileManager** (`test_casefile_manager.py`): Tests case file loading and storage (CSV and JSON), storage backends (local and S3), and error handling
+- **SchemaMapper** (`test_schema_mapper.py`): Tests conversion between CSV edge lists and the JSON case file schema
 - **LLM Provider Manager** (`test_llm_provider_manager.py`): Tests LLM provider integration and management
 - **Structured Logger** (`test_structured_logger.py`): Tests logging functionality and structured output
 

@@ -22,7 +22,7 @@ Usage:
 Requirements:
     - At least one LLM provider API key configured (AWS Bedrock, Anthropic, OpenAI, or Cohere)
     - Sample files in the samples/ folder
-    - CaseFileSchema.csv in src/casefile_parser/schemas/triplet_parser/ for graph schema definition
+    - CaseFileSchema.csv in src/casefile_parser/parsing_schemas/triplet_parser/ for graph schema definition
 """
 
 import sys

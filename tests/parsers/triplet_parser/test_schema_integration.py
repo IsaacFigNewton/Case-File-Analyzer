@@ -20,7 +20,7 @@ from src.casefile_parser.postprocessing.triplet_parser.CrimeReportNormalizer imp
 @pytest.fixture
 def schema_df():
     """Load actual schema for testing."""
-    schema_path = Path(__file__).parent.parent / "src" / "casefile_parser" / "schemas" / "triplet_parser" / "CaseFileSchema.csv"
+    schema_path = Path(__file__).parents[3] / "src" / "casefile_parser" / "parsing_schemas" / "triplet_parser" / "CaseFileSchema.csv"
     if schema_path.exists():
         return pd.read_csv(schema_path)
     else:
@@ -68,7 +68,7 @@ class TestSchemaValidationIntegration:
         assert validator.is_valid_relation('hasEvidence') == True
         
         # Test invalid relation
-        assert validator.is_valid_relation('hasDescription') == False
+        assert validator.is_valid_relation('hasFavoriteColor') == False
     
     def test_case_insensitive_validation(self, schema_df):
         """Test case insensitive validation with real schema."""
@@ -122,8 +122,8 @@ class TestNormalizationIntegration:
         """Test that normalizer rejects invalid relations."""
         normalizer = CrimeReportNormalizer(schema_df=schema_df)
         
-        # Should reject hasDescription (not in schema)
-        result = normalizer.normalize_triple('Person', 'hasDescription', 'some description')
+        # Should reject hasFavoriteColor (not in schema)
+        result = normalizer.normalize_triple('Person', 'hasFavoriteColor', 'blue')
         
         # Should return empty list (rejection)
         assert len(result) == 0
@@ -135,7 +135,7 @@ class TestNormalizationIntegration:
         
         # Process some valid and invalid triples
         normalizer.normalize_triple('CaseFile', 'hasVictim', 'Jane Doe')  # Valid
-        normalizer.normalize_triple('Person', 'hasDescription', 'desc')   # Invalid
+        normalizer.normalize_triple('Person', 'hasFavoriteColor', 'blue')   # Invalid
         
         stats = normalizer.get_normalization_stats()
         

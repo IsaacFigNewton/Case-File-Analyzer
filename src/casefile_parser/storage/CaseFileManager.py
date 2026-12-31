@@ -43,8 +43,11 @@ class CaseFileManager:
         
         Args:
             dataset_path: S3 bucket name or local directory path
+            in_dir: Directory of unparsed case files, relative to dataset_path
+            out_dir: Directory of parsed case files, relative to dataset_path
+            in_file_ext: Extension of unparsed case files
+            out_file_ext: Extension of parsed case files: "json" or "csv"
             s3_client: boto3 S3 client instance for S3 operations
-            validate_json_schema: Whether to validate JSON against Pydantic schemas
         """
         self.dataset_path = dataset_path
         self.in_dir = in_dir

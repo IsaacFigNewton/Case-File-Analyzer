@@ -121,14 +121,14 @@ class ITripletParser(ILangGraphParser):
             ValueError: If schema_path is an invalid type
         """
         if schema_path is None:
-            schema_path = Path(__file__).parent.parent.parent / "schemas" / "triplet_parser" / "CaseFileSchema.csv"
+            schema_path = Path(__file__).parent.parent.parent / "parsing_schemas" / "triplet_parser" / "CaseFileSchema.csv"
             
         if isinstance(schema_path, pd.DataFrame):
             return schema_path
         elif isinstance(schema_path, (str, Path)):
             schema_path = Path(schema_path)
             if not schema_path.exists():
-                suggested_path = Path(__file__).parent.parent.parent / "schemas" / "triplet_parser" / "CaseFileSchema.csv"
+                suggested_path = Path(__file__).parent.parent.parent / "parsing_schemas" / "triplet_parser" / "CaseFileSchema.csv"
                 raise FileNotFoundError(
                     f"Schema file not found at {schema_path}. "
                     f"Try checking: {suggested_path}"

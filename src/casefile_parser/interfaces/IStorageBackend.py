@@ -46,9 +46,13 @@ class IStorageBackend(ABC):
     
     
     def _txt_to_fmt(self, data: str | dict | pd.DataFrame, content_type: str = "application/json") -> str:
+        # A string is already serialized: write it unchanged rather than encoding it again
+        if isinstance(data, str):
+            return data
+
         match content_type:
 
-            case "text/plaintext":
+            case "text/plain":
                 return str(data)
             
             case "application/json":

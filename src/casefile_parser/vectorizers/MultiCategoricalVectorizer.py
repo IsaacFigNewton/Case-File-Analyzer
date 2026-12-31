@@ -47,7 +47,11 @@ class MultiCategoricalVectorizer:
             class_labels = []
             if alt_class_lst_col_filtered.shape[0] > 0:    
                 # get the first list of class labels (for OBJECT taxonomy, this would be a row in the Path column)
-                class_labels = ast.literal_eval(alt_class_lst_col_filtered.iloc[0])
+                class_labels = alt_class_lst_col_filtered.iloc[0]
+                # taxonomy_config parses OBJECT's Path column to lists at load time;
+                # other taxonomies may still hold the list's string representation
+                if isinstance(class_labels, str):
+                    class_labels = ast.literal_eval(class_labels)
         
         for label in class_labels:
             MOHE_vect.loc[label] += 1

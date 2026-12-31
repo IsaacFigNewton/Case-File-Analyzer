@@ -42,7 +42,7 @@ def setup_logging():
 
 def load_schema() -> pd.DataFrame:
     """Load the CaseFile schema."""
-    schema_path = Path(__file__).parent.parent.parent / "src" / "casefile_parser" / "schemas" / "triplet_parser" / "CaseFileSchema.csv"
+    schema_path = Path(__file__).parent.parent.parent / "src" / "casefile_parser" / "parsing_schemas" / "triplet_parser" / "CaseFileSchema.csv"
     if schema_path.exists():
         return pd.read_csv(schema_path)
     else:

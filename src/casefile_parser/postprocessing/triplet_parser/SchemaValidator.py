@@ -39,11 +39,11 @@ class SchemaValidator:
             self.schema_df = self._load_schema_file(schema_file)
         else:
             # Try default schema location
-            default_schema = Path(__file__).parent.parent.parent / "schemas" / "triplet_parser" / "CaseFileSchema.csv"
+            default_schema = Path(__file__).parent.parent.parent / "parsing_schemas" / "triplet_parser" / "CaseFileSchema.csv"
             if not default_schema.exists():
                 raise FileNotFoundError(
                     f"Default schema file not found at {default_schema}. "
-                    f"Please ensure the CaseFileSchema.csv exists in the schemas/triplet_parser/ directory."
+                    f"Please ensure the CaseFileSchema.csv exists in the parsing_schemas/triplet_parser/ directory."
                 )
             self.schema_df = self._load_schema_file(str(default_schema))
         

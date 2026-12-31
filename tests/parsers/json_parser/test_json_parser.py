@@ -30,7 +30,7 @@ class TestJSONParser(unittest.TestCase):
         mock_llm_manager.get_provider.return_value = mock_llm
         mock_llm_manager.get_available_providers.return_value = ['bedrock']
         mock_llm_manager.model_config = {
-            'model_id': 'anthropic.claude-3-haiku-20240307-v1:0',
+            'model_id': 'global.anthropic.claude-haiku-5-5',
             'temperature': 0.0,
             'max_tokens': 4096
         }
@@ -43,16 +43,16 @@ class TestJSONParser(unittest.TestCase):
             self.parser = JSONParser(
                 llm_provider_manager=mock_llm_manager,
                 dataset_path="test-path",
-                model_config={'model_id': 'anthropic.claude-3-haiku-20240307-v1:0', 'temperature': 0.0, 'max_tokens': 4096}
+                model_config={'model_id': 'global.anthropic.claude-haiku-5-5', 'temperature': 0.0, 'max_tokens': 4096}
             )
-            self.parser.model_id = "anthropic.claude-3-haiku-20240307-v1:0"
+            self.parser.model_id = "global.anthropic.claude-haiku-5-5"
             self.parser.temperature = 0.0
             self.parser.max_tokens = 4096
 
     def test_parser_initialization(self):
         """Test that JSONParser initializes correctly."""
         self.assertIsNotNone(self.parser)
-        self.assertEqual(self.parser.model_id, "anthropic.claude-3-haiku-20240307-v1:0")
+        self.assertEqual(self.parser.model_id, "global.anthropic.claude-haiku-5-5")
         self.assertEqual(self.parser.max_tokens, 4096)
         self.assertEqual(self.parser.temperature, 0.0)
         self.assertIsNotNone(self.parser.logger)

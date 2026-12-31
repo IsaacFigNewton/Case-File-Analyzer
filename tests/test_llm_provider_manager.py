@@ -62,7 +62,9 @@ class TestLLMProviderManager:
         """Test LLMProviderManager initialization with default parameters."""
         manager = LLMProviderManager()
         
-        assert manager.model_id == "anthropic.claude-3-haiku-20240307-v1:0"
+        assert manager.model_id == LLMProviderManager._read_config_file(
+            LLMProviderManager.DEFAULT_CONFIG_PATH
+        )["default_model"]
         assert manager.max_tokens == 4096
         assert manager.temperature == 0.0
         assert manager.top_k == 250
@@ -103,6 +105,17 @@ class TestLLMProviderManager:
         
         manager = LLMProviderManager(config=config)
         assert manager.model_mappings == config["model_mappings"]
+
+    def test_default_model_from_config(self):
+        """model_id defaults to the config's default_model."""
+        manager = LLMProviderManager(config={"default_model": "test-model", "model_mappings": {}})
+        assert manager.model_id == "test-model"
+
+    def test_default_model_falls_back_to_packaged_config(self):
+        """A config without default_model uses the packaged config's default_model."""
+        manager = LLMProviderManager(config={"model_mappings": {}})
+        with open(LLMProviderManager.DEFAULT_CONFIG_PATH, encoding="utf-8") as f:
+            assert manager.model_id == json.load(f)["default_model"]
     
     def test_configuration_loading_from_file(self):
         """Test configuration loading from JSON file."""
@@ -127,9 +140,22 @@ class TestLLMProviderManager:
     def test_configuration_loading_file_not_found(self):
         """Test graceful handling of missing configuration file."""
         manager = LLMProviderManager(config="nonexistent_config.json")
-        
-        # Should fall back to default mappings
-        assert manager.model_mappings == LLMProviderManager.DEFAULT_MODEL_MAPPINGS
+
+        # Should fall back to the packaged provider_config.json
+        with open(LLMProviderManager.DEFAULT_CONFIG_PATH, encoding="utf-8") as f:
+            default_config = json.load(f)
+        assert manager.model_mappings == default_config["model_mappings"]
+
+    def test_configuration_loading_default_file(self):
+        """With no config argument, mappings and provider models come from provider_config.json."""
+        manager = LLMProviderManager()
+
+        with open(LLMProviderManager.DEFAULT_CONFIG_PATH, encoding="utf-8") as f:
+            default_config = json.load(f)
+        assert manager.model_mappings == default_config["model_mappings"]
+        assert manager.providers["bedrock"].models == default_config["providers"]["bedrock"]["models"]
+        assert manager.providers["anthropic"].models == default_config["providers"]["anthropic"]["models"]
+        assert manager.providers["cohere"].models == default_config["providers"]["cohere"]["models"]
     
     def test_provider_registration(self):
         """Test provider registration: Verify dynamic provider registration."""
@@ -200,13 +226,19 @@ class TestLLMProviderManager:
     
     def test_get_mapped_model_id(self):
         """Test model ID mapping functionality."""
-        manager = LLMProviderManager(model_id="anthropic.claude-3-haiku-20240307-v1:0")
-        
+        manager = LLMProviderManager(model_id="global.anthropic.claude-haiku-5-5")
+
         # Test mapped model IDs
-        assert manager.get_mapped_model_id("anthropic") == "claude-3-haiku-20240307"
-        assert manager.get_mapped_model_id("openai") == "gpt-3.5-turbo"
-        assert manager.get_mapped_model_id("cohere") == "command"
-        
+        assert manager.get_mapped_model_id("bedrock") == "global.anthropic.claude-haiku-5-5"
+        assert manager.get_mapped_model_id("anthropic") == "claude-haiku-5-5"
+        assert manager.get_mapped_model_id("openai") == "gpt-6-luna"
+        assert manager.get_mapped_model_id("cohere") == "command-r7b-12-2024"
+
+        # A Claude API ID resolves to the same mapping entry
+        manager.model_id = "claude-haiku-5-5"
+        assert manager.get_mapped_model_id("bedrock") == "global.anthropic.claude-haiku-5-5"
+        assert manager.get_mapped_model_id("cohere") == "command-r7b-12-2024"
+
         # Test unmapped model ID (should return original)
         manager.model_id = "unmapped-model"
         assert manager.get_mapped_model_id("anthropic") == "unmapped-model"
@@ -221,16 +253,28 @@ class TestLLMProviderManager:
         result = manager._setup_bedrock_llm()
         
         # Verify ChatBedrock was called with correct parameters
+        # Sampling params are not sent; provider is explicit for global. profiles
         mock_bedrock.assert_called_once_with(
-            model=manager.model_id,
-            model_kwargs={
-                "max_tokens": manager.max_tokens,
-                "temperature": manager.temperature,
-                "top_k": manager.top_k,
-                "top_p": manager.top_p,
-            },
+            model="global.anthropic.claude-sonnet-5-6",
+            provider="anthropic",
+            max_tokens=manager.max_tokens,
         )
         assert result == mock_llm
+
+    @patch('casefile_parser.LLMProviderManager.ChatBedrock')
+    def test_setup_bedrock_llm_maps_claude_api_id(self, mock_bedrock):
+        """A Claude API model ID is sent to Bedrock as its mapped Bedrock ID."""
+        manager = LLMProviderManager(model_id="claude-haiku-5-5")
+        manager._setup_bedrock_llm()
+
+        assert mock_bedrock.call_args.kwargs["model"] == "global.anthropic.claude-haiku-5-5"
+
+    def test_bedrock_provider(self):
+        """Anthropic is named for any Bedrock ID form; other models are left to langchain_aws."""
+        assert LLMProviderManager._bedrock_provider("global.anthropic.claude-opus-5-6") == "anthropic"
+        assert LLMProviderManager._bedrock_provider("us.anthropic.claude-opus-5-6") == "anthropic"
+        assert LLMProviderManager._bedrock_provider("anthropic.claude-haiku-5-5") == "anthropic"
+        assert LLMProviderManager._bedrock_provider("meta.llama3-70b-instruct-v1:0") is None
     
     @patch('casefile_parser.LLMProviderManager.ChatAnthropic')
     def test_setup_anthropic_llm(self, mock_anthropic):
@@ -243,10 +287,9 @@ class TestLLMProviderManager:
         
         # Verify ChatAnthropic was called with correct parameters
         mock_anthropic.assert_called_once_with(
-            model="claude-3-haiku-20240307",  # Mapped model ID
+            model="claude-sonnet-5-6",  # Mapped model ID
             api_key="test-anthropic-key",
             max_tokens=manager.max_tokens,
-            temperature=manager.temperature
         )
         assert result == mock_llm
     
@@ -261,7 +304,7 @@ class TestLLMProviderManager:
         
         # Verify ChatOpenAI was called with correct parameters
         mock_openai.assert_called_once_with(
-            model="gpt-3.5-turbo",  # Mapped model ID
+            model="gpt-6.2-sol",  # Mapped model ID
             api_key="test-openai-key",
             max_tokens=manager.max_tokens,
             temperature=manager.temperature
@@ -279,7 +322,7 @@ class TestLLMProviderManager:
         
         # Verify ChatCohere was called with correct parameters
         mock_cohere.assert_called_once_with(
-            model="command",  # Mapped model ID
+            model="command-a-03-2025",  # Mapped model ID
             cohere_api_key="test-cohere-key",
             max_tokens=manager.max_tokens,
             temperature=manager.temperature

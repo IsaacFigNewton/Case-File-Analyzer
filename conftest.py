@@ -94,7 +94,7 @@ def parser_minimal():
         parser = LangGraphParser(
             max_enrichment_steps=3,
             model_config={
-                "model_id": "claude-3-haiku-20240307",
+                "model_id": "global.anthropic.claude-haiku-5-5",
                 "temperature": 0.0,
                 "max_tokens": 4096
             }

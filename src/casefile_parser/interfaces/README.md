@@ -335,8 +335,8 @@ successful_results = [r for r in results if r is not None]
 ```python
 # Custom model configuration
 model_config = {
-    "model_id": "claude-sonnet-4-20250514",
-    "temperature": 0.1,
+    # A model_mappings key in config/provider_config.json; omit to use its "default_model"
+    "model_id": "global.anthropic.claude-sonnet-5-6",
     "max_tokens": 8192
 }
 

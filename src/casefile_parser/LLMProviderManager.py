@@ -84,56 +84,14 @@ class LLMProviderManager:
     from the original LangchainParser, reducing complexity and improving maintainability.
     """
     
-    # Default model mappings (synchronized with provider_config.json)
-    # Maps both Bedrock format (anthropic.model-v1:0) and direct Anthropic format (model-id)
-    DEFAULT_MODEL_MAPPINGS = {
-        # Bedrock format mappings
-        "anthropic.claude-3-5-haiku-20241022-v1:0": {
-            "bedrock": "anthropic.claude-3-5-haiku-20241022-v1:0",
-            "anthropic": "claude-3-5-haiku-20241022",
-            "cohere": "command"
-        },
-        "anthropic.claude-sonnet-4-20250514-v1:0": {
-            "bedrock": "anthropic.claude-sonnet-4-20250514-v1:0",
-            "anthropic": "claude-sonnet-4-20250514",
-            "cohere": "command-r"
-        },
-        "anthropic.claude-opus-4-20250514-v1:0": {
-            "bedrock": "anthropic.claude-opus-4-20250514-v1:0",
-            "anthropic": "claude-opus-4-20250514",
-            "cohere": "command-r-plus"
-        },
-        "anthropic.claude-3-5-sonnet-20240620-v1:0": {
-            "bedrock": "anthropic.claude-3-5-sonnet-20240620-v1:0",
-            "anthropic": "claude-3-5-sonnet-20240620",
-            "cohere": "command-r-plus"
-        },
-        # Direct Anthropic format mappings
-        "claude-3-5-haiku-20241022": {
-            "bedrock": "anthropic.claude-3-5-haiku-20241022-v1:0",
-            "anthropic": "claude-3-5-haiku-20241022",
-            "cohere": "command"
-        },
-        "claude-sonnet-4-20250514": {
-            "bedrock": "anthropic.claude-sonnet-4-20250514-v1:0",
-            "anthropic": "claude-sonnet-4-20250514",
-            "cohere": "command-r"
-        },
-        "claude-opus-4-20250514": {
-            "bedrock": "anthropic.claude-opus-4-20250514-v1:0",
-            "anthropic": "claude-opus-4-20250514",
-            "cohere": "command-r-plus"
-        },
-        "claude-3-5-sonnet-20240620": {
-            "bedrock": "anthropic.claude-3-5-sonnet-20240620-v1:0",
-            "anthropic": "claude-3-5-sonnet-20240620",
-            "cohere": "command-r-plus"
-        }
-    }
-    
+    # Model mappings and provider model lists live in this file. Each key under
+    # "model_mappings" is a Bedrock model ID; its value maps provider names to the
+    # equivalent model on that provider.
+    DEFAULT_CONFIG_PATH = Path(__file__).parent / "config" / "provider_config.json"
+
     def __init__(self,
                  config: Optional[Union[Dict, str, Path]] = None,
-                 model_id: str = "claude-sonnet-4-20250514",
+                 model_id: Optional[str] = None,
                  max_tokens: int = 4096,
                  temperature: float = 0.0,
                  top_k: int = 250,
@@ -142,14 +100,14 @@ class LLMProviderManager:
         Initialize LLM Provider Manager.
         
         Args:
-            config: Configuration dict, file path, or None for defaults
-            model_id: Primary model ID to use
+            config: Configuration dict, file path, or None to load DEFAULT_CONFIG_PATH
+            model_id: Primary model ID to use: a Bedrock ID or Claude API ID from the config's
+                model_mappings. None uses the config's "default_model"
             max_tokens: Maximum tokens for responses
-            temperature: Temperature for response generation
-            top_k: Top-k sampling parameter
-            top_p: Top-p (nucleus) sampling parameter
+            temperature: Temperature for OpenAI and Cohere (never sent to Claude via Bedrock or Anthropic)
+            top_k: Top-k sampling parameter (not sent to any provider)
+            top_p: Top-p (nucleus) sampling parameter (not sent to any provider)
         """
-        self.model_id = model_id
         self.max_tokens = max_tokens
         self.temperature = temperature
         self.top_k = top_k
@@ -159,8 +117,10 @@ class LLMProviderManager:
         
         # Load configuration
         self.config = self._load_configuration(config)
-        self.model_mappings = self.config.get("model_mappings", self.DEFAULT_MODEL_MAPPINGS)
-        
+        self.model_id = model_id or self._default_model_id(self.config)
+        self.model_mappings: Dict[str, Dict[str, str]] = self.config.get("model_mappings", {})
+        self._model_index = self._build_model_index(self.model_mappings)
+
         # Initialize provider registry
         self.providers: Dict[str, ProviderConfig] = {}
         self._register_default_providers()
@@ -171,49 +131,89 @@ class LLMProviderManager:
         
         
     def _load_configuration(self, config: Optional[Union[Dict, str, Path]]) -> Dict[str, Any]:
-        """Load configuration from various sources."""
-        if config is None:
-            return {"model_mappings": self.DEFAULT_MODEL_MAPPINGS}
-        
+        """
+        Load configuration from a dict or a JSON file.
+
+        A config path that is missing or unreadable falls back to DEFAULT_CONFIG_PATH.
+        The default file ships with the package, so failing to load it raises.
+        """
         if isinstance(config, dict):
             return config
-        
-        # Load from file
-        config_path = Path(config)
-        if not config_path.exists():
-            self.logger.warning(f"Configuration file {config_path} not found, using defaults")
-            return {"model_mappings": self.DEFAULT_MODEL_MAPPINGS}
-        
-        try:
-            with open(config_path, 'r', encoding='utf-8') as f:
-                return json.load(f)
-        except Exception as e:
-            self.logger.error(f"Failed to load configuration from {config_path}: {e}")
-            return {"model_mappings": self.DEFAULT_MODEL_MAPPINGS}
-    
+
+        if config is not None:
+            config_path = Path(config)
+            try:
+                return self._read_config_file(config_path)
+            except FileNotFoundError:
+                self.logger.warning(
+                    f"Configuration file {config_path} not found, using {self.DEFAULT_CONFIG_PATH}"
+                )
+            except (OSError, json.JSONDecodeError) as e:
+                self.logger.error(
+                    f"Failed to load configuration from {config_path}: {e}; using {self.DEFAULT_CONFIG_PATH}"
+                )
+
+        return self._read_config_file(self.DEFAULT_CONFIG_PATH)
+
+    @staticmethod
+    def _read_config_file(path: Path) -> Dict[str, Any]:
+        with open(path, 'r', encoding='utf-8') as f:
+            return json.load(f)
+
+    @classmethod
+    def _default_model_id(cls, config: Dict[str, Any]) -> str:
+        """The config's "default_model", or the packaged config's when it has none."""
+        return config.get("default_model") or cls._read_config_file(cls.DEFAULT_CONFIG_PATH)["default_model"]
+
+    @staticmethod
+    def _build_model_index(model_mappings: Dict[str, Dict[str, str]]) -> Dict[str, Dict[str, str]]:
+        """
+        Index each mapping entry by its Bedrock ID (the key) and by its Claude API ID,
+        so model_id can be given in either format. Each indexed entry also carries
+        its Bedrock ID under "bedrock".
+        """
+        index: Dict[str, Dict[str, str]] = {}
+        for bedrock_id, mapping in model_mappings.items():
+            entry = {"bedrock": bedrock_id, **mapping}
+            index[bedrock_id] = entry
+            anthropic_id = mapping.get("anthropic")
+            if anthropic_id:
+                index.setdefault(anthropic_id, entry)
+        return index
+
+    def _configured_models(self, provider_name: str) -> List[str]:
+        """Model list for a provider from the config's "providers" section."""
+        return self.config.get("providers", {}).get(provider_name, {}).get("models", [])
+
     def _register_default_providers(self):
         """Register default providers with their configurations."""
         self.providers = {
             "bedrock": ProviderConfig(
                 name="bedrock",
-                models=["anthropic.claude-3-haiku-20240307-v1:0", "anthropic.claude-sonnet-4-20250514-v1:0",
-                        "anthropic.claude-opus-4-20250514-v1:0", "anthropic.claude-3-5-sonnet-20240620-v1:0"],
+                models=self._configured_models("bedrock"),
                 requires_api_key=False,
                 import_available=BEDROCK_AVAILABLE,
                 import_error=str(_bedrock_import_error) if _bedrock_import_error else None
             ),
             "anthropic": ProviderConfig(
                 name="anthropic",
-                models=["claude-3-5-haiku-20241022", "claude-sonnet-4-20250514",
-                        "claude-opus-4-20250514", "claude-3-5-sonnet-20240620"],
+                models=self._configured_models("anthropic"),
                 requires_api_key=True,
                 env_var="ANTHROPIC_API_KEY",
                 import_available=ANTHROPIC_AVAILABLE,
                 import_error=str(_anthropic_import_error) if _anthropic_import_error else None
             ),
+            "openai": ProviderConfig(
+                name="openai",
+                models=self._configured_models("openai"),
+                requires_api_key=True,
+                env_var="OPENAI_API_KEY",
+                import_available=OPENAI_AVAILABLE,
+                import_error=str(_openai_import_error) if _openai_import_error else None
+            ),
             "cohere": ProviderConfig(
                 name="cohere",
-                models=["command", "command-r", "command-r-plus"],
+                models=self._configured_models("cohere"),
                 requires_api_key=True,
                 env_var="COHERE_API_KEY",
                 import_available=COHERE_AVAILABLE,
@@ -300,46 +300,53 @@ class LLMProviderManager:
     
     def get_available_providers(self) -> List[str]:
         """Get list of available provider names in priority order."""
-        available = []
-
-        # Priority order: bedrock (no API key needed), anthropic, cohere
-        # Note: OpenAI removed from fallback chain per user request
-        priority_order = ["bedrock", "anthropic", "cohere"]
-
-        for provider_name in priority_order:
-            if provider_name in self.providers and self.is_provider_available(provider_name):
-                available.append(provider_name)
-
-        # Add any other registered providers not in priority list
-        for provider_name in self.providers:
-            if provider_name not in priority_order and self.is_provider_available(provider_name):
-                available.append(provider_name)
-        
-        return available
+        # Order by each provider's "priority" in the config (lowest first); providers
+        # without one keep their registration order after those that have one.
+        config_providers = self.config.get("providers", {})
+        ordered = sorted(
+            self.providers,
+            key=lambda name: config_providers.get(name, {}).get("priority", float("inf"))
+        )
+        return [name for name in ordered if self.is_provider_available(name)]
     
     def get_mapped_model_id(self, provider_name: str) -> str:
-        """Get the mapped model ID for a specific provider."""
-        if self.model_id in self.model_mappings:
-            mapping = self.model_mappings[self.model_id]
-            return mapping.get(provider_name, self.model_id)
-        return self.model_id
-    
+        """
+        Get the model ID to send to a provider, looked up in the config's model_mappings.
+
+        Returns self.model_id unchanged when it has no mapping or the mapping has no
+        entry for that provider.
+        """
+        mapping = self._model_index.get(self.model_id)
+        if mapping is None:
+            return self.model_id
+        return mapping.get(provider_name, self.model_id)
+
     def _setup_bedrock_llm(self) -> Any:
         """Setup AWS Bedrock LLM."""
         if not BEDROCK_AVAILABLE:
             raise ImportError(f"Bedrock not available: {_bedrock_import_error}")
-        
+
+        model_id = self.get_mapped_model_id("bedrock")
+        # No temperature/top_p/top_k: Claude Haiku 5.5, Sonnet 5.6, Opus 5.6 and
+        # Fable 5.2 reject top_k and any non-default temperature/top_p with a 400.
+        # They run adaptive thinking, steered by effort (default "medium").
         llm = ChatBedrock(
-            model=self.model_id,
-            model_kwargs={
-                "max_tokens": self.max_tokens,
-                "temperature": self.temperature,
-                "top_k": self.top_k,
-                "top_p": self.top_p,
-            },
+            model=model_id,
+            provider=self._bedrock_provider(model_id),
+            max_tokens=self.max_tokens,
         )
-        self.logger.info(f"Initialized AWS Bedrock with model: {self.model_id}")
+        self.logger.info(f"Initialized AWS Bedrock with model: {model_id}")
         return llm
+
+    @staticmethod
+    def _bedrock_provider(model_id: str) -> Optional[str]:
+        """
+        Provider for ChatBedrock. langchain_aws infers it from the model ID but doesn't
+        recognize the "global." inference-profile prefix, so name Anthropic explicitly.
+        Returns None for other models to keep langchain_aws's own inference.
+        """
+        parts = model_id.split(".", maxsplit=2)
+        return "anthropic" if "anthropic" in parts[:2] else None
     
     def _setup_anthropic_llm(self) -> Any:
         """Setup Anthropic Claude LLM."""
@@ -351,11 +358,11 @@ class LLMProviderManager:
             raise ValueError("ANTHROPIC_API_KEY environment variable is required")
         
         model_id = self.get_mapped_model_id("anthropic")
+        # No temperature/top_p/top_k, for the same reason as _setup_bedrock_llm.
         llm = ChatAnthropic(
             model=model_id,
             api_key=api_key,
             max_tokens=self.max_tokens,
-            temperature=self.temperature
         )
         self.logger.info(f"Initialized Anthropic Claude with model: {model_id}")
         return llm

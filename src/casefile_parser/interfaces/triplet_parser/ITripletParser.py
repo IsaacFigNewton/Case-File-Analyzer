@@ -60,8 +60,10 @@ class ITripletParser(ILangGraphParser):
             text_preprocessor: Instance for preprocessing text before extraction.
                              If None, creates default TextPreprocessor
             model_config: Configuration dict for the LLM model, including:
-                         - model_id: Model identifier (e.g., "claude-sonnet-4-20250514")
-                         - temperature: Sampling temperature (0.0 for deterministic)
+                         - model_id: Model identifier from provider_config.json (optional;
+                           defaults to its "default_model")
+                         - temperature: Sampling temperature, used by OpenAI and Cohere only
+                           (Claude models reject non-default sampling parameters)
                          - max_tokens: Maximum tokens for generation
             max_enrichment_steps: Maximum number of iterative enrichment passes
         """
@@ -69,8 +71,6 @@ class ITripletParser(ILangGraphParser):
         
         # Initialize model configuration
         self.model_config = model_config or {
-            "model_id": "claude-sonnet-4-20250514",
-            "temperature": 0.0,
             "max_tokens": 4096
         }
         

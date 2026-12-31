@@ -38,7 +38,7 @@ The JSON parser extracts structured information from case files into a predefine
 ```python
 # Initialize with preferred provider
 parser = JSONParser(
-    model_id="anthropic.claude-3-sonnet-20240229-v1:0",
+    model_id="global.anthropic.claude-sonnet-5-6",
     preferred_provider="anthropic",
     fallback_enabled=True
 )
@@ -174,8 +174,7 @@ from casefile_parser.parsers.json_parser import JSONParser
 
 # Initialize parser
 parser = JSONParser(
-    model_id="anthropic.claude-3-sonnet-20240229-v1:0",
-    temperature=0.0,
+    model_id="global.anthropic.claude-sonnet-5-6",
     preferred_provider="anthropic"
 )
 
@@ -245,11 +244,10 @@ AWS_REGION=us-east-1
 
 ```python
 model_config = {
-    "model_id": "claude-sonnet-4-20250514",
-    "temperature": 0.0,
+    # A model_mappings key in config/provider_config.json; omit to use its "default_model"
+    "model_id": "global.anthropic.claude-sonnet-5-6",
     "max_tokens": 4096,
-    "top_k": 250,
-    "top_p": 0.9
+    # No temperature/top_p/top_k: Claude models reject non-default sampling parameters
 }
 ```
 

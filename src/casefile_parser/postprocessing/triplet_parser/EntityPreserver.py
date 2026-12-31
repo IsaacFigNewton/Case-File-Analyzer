@@ -8,7 +8,7 @@ identifiers intact during knowledge graph normalization.
 import re
 from typing import List, Set, Dict, Optional
 import logging
-from ...config import IDENTIFIER_PATTERNS
+from ...config.config import IDENTIFIER_PATTERNS
 
 
 class EntityPreserver:

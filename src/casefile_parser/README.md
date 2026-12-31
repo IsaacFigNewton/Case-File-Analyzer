@@ -616,9 +616,9 @@ src/casefile_parser/
 ├── StructuredLogger.py         # Logging utilities
 ├── SchemaManager.py            # Schema loading and validation
 ├── ChainBuilder.py             # LangChain workflow construction
-├── config.py                   # Configuration management
 │
 ├── config/                     # Configuration files
+│   ├── config.py               # Date formats and entity identifier patterns
 │   └── provider_config.json   # LLM provider configuration
 │
 ├── interfaces/                 # Abstract interfaces and contracts
@@ -705,7 +705,6 @@ from casefile_parser import LLMProviderManager
 manager = LLMProviderManager(
     preferred_provider="anthropic",
     model_config={
-        "temperature": 0.0,
         "max_tokens": 4096
     }
 )
@@ -752,7 +751,7 @@ from casefile_parser.parsers.json_parser import JSONParser
 
 # Initialize in legacy mode
 parser = JSONParser(
-    model_id="claude-3-sonnet",
+    model_id="global.anthropic.claude-sonnet-5-6",
     preferred_provider="anthropic",
     extraction_mode="legacy"
 )
@@ -966,11 +965,10 @@ for node in graph.data['nodes']:
 
 ```python
 model_config = {
-    "model_id": "claude-3-sonnet",
-    "temperature": 0.0,
+    # A model_mappings key in config/provider_config.json; omit to use its "default_model"
+    "model_id": "global.anthropic.claude-sonnet-5-6",
     "max_tokens": 4096,
-    "top_k": 250,
-    "top_p": 0.9,
+    # No temperature/top_p/top_k: Claude models reject non-default sampling parameters
     "fallback_enabled": True,
     "preferred_provider": "anthropic"
 }
@@ -1024,8 +1022,7 @@ parser = TripletParser(
     schema_path=schema_df,
     max_enrichment_steps=5,
     model_config={
-        "temperature": 0.1,
-        "model_id": "gpt-4"
+        "model_id": "global.anthropic.claude-opus-5-6"  # gpt-6.3-astra on OpenAI
     }
 )
 

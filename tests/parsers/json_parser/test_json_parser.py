@@ -49,6 +49,35 @@ class TestJSONParser(unittest.TestCase):
             self.parser.temperature = 0.0
             self.parser.max_tokens = 4096
 
+    def test_extract_case_file_from_reply_with_thinking_block(self):
+        """A Claude reply with a thinking block before the text parses from its text block."""
+        from langchain_core.messages import AIMessage
+
+        self.parser.llm_provider_manager.current_provider = "anthropic"
+        self.parser.llm_provider_manager.get_provider.return_value.invoke.return_value = AIMessage(content=[
+            {"type": "thinking", "thinking": "", "signature": "sig"},
+            {"type": "text", "text": '```json\n{"incident_case_id": "2023-001"}\n```'},
+        ])
+
+        case_file = self.parser._extract_case_file("Report text")
+
+        self.assertIsNotNone(case_file)
+        self.assertEqual(case_file.incident_case_id, "2023-001")
+
+    def test_extract_case_file_from_string_reply(self):
+        """A reply whose content is a plain string (OpenAI, Cohere) still parses."""
+        from langchain_core.messages import AIMessage
+
+        self.parser.llm_provider_manager.current_provider = "anthropic"
+        self.parser.llm_provider_manager.get_provider.return_value.invoke.return_value = AIMessage(
+            content='{"incident_case_id": "2023-002"}'
+        )
+
+        case_file = self.parser._extract_case_file("Report text")
+
+        self.assertIsNotNone(case_file)
+        self.assertEqual(case_file.incident_case_id, "2023-002")
+
     def test_parser_initialization(self):
         """Test that JSONParser initializes correctly."""
         self.assertIsNotNone(self.parser)

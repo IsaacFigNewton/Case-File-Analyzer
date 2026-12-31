@@ -289,8 +289,11 @@ Return only valid JSON, no additional text."""
                 # Invoke LLM
                 result = llm.invoke(prompt_text)
 
-                # Parse the result
-                if hasattr(result, 'content'):
+                # Parse the result. With thinking on, a Claude reply's content is a
+                # list of blocks (thinking, then text); text() joins the text blocks.
+                if hasattr(result, 'text') and callable(result.text):
+                    result_text = result.text()
+                elif hasattr(result, 'content'):
                     result_text = result.content
                 else:
                     result_text = str(result)

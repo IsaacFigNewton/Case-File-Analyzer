@@ -1,3 +1,12 @@
+"""
+Schemas for single events in an incident's event sequence.
+
+Each event is a semantic frame (the action) with an agent and a patient,
+referenced by entity ID rather than by name to save output tokens and make the
+result checkable against the extracted entities. Subclasses add details for
+planning events, attacks, and general ("complex") events with tools, weapons
+and harm. EventPhaseParsed names the phases of a sequence.
+"""
 from typing import Optional, Union, List
 from enum import Enum
 from pydantic import BaseModel, Field

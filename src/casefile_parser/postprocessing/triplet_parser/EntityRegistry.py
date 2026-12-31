@@ -1,4 +1,15 @@
 #!/usr/bin/env python3
+"""
+EntityRegistry: collects the entities and relationships found by the
+triplet parser into a single NetworkX directed graph.
+
+Entities are keyed by (type, id), so registering the same entity again
+updates one node instead of creating a duplicate. A relationship is added only
+if its (source type, relation, target type) appears in the schema's allowed
+relationships; others are logged and skipped. consolidate() turns the graph
+back into lists of GraphNodes and GraphRelationships, and helpers look up
+entities and their neighbors, predecessors and successors.
+"""
 from typing import Dict, List, Tuple, Any, Optional
 import logging
 import networkx as nx

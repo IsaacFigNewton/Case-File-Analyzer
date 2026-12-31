@@ -1,3 +1,21 @@
+"""
+CaseFileParsed: the top-level schema the JSON parser extracts from a case
+file.
+
+It covers the case ID, what the crime was against and the offense types; the
+start and end dates and times with margins of error; the location (address,
+street, city, landmark, environment); victims and suspects with their counts;
+the suspect's weapons, tools, use of force and motives; the escape method;
+evidence collected; harm to victims and to objects (damaged or stolen); and
+whether the case is cleared. Its field docstrings double as the instructions
+the LLM sees.
+
+Field validators normalize raw values when they are available: offense types
+and other categorical fields are matched against taxonomies, street names are
+lowercased and stripped of suffixes, and helper functions here parse dates
+into [month, day, year] and times (including vague ones like "evening") into
+[hour, minute].
+"""
 from typing import Optional, Union
 import re
 from dateutil import parser

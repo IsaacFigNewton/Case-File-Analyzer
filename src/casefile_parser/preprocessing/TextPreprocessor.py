@@ -1,3 +1,10 @@
+"""
+TextPreprocessor: cleans raw case-file text before it is sent to a parser.
+
+Currently it removes the header block: everything up to and including the
+first line containing a marker ("REPORT" by default). Calling an instance
+applies this cleaning to a string.
+"""
 from typing import List, Tuple, Dict, Optional, Any
 from spacy.tokens import Doc
 import pandas as pd

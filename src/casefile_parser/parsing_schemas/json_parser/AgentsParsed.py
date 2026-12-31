@@ -1,3 +1,16 @@
+"""
+Schemas for the people and organizations involved in an incident.
+
+  - PersonParsed: name, gender, estimated age range, height, build, race,
+    ethnicity and clothing. Gender is reduced to "F", "M" or "X", and build
+    and race are normalized against their taxonomies, when raw input is
+    available.
+  - GroupOfPeopleParsed: an unnamed group (e.g. 'residents') and any named
+    members.
+  - OrganizationParsed: a named organization and its type, normalized
+    against the GANG taxonomy.
+  - Agent: a union of the three, used for victims.
+"""
 from typing import Optional, Union
 
 from .types import Stringlike, Listlike

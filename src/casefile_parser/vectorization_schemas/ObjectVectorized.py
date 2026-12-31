@@ -1,3 +1,10 @@
+"""
+Vectorized schemas for physical objects.
+
+ObjectVectorized holds the encoded object type and its color as RGB.
+ValuedObjectVectorized adds a monetary value (used for stolen objects), and
+DamagedObjectVectorized adds the encoded damage type and damage level.
+"""
 from typing import Optional
 from pydantic import BaseModel
 import pandas as pd

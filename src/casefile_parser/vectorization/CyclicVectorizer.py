@@ -1,3 +1,10 @@
+"""
+CyclicVectorizer: encodes a value as a point on the unit circle.
+
+predict() returns angular_x = cos(value) and angular_y = sin(value), so
+values one full turn apart map to the same point. The period passed to the
+constructor is stored but predict() does not use it yet.
+"""
 from typing import List
 import math
 import pandas as pd

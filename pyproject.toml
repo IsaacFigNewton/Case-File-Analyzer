@@ -47,18 +47,16 @@ where = ["src"]
 "" = "src"
 
 [tool.setuptools.package-data]
-"casefile_parser.taxonomies" = [
-    "casefile_parser/taxonomies/*.tsv",
-    "casefile_parser/taxonomies/*.json",
-    "casefile_parser/taxonomies/*.pkl",
+# Patterns are relative to the casefile_parser package directory.
+# taxonomies/ has no __init__.py, so its files are listed under the parent package.
+"casefile_parser" = [
+    "taxonomies/*.tsv",
+    "taxonomies/*.json",
+    "taxonomies/*.pkl",
 ]
-"casefile_parser.schemas.json_parser" = [
-    "casefile_parser/schemas/json_parser/*.csv",
-    "casefile_parser/schemas/json_parser/*.txt",
-    "casefile_parser/schemas/json_parser/*.json"
+"casefile_parser.parsing_schemas.triplet_parser" = [
+    "*.csv",
 ]
-"casefile_parser.schemas.triplet_parser" = [
-    "casefile_parser/schemas/triplet_parser/*.csv",
-    "casefile_parser/schemas/triplet_parser/*.txt",
-    "casefile_parser/schemas/triplet_parser/*.json"
+"casefile_parser.postprocessing.triplet_parser" = [
+    "*.json",
 ]

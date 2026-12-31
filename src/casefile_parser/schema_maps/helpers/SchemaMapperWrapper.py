@@ -1,3 +1,11 @@
+"""
+SchemaMapperWrapper: pairs a source (parsed) schema type with a target
+(vectorized) schema type and the mapper registered for the source type in
+SCHEMA_MAPPERS.
+
+Calling it checks that the input is an instance of the source type before
+mapping.
+"""
 from pydantic import BaseModel
 from .IMapper import IMapper
 from ..constants import SCHEMA_MAPPERS

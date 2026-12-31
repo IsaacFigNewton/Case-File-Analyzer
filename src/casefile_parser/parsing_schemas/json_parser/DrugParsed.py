@@ -1,3 +1,10 @@
+"""
+DrugParsed: schema for a substance involved in an incident, with its type
+and quantity.
+
+When raw input is available, missing values are filled by matching it
+against the DRUG and MEASUREMENT taxonomies.
+"""
 from typing import Optional
 from pydantic import BaseModel, field_validator, ConfigDict, ValidationInfo
 import pandas as pd

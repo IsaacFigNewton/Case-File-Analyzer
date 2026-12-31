@@ -1,3 +1,18 @@
+"""
+Loads the classification taxonomies and the settings derived from them.
+
+At import time every .tsv file in casefile_parser/taxonomies/ is read into
+TAXONOMIES, a dict of DataFrames keyed by file name without the extension
+(e.g. "OBJECT"). The OBJECT taxonomy's Path column is parsed from its string
+form into a list of ancestor categories.
+
+Also defines:
+  - taxonomy_class_cols: for each taxonomy other than OBJECT, the column that
+    holds its class labels (the first column with "Description" in its name,
+    or the last column if there is none).
+  - weapon_branch_filter / clothing_branch_filter: row filters that select
+    the weapon-and-tool and clothing branches of the OBJECT taxonomy.
+"""
 import os
 import ast
 from pathlib import Path

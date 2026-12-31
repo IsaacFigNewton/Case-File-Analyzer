@@ -1,3 +1,14 @@
+"""
+CaseFileManager: loads and stores case files in a local directory or an S3
+bucket.
+
+It picks LocalStorageBackend or S3StorageBackend depending on whether an S3
+client is given. load_casefiles() returns raw case files from in_dir that have
+not been parsed yet (up to sample_size) together with every parsed file in
+out_dir. Parsed files can be returned as strings, CaseFileParsed instances or
+a DataFrame, and are read as JSON (validated against CaseFileParsed) or as CSV
+edge lists. store_casefiles() writes parsed results back to out_dir.
+"""
 from typing import List, Tuple, Optional, Any, Dict, Union
 from enum import Enum
 import logging

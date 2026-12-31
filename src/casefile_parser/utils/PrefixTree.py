@@ -1,3 +1,11 @@
+"""
+PrefixTree: a tree of delimiter-separated prefixes stored as nested dicts.
+
+Each prefix (e.g. "victim_person") is split on the delimiter and merged
+into the tree, so prefixes that share leading tokens share branches:
+{"victim": {"person": {}, "age": {}}}. Leaves are empty dicts.
+PrefixTreeSeqClassifier builds its category tree from one of these.
+"""
 from typing import List, Dict
 
 class PrefixTree:

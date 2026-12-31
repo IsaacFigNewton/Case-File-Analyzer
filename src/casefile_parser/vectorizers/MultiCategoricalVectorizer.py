@@ -1,3 +1,13 @@
+"""
+MultiCategoricalVectorizer: multi-hot encodes several taxonomy classes at
+once.
+
+Called with a list of labels, it counts each label in a Series with one entry
+per taxonomy class. Called with a single label, it first looks that label up
+in alt_class_lst_col (for the OBJECT taxonomy, the Path column listing a
+leaf's ancestor categories) and encodes that list instead, so an object is
+represented by every category it belongs to.
+"""
 from typing import List, Optional, Callable
 import ast
 import pandas as pd

@@ -1,3 +1,11 @@
+"""
+Registries that connect parsed schemas, mappers and vectorized schemas.
+
+  - SCHEMA_MAPPERS: for each parsed schema class, the mapper class that
+    converts it.
+  - REQUIRED_MAPPER_OUTPUT_FIELDS: for each mapper class, the vectorized
+    schema class it produces.
+"""
 # Parser schemas
 from ..parsing_schemas.json_parser.EntityParsed import EntityParsed
 from ..parsing_schemas.json_parser.MotiveParsed import MotiveParsed

@@ -1,3 +1,13 @@
+"""
+CaseFileVectorized: the numeric form of a whole case file, produced from a
+CaseFileParsed by CaseFileMapper.
+
+Categorical fields are encoded Series (offense types, location, use of
+force, physical harm), dates and times are spiral-encoded Series, victims and
+suspects are split into people, groups and organizations with their counts,
+and objects, drugs and motives use their own vectorized schemas.
+VectorizationPipeline flattens this into one row of features per case.
+"""
 from typing import Optional, List
 from pydantic import BaseModel, ConfigDict
 import pandas as pd

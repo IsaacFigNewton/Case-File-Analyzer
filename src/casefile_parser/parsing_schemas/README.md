@@ -27,8 +27,6 @@ schemas/
     ├── __init__.py                         # Triplet parser exports
     ├── TripletPromptTemplate.py            # Graph extraction prompts
     ├── CaseFileSchema.csv                  # Knowledge graph schema
-    ├── schema_inference_rules.json         # Graph inference rules
-    ├── prompt.txt                          # Detailed parsing instructions
     └── types/                              # Graph-specific types
         ├── GraphNode.py                    # Knowledge graph nodes
         ├── GraphRelationship.py            # Knowledge graph edges
@@ -314,7 +312,7 @@ Defines the complete knowledge graph schema with 84 relationship types across 6 
 11. **Additional Data** (9): Notes, harm assessment, evidence
 
 #### Schema Inference Rules
-**Location**: `triplet_parser/schema_inference_rules.json`
+**Location**: `../postprocessing/triplet_parser/schema_inference_rules.json` (loaded by `SchemaInferenceEngine`)
 
 Comprehensive rule system for graph completion and validation:
 
@@ -345,21 +343,6 @@ Comprehensive rule system for graph completion and validation:
 - Minimum confidence threshold: 0.7
 - High confidence threshold: 0.85
 - Rule application prioritization by confidence
-
-#### Parsing Instructions
-**Location**: `triplet_parser/prompt.txt`
-
-Detailed 166-line instruction set for LLM-based graph extraction:
-
-**Key Sections**:
-1. **Entity Type Definitions**: Core 6 entity types with properties
-2. **Relationship Categories**: 84 total relationships organized by domain
-3. **Parsing Priority Hierarchy**: Explicit → Contextual → Domain Knowledge
-4. **Decision Examples**: 7 detailed parsing scenarios
-5. **Quality Validation**: Completeness, accuracy, consistency criteria
-6. **Entity Consolidation**: Rules for entity uniqueness and merging
-7. **Error Prevention**: Common pitfalls and validation rules
-8. **Schema Constraints**: Integration points for schema validation
 
 ### Prompt Templates
 

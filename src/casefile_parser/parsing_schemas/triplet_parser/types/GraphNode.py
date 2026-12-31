@@ -1,3 +1,11 @@
+"""
+GraphNode: a node (entity) in the knowledge graph built by the triplet
+parser, with an ID, a type and a dict of properties.
+
+Nodes are hashable so they can be deduplicated in sets. nx_to_GraphNode() and
+GraphNode_to_nx() convert to and from the (id, attributes) form NetworkX
+uses. GraphNode_to_nx() expects a numeric ID string.
+"""
 from typing import Dict, List, Tuple, Any, Optional
 from dataclasses import dataclass
 

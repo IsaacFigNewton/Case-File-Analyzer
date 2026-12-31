@@ -1,3 +1,8 @@
+"""
+EventSequenceVectorized: the numeric form of an EventSequenceParsed, with a
+list of EventVectorized for each phase (planning and setup, entrance, rising
+action, attack, falling action, exit).
+"""
 from typing import List, Optional, Union
 from pydantic import BaseModel, Field
 

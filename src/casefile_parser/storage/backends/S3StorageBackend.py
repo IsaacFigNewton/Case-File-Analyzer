@@ -1,3 +1,9 @@
+"""
+S3StorageBackend: IStorageBackend for files in an S3 bucket.
+
+Uses a boto3 S3 client passed in by the caller. Directories are key
+prefixes, so ensure_directory() does nothing.
+"""
 from typing import List
 import logging
 

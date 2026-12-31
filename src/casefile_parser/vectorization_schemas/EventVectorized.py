@@ -1,3 +1,11 @@
+"""
+EventVectorized: the numeric form of a single event.
+
+entity_type holds an embedding of the event's semantic frame. The agents
+and patients are split into lists of vectorized people, groups and
+organizations. Tools, weapon, harm type and the violent/offense flags are
+encoded as well.
+"""
 from typing import Optional, Union, List
 from enum import Enum
 from pydantic import BaseModel, Field, ConfigDict

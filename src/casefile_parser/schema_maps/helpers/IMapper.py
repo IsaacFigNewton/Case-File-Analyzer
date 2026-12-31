@@ -1,3 +1,9 @@
+"""
+IMapper: base class for schema mappers.
+
+A mapper is a callable that converts an instance of a parsed schema (e.g.
+PersonParsed) into its vectorized counterpart (e.g. PersonVectorized).
+"""
 from abc import ABC
 from pydantic import BaseModel
 

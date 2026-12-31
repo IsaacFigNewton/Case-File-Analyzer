@@ -1,3 +1,12 @@
+"""
+Vectorized schemas for people and groups, the numeric counterparts of
+PersonParsed and GroupOfPeopleParsed.
+
+PersonVectorized holds gender, build and race as encoded Series, the age
+range, height in feet as a single number, ethnicity, and vectorized clothing.
+GroupOfPeopleVectorized holds the group type and its members.
+Organizations are represented by EntityVectorized.
+"""
 from typing import Optional, List
 from pydantic import BaseModel, ConfigDict
 import pandas as pd

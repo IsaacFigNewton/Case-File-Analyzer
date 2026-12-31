@@ -1,3 +1,11 @@
+"""
+EventMapper: converts a parsed event into an EventVectorized.
+
+The semantic frame is embedded with the default sentence-embedding model.
+The agent and patient are each mapped as a person, group or organization,
+depending on their type. Tools, weapon and harm type are encoded when
+present.
+"""
 from typing import Optional, Union, List
 from enum import Enum
 from pydantic import BaseModel, Field

@@ -1,3 +1,15 @@
+"""
+IStorageBackend: abstract base class for where case files are read from and
+written to (the local filesystem or S3).
+
+Subclasses implement list_files(), read_file(), _write_file() and
+ensure_directory(). The base class provides the shared parts: parsing and
+validating JSON contents against the CaseFileParsed schema, reading CSV edge
+lists (their validation is still a TODO), and serializing a str, dict or
+DataFrame to text/plain, JSON or CSV before writing.
+
+Also defines CaseFileValidationError and CaseFileFormatError.
+"""
 from typing import List, Optional, Dict
 from abc import ABC, abstractmethod
 import io

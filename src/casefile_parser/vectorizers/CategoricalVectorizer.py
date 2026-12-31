@@ -1,3 +1,11 @@
+"""
+CategoricalVectorizer: one-hot encodes a class label from a taxonomy.
+
+Built from a taxonomy DataFrame and its class-label column, optionally
+narrowed by a row filter. Calling an instance with a label returns a Series
+with one entry per taxonomy class, 1 for the given label and 0 elsewhere (all
+zeros for None).
+"""
 from typing import List, Optional, Callable, Any
 import pandas as pd
 import numpy as np

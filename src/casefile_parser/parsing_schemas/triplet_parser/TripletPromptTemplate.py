@@ -1,3 +1,12 @@
+"""
+TripletPromptTemplate: the chat prompt that asks the LLM to extract
+(subject, relation, object) triplets from a document.
+
+The prompt includes the output format instructions, the triplets already
+found (so the model looks for new ones), and the document. With
+do_enrichment=True it adds instructions to look for deeper or indirect
+relationships, which is used on later passes of iterative enrichment.
+"""
 from typing import List, Set, Tuple, Dict
 from langchain_core.prompts import ChatPromptTemplate, PromptTemplate, HumanMessagePromptTemplate
 

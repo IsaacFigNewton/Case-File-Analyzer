@@ -1,3 +1,13 @@
+"""
+SchemaMapper: converts case files between the JSON schema (CaseFileParsed)
+and a CSV edge-list format.
+
+json_schema_to_csv() turns each case's victims, suspects and stolen objects
+into entities and writes one edge for every pair of them. csv_to_json_schema()
+goes the other way on a best-effort basis: the conversion loses information,
+and it guesses which entities are people and splits them into victims and
+suspects arbitrarily.
+"""
 from typing import List, Dict, Union
 import logging
 

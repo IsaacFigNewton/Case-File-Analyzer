@@ -1,3 +1,13 @@
+"""
+Package-wide constants shared across parsing and analysis.
+
+  - DEFAULT_EMBEDDING_MODEL: the SentenceTransformer ('all-MiniLM-L6-v2')
+    used to embed free text, e.g. to match strings against taxonomy entries.
+    It is loaded when this module is imported.
+  - DEFAULT_PREFIXES: the PrefixTree of feature-column prefixes (offense,
+    dates_start, victim_person, ...) that PrefixTreeSeqClassifier uses by
+    default to group vectorized columns into categories.
+"""
 import os
 import ast
 from pathlib import Path

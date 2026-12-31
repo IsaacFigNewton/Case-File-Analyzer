@@ -1,3 +1,9 @@
+"""
+Stringlike: a lenient string type for pydantic models.
+
+Any value is converted with str() before validation, and None is allowed, so
+numbers or other scalars in LLM output still validate as strings.
+"""
 from typing import Any
 from pydantic import GetCoreSchemaHandler
 from pydantic_core import core_schema

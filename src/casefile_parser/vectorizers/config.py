@@ -1,3 +1,12 @@
+"""
+Prebuilt taxonomy vectorizers used by the vectorization schemas.
+
+TAXONOMIC_VECTORIZERS maps a taxonomy name to a ready-made vectorizer: a
+CategoricalVectorizer for each taxonomy in taxonomy_config, plus
+MultiCategoricalVectorizers over the OBJECT taxonomy for all objects
+("OBJECT"), clothing ("CLOTHING") and weapons and tools ("WEAPON_TOOL").
+has_data() is a helper for pydantic validators.
+"""
 from typing import Dict
 from pydantic import ValidationInfo
 from ..config.taxonomy_config import (

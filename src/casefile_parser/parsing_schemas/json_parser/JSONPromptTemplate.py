@@ -1,3 +1,10 @@
+"""
+JSONPromptTemplate: the prompt that asks the LLM to parse a case file into
+JSON matching a schema.
+
+The schema's format instructions are filled in when the template is created.
+The document text is supplied later as the `query` variable.
+"""
 from langchain_core.prompts import PromptTemplate
 
 # Create prompt template

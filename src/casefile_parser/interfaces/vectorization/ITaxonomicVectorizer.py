@@ -1,4 +1,11 @@
+"""
+ITaxonomicVectorizer: abstract base for vectorizers that encode values
+against a taxonomy.
 
+Subclasses hold a taxonomy DataFrame and the column of class labels in it,
+and must implement align_with_taxonomy() (map a raw value onto the taxonomy)
+and vectorize() (turn the value into a pandas Series of features).
+"""
 import pandas as pd
 from abc import abstractmethod
 

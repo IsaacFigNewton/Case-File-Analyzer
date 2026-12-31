@@ -1,3 +1,13 @@
+"""
+EnrichmentState: the state passed between steps of an iterative LangGraph
+parsing workflow.
+
+It carries the document being parsed, the graph produced at each iteration,
+the triplets, nodes and relationships accumulated so far, the step counter and
+limit, the prompt for the next pass, and any error. The JSON and triplet
+parsers extend it with their own fields (JSONEnrichmentState,
+GraphEnrichmentState).
+"""
 from typing import List, Dict, Optional, Any, Union, TypedDict, Tuple
 from dataclasses import dataclass
 from .ParseDocument import ParseDocument

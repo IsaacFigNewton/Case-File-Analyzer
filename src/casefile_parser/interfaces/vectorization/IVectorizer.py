@@ -1,3 +1,9 @@
+"""
+IVectorizer: minimal abstract base class for vectorizers in this package.
+
+Defines a fit()/predict() interface. It deliberately does not build on
+scikit-learn's BaseEstimator/TransformerMixin.
+"""
 from typing import Any
 from abc import ABC, abstractmethod
 import numpy as np

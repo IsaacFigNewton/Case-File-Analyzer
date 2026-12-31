@@ -1,3 +1,11 @@
+"""
+EventSequenceParsed: schema for an incident as an ordered sequence of
+phases.
+
+Each field is a list of events for one phase: planning and setup, entrance,
+rising action, attack (the primary offense), falling action, and exit. The
+event types come from EventParsed.
+"""
 from typing import List, Optional, Union
 from pydantic import BaseModel, Field
 

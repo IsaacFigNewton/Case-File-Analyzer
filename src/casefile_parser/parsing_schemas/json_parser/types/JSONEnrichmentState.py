@@ -1,3 +1,12 @@
+"""
+JSONEnrichmentState: EnrichmentState extended for the JSON parser's
+workflow.
+
+Adds the fields the iterative JSON extraction tracks: fields discovered per
+pass, schema violations, the extraction mode ("legacy" or "iterative"), the
+CaseFileParsed being built, per-field confidence scores, and which fields
+improved at each step.
+"""
 from typing import List, Dict, Optional, Any, Union, TypedDict
 from ...types.EnrichmentState import EnrichmentState
 

@@ -1,3 +1,22 @@
+"""
+PrefixTreeSeqClassifier: groups delimited strings (such as feature column
+names) into categories by their leading tokens.
+
+The categories come from a PrefixTree: a list of prefixes like
+"victim_person" or "dates_start" (DEFAULT_PREFIXES from config.constants
+unless others are given), turned into a tree of SeqClass nodes. add_string()
+splits a string on the delimiter ("_" by default), walks down the matching
+branch as far as the tokens match, and records the string at every node it
+passes, relative to that node. Tokens that match no prefix stop the walk, so a
+string that matches nothing is recorded only at the root. remove_string()
+undoes add_string(), and get_seqs_in_seqclass() returns the strings filed
+under a given prefix.
+
+Used in vectorize_json.ipynb to count how many vectorized feature columns fall
+into each category (offense, dates, victim, suspect, ...) and how many fall
+into none ("Other"). add_string() does not skip duplicates, so add each string
+once.
+"""
 from typing import List
 
 from ...utils.PrefixTree import PrefixTree
@@ -58,7 +77,9 @@ class PrefixTreeSeqClassifier:
         store the delimeter-separated sequence in each parent class as well
         """
         if len(seq) == 0:
-            return SeqClass(items=list(), children=dict())
+            # The sequence ended exactly on this class (e.g. "crime_against"
+            # matching the "crime_against" prefix): keep the class as it is
+            return category
         key = self.delim.join(seq)
         category.items.append(key)
         if seq[0] in category.children:
@@ -78,6 +99,9 @@ class PrefixTreeSeqClassifier:
         """
         Remove a Sequence to a class
         """
+        if len(seq) == 0:
+            # The sequence ended exactly on this class: nothing left to remove
+            return category
         key = self.delim.join(seq)
         # remove the key from the current category's sequences, if possible
         if key in category.items:

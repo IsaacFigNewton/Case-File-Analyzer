@@ -1,3 +1,14 @@
+"""
+Lookup tables and prebuilt serializers used by the parsing schemas.
+
+  - VAGUE_TIMES: approximate (hour, minute) for words like "morning" or
+    "midnight".
+  - STREET_SUFFIXES: street suffixes recognized when parsing addresses.
+  - TAXONOMIC_SERIALIZERS: a CategoricalSerializer for each taxonomy, plus
+    OBJECT, CLOTHING and WEAPON_TOOL serializers over the OBJECT taxonomy.
+    These are built (and the taxonomy classes embedded) at import time.
+  - has_data(): a helper for pydantic validators.
+"""
 from pydantic import ValidationInfo
 from ...config.constants import DEFAULT_EMBEDDING_MODEL
 from ...config.taxonomy_config import (

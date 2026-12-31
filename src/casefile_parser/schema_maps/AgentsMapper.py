@@ -1,3 +1,15 @@
+"""
+Mappers that convert parsed people, groups and organizations into their
+vectorized forms.
+
+  - PersonMapper: encodes gender as male/female/other indicators, height as
+    feet, build and race with their taxonomy vectorizers, and each item of
+    clothing with ClothingMapper.
+  - GroupOfPeopleMapper and OrganizationMapper: encode the group or
+    organization type with the GANG taxonomy vectorizer.
+
+A missing input maps to an empty vectorized instance.
+"""
 from typing import Optional, Union, List
 import numpy as np
 import pandas as pd

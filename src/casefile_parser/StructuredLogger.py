@@ -1,4 +1,11 @@
 #!/usr/bin/env python3
+"""
+StructuredLogger: a thin wrapper around a standard logging.Logger.
+
+Provides info/warning/error helpers plus a few structured messages used by
+the parsers: parse results (node and relationship counts, timing),
+processing errors with optional tracebacks, and metrics summaries.
+"""
 import logging
 from typing import Dict, List, Any, Optional
 

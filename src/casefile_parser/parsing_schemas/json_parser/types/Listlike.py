@@ -1,3 +1,10 @@
+"""
+Listlike[T]: a lenient list type for pydantic models.
+
+Any iterable (tuple, set, generator, ...) is converted to a list before its
+items are validated as T, and None is allowed. The parsing schemas use it so
+that slightly malformed LLM output still validates.
+"""
 from typing import Any,\
                         TypeVar,\
                         Generic

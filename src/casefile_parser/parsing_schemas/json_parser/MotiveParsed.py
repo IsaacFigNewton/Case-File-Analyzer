@@ -1,3 +1,10 @@
+"""
+MotiveParsed: schema for a suspect's likely motives.
+
+Flags whether the crime was a hate crime, organized, instrumental, a crime
+of passion or a crime of necessity. A hate-crime motive is normalized against
+the MOTIVE taxonomy when raw input is available.
+"""
 from typing import Optional
 from pydantic import BaseModel, field_validator, ValidationInfo
 import pandas as pd

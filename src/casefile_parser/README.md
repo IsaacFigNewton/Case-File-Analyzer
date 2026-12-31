@@ -653,6 +653,7 @@ src/casefile_parser/
 │       ├── EntityRegistry.py
 │       ├── SchemaInferenceEngine.py
 │       ├── SchemaValidator.py
+│       ├── schema_inference_rules.json # Graph inference rules
 │       └── TripletParser.py
 │
 ├── schemas/                    # Data models and validation
@@ -684,8 +685,7 @@ src/casefile_parser/
 │       │   ├── GraphRelationship.py # Edge definitions
 │       │   ├── GraphEnrichmentState.py # Enrichment state
 │       │   └── GraphParseDocument.py # Document type
-│       ├── CaseFileSchema.csv  # Knowledge graph schema
-│       └── schema_inference_rules.json # Graph inference rules
+│       └── CaseFileSchema.csv  # Knowledge graph schema
 │
 └── utils/                      # Utility modules
     ├── __init__.py

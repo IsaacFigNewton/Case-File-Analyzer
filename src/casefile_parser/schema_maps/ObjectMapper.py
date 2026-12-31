@@ -1,3 +1,13 @@
+"""
+Mappers that convert parsed objects into vectorized objects.
+
+IObjectMapper provides shared encoders: color names to RGB (via CSS3 color
+names) and style to a one-hot vector over STYLE_CATEGORIES. ObjectMapper,
+WeaponToolMapper, ClothingMapper, DamagedObjectMapper and StolenObjectMapper
+each encode the object's type with the matching taxonomy vectorizer, along
+with its color and, where relevant, its damage and value. A missing input maps
+to an empty vectorized instance.
+"""
 from typing import Optional
 from pydantic import BaseModel, field_validator, ConfigDict, ValidationInfo
 import pandas as pd

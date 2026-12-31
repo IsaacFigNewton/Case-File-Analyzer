@@ -1,3 +1,13 @@
+"""
+CaseFileMapper: converts a CaseFileParsed into a CaseFileVectorized.
+
+It encodes offense types, location, use of force and physical harm with the
+taxonomy vectorizers; parses start and end dates and times and spiral-encodes
+them; splits victims and suspects into people, groups and organizations,
+mapping each and counting them; and maps weapons and tools, the escape
+vehicle, drugs, motives, and damaged and stolen objects with their own
+mappers. Missing values are left for later steps in the pipeline to fill.
+"""
 from typing import Optional, Union, List
 import re
 from dateutil import parser

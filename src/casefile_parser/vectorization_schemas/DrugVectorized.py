@@ -1,3 +1,10 @@
+"""
+DrugVectorized: the numeric form of a substance: its encoded drug type and
+its quantity in grams.
+
+from_series() rebuilds an instance from a row of the flattened DataFrame by
+collecting the columns that share a drug prefix.
+"""
 from typing import Optional
 from pydantic import BaseModel
 import pandas as pd

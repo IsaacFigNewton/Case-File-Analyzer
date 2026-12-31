@@ -1,3 +1,10 @@
+"""
+GraphEnrichmentState: EnrichmentState specialized for the triplet parser.
+
+Narrows the base fields to graph types: graphs are GraphParseDocuments,
+combined_nodes maps node IDs to GraphNodes, and combined_relationships is a
+set of GraphRelationships.
+"""
 from typing import List, Dict, Optional, Any, Set
 
 from ...types import EnrichmentState

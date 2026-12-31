@@ -1,3 +1,7 @@
+"""
+GraphParseDocument: ParseDocument specialized for the triplet parser, whose
+data holds lists of GraphNodes and GraphRelationships.
+"""
 from typing import List, Dict, Optional, Any, Tuple
 from dataclasses import dataclass
 from .GraphNode import GraphNode

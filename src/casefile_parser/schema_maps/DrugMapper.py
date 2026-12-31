@@ -1,3 +1,7 @@
+"""
+DrugMapper: converts a DrugParsed into a DrugVectorized by encoding the drug
+type with the DRUG taxonomy vectorizer. Quantity is not converted yet.
+"""
 from typing import Optional
 from pydantic import BaseModel, field_validator, ConfigDict, ValidationInfo
 import pandas as pd

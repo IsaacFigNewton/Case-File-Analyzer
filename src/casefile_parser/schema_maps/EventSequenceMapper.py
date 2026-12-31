@@ -1,3 +1,8 @@
+"""
+EventSequenceMapper: converts an EventSequenceParsed into an
+EventSequenceVectorized by mapping every event in each phase with
+EventMapper.
+"""
 from typing import List, Optional, Union
 from pydantic import BaseModel, Field
 

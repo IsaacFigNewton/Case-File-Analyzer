@@ -67,7 +67,7 @@ class SchemaInferenceEngine:
         if inference_rules_file:
             self.rules_file = inference_rules_file
         else:
-            self.rules_file = str(Path(__file__).parent.parent.parent / "parsing_schemas" / "triplet_parser" / "schema_inference_rules.json")
+            self.rules_file = str(Path(__file__).parent / "schema_inference_rules.json")
         
         self.rules = self._load_inference_rules()
         self.case_mappings = self.rules.get('relation_case_mappings', {})

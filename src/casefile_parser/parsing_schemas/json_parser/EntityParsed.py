@@ -1,3 +1,8 @@
+"""
+EntityParsed: base schema for anything named in a case file (a person,
+group, organization or object), with a name and notable features. The
+agent, object and drug schemas extend it.
+"""
 from typing import Optional
 from pydantic import BaseModel, Field
 

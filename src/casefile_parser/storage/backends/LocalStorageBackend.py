@@ -1,3 +1,9 @@
+"""
+LocalStorageBackend: IStorageBackend for files on the local filesystem.
+
+All paths are relative to base_path. Reads and writes are refused if a path
+resolves outside base_path, and writes create parent directories as needed.
+"""
 from typing import List
 import glob
 import logging

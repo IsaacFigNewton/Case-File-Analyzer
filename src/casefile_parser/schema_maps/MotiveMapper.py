@@ -1,3 +1,9 @@
+"""
+MotiveMapper: converts a MotiveParsed into a MotiveVectorized.
+
+The motive flags become a Series and the hate-crime motive is encoded with
+the MOTIVE taxonomy vectorizer. A missing input maps to an empty instance.
+"""
 from typing import Optional
 from pydantic import BaseModel, field_validator, ValidationInfo
 import pandas as pd

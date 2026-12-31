@@ -1,3 +1,13 @@
+"""
+Schemas for physical objects involved in an incident.
+
+IObjectParsed (type, color, style) and IObjectInfoParsed (manufacturer,
+model, serial number) are the shared building blocks. The concrete schemas
+are ObjectParsed (generic objects), WeaponToolParsed, ClothingParsed,
+DamagedObjectParsed (damage type, level and value) and StolenObjectParsed
+(value). When raw input is available, an object's type is normalized against
+the matching taxonomy (OBJECT, WEAPON_TOOL, CLOTHING or DAMAGE).
+"""
 from typing import Optional
 from pydantic import BaseModel, field_validator, ConfigDict, ValidationInfo
 import pandas as pd

@@ -1,0 +1,4 @@
+# Visualize Lambda: vectorized-casefiles table -> VisualizationData -> chart JSON.
+# Only numpy and pandas: PCA uses numpy's SVD and the charts render in the browser.
+numpy==1.26.4
+pandas==2.2.3

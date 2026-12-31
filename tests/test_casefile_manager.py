@@ -84,23 +84,23 @@ class TestStorageBackends:
         bucket_name = "test-bucket"
         backend = S3StorageBackend(mock_s3_client, bucket_name)
         
-        # Mock list_objects_v2 response
-        mock_s3_client.list_objects_v2.return_value = {
-            'Contents': [
-                {'Key': 'test_dir/file1.json'},
-                {'Key': 'test_dir/file2.json'},
-                {'Key': 'test_dir/file1.csv'}
-            ]
-        }
-        
+        # Mock the list_objects_v2 paginator: keys split over two pages
+        paginator = mock_s3_client.get_paginator.return_value
+        paginator.paginate.side_effect = lambda **kwargs: iter([
+            {'Contents': [{'Key': 'test_dir/file1.json'}, {'Key': 'test_dir/file1.csv'}]},
+            {'Contents': [{'Key': 'test_dir/file2.json'}]},
+        ])
+
         # Test file listing
         json_files = backend.list_files("test_dir", "json")
         csv_files = backend.list_files("test_dir", "csv")
-        
-        assert len(json_files) == 2
-        assert len(csv_files) == 1
-        # list_objects_v2 called twice (once for json, once for csv)
-        assert mock_s3_client.list_objects_v2.call_count == 2
+
+        assert json_files == ['test_dir/file1.json', 'test_dir/file2.json']
+        assert csv_files == ['test_dir/file1.csv']
+        mock_s3_client.get_paginator.assert_called_with("list_objects_v2")
+        # one paginated listing per call (once for json, once for csv)
+        assert paginator.paginate.call_count == 2
+        paginator.paginate.assert_called_with(Bucket=bucket_name, Prefix="test_dir")
         
         # Mock get_object response
         mock_s3_client.get_object.return_value = {

@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Frontend: dependencies, build output, and the runtime config deploy.ps1 writes
+infrastructure/frontend/node_modules/
+infrastructure/frontend/dist/
+infrastructure/frontend/config.json

@@ -7,7 +7,8 @@ Lookup tables and prebuilt serializers used by the parsing schemas.
     (from config/parsing_config.json).
   - TAXONOMIC_SERIALIZERS: a CategoricalSerializer for each taxonomy, plus
     OBJECT, CLOTHING and WEAPON_TOOL serializers over the OBJECT taxonomy.
-    These are built (and the taxonomy classes embedded) at import time.
+    These are built at import time; each embeds its taxonomy classes on
+    first use.
   - has_data(): a helper for pydantic validators.
 """
 from pydantic import ValidationInfo

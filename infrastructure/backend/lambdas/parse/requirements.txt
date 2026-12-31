@@ -1,0 +1,13 @@
+# Parse Lambda: S3 raw text -> JSONParser (Bedrock) -> parsed-casefiles table.
+# casefile_parser itself is copied from src/ by package_lambdas.py, not installed.
+# boto3 comes with the Lambda runtime, but langchain-aws needs a newer one, so pip bundles it.
+fastembed==0.10.1
+onnxruntime==1.23.2
+tokenizers==0.21.1
+huggingface-hub==0.31.1
+langchain-core==0.3.83
+langchain-aws==0.2.30
+langgraph==0.6.6
+numpy==1.26.4
+pandas==2.2.3
+pydantic==2.12.5

@@ -2,16 +2,15 @@
 MultiCategoricalSerializer: applies a CategoricalSerializer to each string
 in a list, mapping every item to its closest taxonomy class.
 """
-from typing import List, Optional, Callable
+from typing import Any, List, Optional, Callable
 import pandas as pd
-from sentence_transformers import SentenceTransformer
 from .CategoricalSerializer import CategoricalSerializer
 
 class MultiCategoricalSerializer:
     def __init__(self,
         taxonomy_df: pd.DataFrame,
         class_col: str,
-        embedding_model: SentenceTransformer,
+        embedding_model: Any,
         filter: Optional[Callable] = None
     ):
         """

@@ -13,24 +13,33 @@ authors = [
 ]
 dependencies = [
     "boto3",
-    "glirel",
+    "fastembed",
     "langchain_core",
     "langchain_aws",
-    "langchain_experimental",
     "langgraph",
     "loguru",
-    "networkx",
     "numpy",
     "pandas",
     "pydantic",
+    "python-dateutil",
     "python-dotenv",
-    "scikit-learn",
-    "scipy",
-    "sentence_transformers",
-    "spacy",
+    "webcolors",
 ]
 
 [project.optional-dependencies]
+# TripletParser and its postprocessing (graph extraction)
+triplet = [
+    "glirel",
+    "langchain_community",
+    "langchain_experimental",
+    "networkx",
+    "spacy",
+]
+# matplotlib charts used by the notebooks (vectorization.Visualizer)
+viz = ["matplotlib", "seaborn"]
+# tests: scikit-learn checks that vectorization.NumpyTransforms matches it,
+# moto mocks S3 and DynamoDB for the Lambda handler tests (tests/lambdas)
+dev = ["pytest", "scikit-learn", "moto[dynamodb,s3]>=5"]
 anthropic = ["langchain-anthropic"]
 openai = ["langchain-openai"]
 cohere = ["langchain-cohere"]

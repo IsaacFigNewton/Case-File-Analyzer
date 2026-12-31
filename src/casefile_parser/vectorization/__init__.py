@@ -40,7 +40,8 @@ For manual control over the pipeline, individual components are available:
 - TemporalProcessor: Temporal data processing (datetime parsing, component extraction)
 - CyclicVectorizer: Cyclic encoding for periodic features
 - SpiralVectorizer: Multi-period spiral encoding for dates/times
-- Visualizer: Visualization utilities (including PCA scatter plots)
+- Visualizer: matplotlib visualization utilities for notebooks (including PCA scatter plots)
+- build_visualization_payload: the same charts as JSON-ready data, for the visualize Lambda
 
 Low-Level Usage Example:
 ------------------------
@@ -59,25 +60,36 @@ Low-Level Usage Example:
     >>> df = DataImputer.impute_all(df, verbose=True)
     >>> print(f"Vectorized {len(df)} case files with {len(df.columns)} features")
 
-See lambdas/vectorize_json.ipynb for a complete working example.
+See examples/json_parser/vectorize_json.ipynb for a complete working example.
 """
 
-import warnings
-from .NestedStructureFlattener import NestedStructureFlattener
-from .CyclicVectorizer import CyclicVectorizer
-from .SpiralVectorizer import SpiralVectorizer
-from .Visualizer import Visualizer
-from .TemporalProcessor import TemporalProcessor
-from .DataImputer import DataImputer
-from .VectorizationPipeline import VectorizationPipeline
+import importlib
+from typing import Any
+
+# The components are imported on first access, so importing one submodule
+# (e.g. VisualizationData in the visualize Lambda) does not pull in
+# scikit-learn, matplotlib or the schema mappers.
+_LAZY_ATTRIBUTES = {
+    'NestedStructureFlattener': '.NestedStructureFlattener',
+    'CyclicVectorizer': '.CyclicVectorizer',
+    'SpiralVectorizer': '.SpiralVectorizer',
+    'Visualizer': '.Visualizer',
+    'TemporalProcessor': '.TemporalProcessor',
+    'DataImputer': '.DataImputer',
+    'VectorizationPipeline': '.VectorizationPipeline',
+    'build_visualization_payload': '.VisualizationData',
+}
+
+__all__ = list(_LAZY_ATTRIBUTES)
 
 
-__all__ = [
-    'NestedStructureFlattener',
-    'CyclicVectorizer',
-    'SpiralVectorizer',
-    'Visualizer',
-    'TemporalProcessor',
-    'DataImputer',
-    'VectorizationPipeline',
-]
+def __getattr__(name: str) -> Any:
+    if name not in _LAZY_ATTRIBUTES:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    value = getattr(importlib.import_module(_LAZY_ATTRIBUTES[name], __name__), name)
+    globals()[name] = value
+    return value
+
+
+def __dir__():
+    return sorted(set(globals()) | set(_LAZY_ATTRIBUTES))

@@ -1,0 +1,13 @@
+# Vectorize Lambda: parsed-casefiles table -> VectorizationPipeline -> vectorized-casefiles table.
+# langchain-core is needed because the parsing schemas import its PromptTemplate.
+# fastembed is needed because EventMapper embeds event frames.
+# No scikit-learn/scipy: VectorizationPipeline uses vectorization.NumpyTransforms.
+fastembed==0.10.1
+onnxruntime==1.23.2
+tokenizers==0.21.1
+huggingface-hub==0.31.1
+langchain-core==0.3.83
+numpy==1.26.4
+pandas==2.2.3
+pydantic==2.12.5
+webcolors==24.11.1  # schema_maps.ObjectMapper (clothing colors)

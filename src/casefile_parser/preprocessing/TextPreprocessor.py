@@ -6,9 +6,7 @@ first line containing a marker ("REPORT" by default). Calling an instance
 applies this cleaning to a string.
 """
 from typing import List, Tuple, Dict, Optional, Any
-from spacy.tokens import Doc
 import pandas as pd
-import matplotlib.pyplot as plt
 import logging
 import re
 

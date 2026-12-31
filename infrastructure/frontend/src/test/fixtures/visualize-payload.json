@@ -1,0 +1,266 @@
+{
+ "run_id": "20261230T220000Z-abcd1234",
+ "vectorized_at": "2026-12-30T22:00:05Z",
+ "n_casefiles": 5,
+ "n_features": 763,
+ "feature_groups": {
+  "Crime": 1,
+  "Offense": 584,
+  "Dates": 8,
+  "Times": 8,
+  "Location": 100,
+  "Victim": 6,
+  "Suspect": 35,
+  "Weapon": 0,
+  "Drug": 0,
+  "Damaged": 0,
+  "Stolen": 0,
+  "Evidence": 6,
+  "Escape": 1,
+  "Other": 14
+ },
+ "column_types": {
+  "numeric": 746,
+  "text": 1,
+  "nested": 15,
+  "empty": 1
+ },
+ "crime_against": {},
+ "offense_types": {
+  "Bribery": 1,
+  "Carjacking": 1,
+  "witness tampering": 1,
+  "arson": 1,
+  "burglary": 1
+ },
+ "locations": {
+  "city": {
+   "Oakville": 1
+  },
+  "landmark": {
+   "Centurion Apartment complex": 1,
+   "Upscale steakhouse and its parking lot, Downtown Financial District": 1,
+   "Oakville Mall": 1
+  },
+  "environment": {
+   "residence": 1,
+   "residential apartment building": 1,
+   "Restaurant and parking lot": 1,
+   "apartment": 1,
+   "Parking lot": 1
+  }
+ },
+ "evidence_collected": {
+  "Statement Victim": 3,
+  "Recording": 2,
+  "Footage": 2,
+  "Fingerprints": 1,
+  "Statement Witness": 1
+ },
+ "suspect_force": {
+  "intimidation": 1,
+  "threats": 1,
+  "physical force": 1,
+  "Threatened with a handgun": 1,
+  "Brandished a knife": 1,
+  "Pistol-whipped the victim across the face": 1,
+  "Forcibly pulled the victim away from the vehicle": 1
+ },
+ "agent_counts": {
+  "victim_person_count": [
+   1,
+   1,
+   0,
+   1,
+   1
+  ],
+  "suspect_person_count": [
+   1,
+   1,
+   1,
+   1,
+   2
+  ],
+  "victim_organization_count": [
+   0,
+   0,
+   1,
+   0,
+   0
+  ],
+  "suspect_organization_count": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "temporal": {
+  "date_components": {
+   "month": [
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "day": [
+    12,
+    15,
+    28,
+    17,
+    15,
+    28,
+    17,
+    15
+   ],
+   "year": [
+    2023,
+    2023,
+    2023,
+    2023,
+    2023,
+    2023,
+    2023,
+    2023
+   ]
+  },
+  "time_components": {
+   "hour": [
+    2,
+    20,
+    23
+   ],
+   "minute": [
+    37,
+    45,
+    0
+   ]
+  },
+  "spirals": {
+   "dates": {
+    "linear_t": [
+     739034.51,
+     739037.51,
+     739050.51,
+     739039.51,
+     739037.51,
+     739034.51,
+     739037.51,
+     739050.51,
+     739039.51,
+     739037.51
+    ],
+    "start": {
+     "x": [
+      -0.6670185715384358,
+      -0.7045630027858036,
+      -0.8443970498719718,
+      -0.7285563398874867,
+      -0.7045630027858036
+     ],
+     "y": [
+      0.7450410896204481,
+      0.7096414412260967,
+      0.5357178568682498,
+      0.6849858827813525,
+      0.7096414412260967
+     ]
+    },
+    "end": {
+     "x": [
+      -0.6670185715384358,
+      -0.7045630027858036,
+      -0.8443970498719718,
+      -0.7285563398874867,
+      -0.7045630027858036
+     ],
+     "y": [
+      0.7450410896204481,
+      0.7096414412260967,
+      0.5357178568682498,
+      0.6849858827813525,
+      0.7096414412260967
+     ]
+    }
+   },
+   "times": {
+    "linear_t": [
+     157,
+     1380,
+     1245,
+     157,
+     1380,
+     1245
+    ],
+    "start": {
+     "x": [
+      0.7743926440821857,
+      0.9659258262890683,
+      0.6593458151000684
+     ],
+     "y": [
+      0.6327053285625159,
+      -0.2588190451025207,
+      -0.7518398074789777
+     ]
+    },
+    "end": {
+     "x": [
+      0.7743926440821857,
+      0.9659258262890683,
+      0.6593458151000684
+     ],
+     "y": [
+      0.6327053285625159,
+      -0.2588190451025207,
+      -0.7518398074789777
+     ]
+    }
+   }
+  }
+ },
+ "pca": {
+  "explained_variance_ratio": [
+   0.3565708134117136,
+   0.28795877230864797
+  ],
+  "n_features_used": 45,
+  "points": [
+   {
+    "casefile_id": "crime-report-100",
+    "pc1": -1.3187591469714655,
+    "pc2": 2.517572710203924,
+    "crime_against": null
+   },
+   {
+    "casefile_id": "crime-report-101",
+    "pc1": 2.422837827061063,
+    "pc2": 4.954710353967033,
+    "crime_against": null
+   },
+   {
+    "casefile_id": "crime-report-102",
+    "pc1": 5.586553143682532,
+    "pc2": -4.972488068882806,
+    "crime_against": null
+   },
+   {
+    "casefile_id": "crime-report-103",
+    "pc1": -0.26089448592531983,
+    "pc2": 0.4898254145115535,
+    "crime_against": null
+   },
+   {
+    "casefile_id": "crime-report-104",
+    "pc1": -6.429737337846805,
+    "pc2": -2.989620409799705,
+    "crime_against": null
+   }
+  ]
+ }
+}

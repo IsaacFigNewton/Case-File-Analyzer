@@ -1,0 +1,852 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Case File Analyzer serverless pipeline - parse raw case files from an existing S3 bucket with
+  Bedrock, vectorize them, and serve chart data to a static S3 website through an HTTP API.
+  Lambdas deploy from zips in an S3 artifacts bucket; long jobs run as async self-invocations
+  because API Gateway caps synchronous requests at 30s.
+
+Metadata:
+  AWSToolsMetrics:
+    AWSAgentToolkit: aws-cloudformation@3
+  com.aws.cloudformation.Context:
+    arch: >-
+      browser(index.html: parse, vectorize | analytics.html: visualize) -> HTTP API ->
+      ParseFn (S3 unparsed/*.txt + Bedrock -> ParsedTable) |
+      VectorizeFn (ParsedTable -> VectorizedTable) |
+      VisualizeFn (VectorizedTable -> chart JSON, rendered client-side)
+    must:
+      - LambdaCodeBucket is created by deploy.ps1 before this stack; zips must exist at deploy time
+      - code keys are content-hashed so CFN sees code changes; never reuse a key for new code
+      - casefile bucket is external & read-only here; never add it as a resource
+      - every fn role is scoped to its own tables/prefixes; no shared role
+    ref:
+      - at: infrastructure/REFACTOR-PLAN.md
+        has: design rationale, handler contracts, deploy flow
+
+Parameters:
+  Environment:
+    Type: String
+    Default: dev
+    AllowedValues:
+      - dev
+      - staging
+      - prod
+    Description: Environment name, used for tagging.
+
+  CasefileBucketArn:
+    Type: String
+    Description: >-
+      ARN of the existing bucket holding raw case files (CASEFILE_BUCKET in the repo-root .env).
+      Must be in the same account and region as this stack.
+    AllowedPattern: '^arn:aws[a-zA-Z-]*:s3:::[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$'
+    ConstraintDescription: must be an S3 bucket ARN, e.g. arn:aws:s3:::my-bucket
+
+  UnparsedPrefix:
+    Type: String
+    Default: unparsed/
+    Description: Key prefix of the raw case files inside the case-file bucket.
+    AllowedPattern: '^([A-Za-z0-9!_.*''()-]+/)+$'
+    ConstraintDescription: must be one or more path segments ending in '/'
+
+  UnparsedFileExtension:
+    Type: String
+    Default: txt
+    Description: Extension (without the dot) of the raw case files.
+    AllowedPattern: '^[A-Za-z0-9]+$'
+
+  LambdaCodeBucket:
+    Type: String
+    Description: Name of the S3 bucket deploy.ps1 uploads Lambda zips and the embedding model to.
+    AllowedPattern: '^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$'
+
+  ParseCodeKey:
+    Type: String
+    Description: S3 key of the parse Lambda zip (content-hashed, e.g. parse/<sha256>.zip).
+    AllowedPattern: '^[A-Za-z0-9!_.*''()/-]+\.zip$'
+
+  VectorizeCodeKey:
+    Type: String
+    Description: S3 key of the vectorize Lambda zip (content-hashed).
+    AllowedPattern: '^[A-Za-z0-9!_.*''()/-]+\.zip$'
+
+  VisualizeCodeKey:
+    Type: String
+    Description: S3 key of the visualize Lambda zip (content-hashed).
+    AllowedPattern: '^[A-Za-z0-9!_.*''()/-]+\.zip$'
+
+  EmbeddingModelPrefix:
+    Type: String
+    Default: models/all-MiniLM-L6-v2/
+    Description: >-
+      Key prefix in LambdaCodeBucket holding the fastembed (ONNX) model files as a flat folder
+      (model.onnx, tokenizer.json, ...). The parse and vectorize Lambdas copy it to
+      EMBEDDING_MODEL_PATH on cold start instead of downloading from the internet.
+    AllowedPattern: '^([A-Za-z0-9!_.*''()-]+/)+$'
+
+  EmbeddingModelName:
+    Type: String
+    Default: sentence-transformers/all-MiniLM-L6-v2
+    Description: fastembed model name; must match the files under EmbeddingModelPrefix.
+
+  BedrockModelId:
+    Type: String
+    Default: global.anthropic.claude-sonnet-5-6
+    Description: Bedrock model or inference-profile ID the parse Lambda calls.
+    AllowedPattern: '^[A-Za-z0-9.:-]+$'
+
+  BedrockFoundationModelPattern:
+    Type: String
+    Default: anthropic.claude-*
+    Description: >-
+      Foundation-model ID pattern behind BedrockModelId. Inference profiles route to foundation
+      models in several regions, so the role needs InvokeModel on those too.
+    AllowedPattern: '^[A-Za-z0-9.:*-]+$'
+
+  ParseBatchSize:
+    Type: Number
+    Default: 10
+    MinValue: 1
+    MaxValue: 100
+    Description: Maximum number of unparsed files one parse run handles (each one is a Bedrock call).
+
+  ExtraAllowedOrigin:
+    Type: String
+    Default: ''
+    Description: >-
+      Optional extra CORS origin for local frontend development, e.g. http://localhost:5500.
+      The website bucket's origin is always allowed.
+    AllowedPattern: '^$|^https?://[A-Za-z0-9.-]+(:[0-9]+)?$'
+
+  LogRetentionDays:
+    Type: Number
+    Default: 30
+    AllowedValues: [1, 3, 5, 7, 14, 30, 60, 90, 180, 365]
+    Description: Retention for Lambda and API access logs.
+
+Conditions:
+  HasExtraAllowedOrigin: !Not [!Equals [!Ref ExtraAllowedOrigin, '']]
+
+Resources:
+  # ========================================
+  # DynamoDB tables
+  # ========================================
+
+  ParsedCasefilesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          one item per parsed case file (casefile_id = source filename w/o ext); holds the
+          CaseFileParsed JSON + parsed_at, source_key, model_id. Retained on delete because
+          each item cost a Bedrock call; no TableName so a retained orphan never blocks redeploy.
+          Reserved item casefile_id='_meta#last_run' holds parse job status.
+        must:
+          - partition key casefile_id (S) is read by ParseFn (skip already-parsed) & VectorizeFn
+          - items must stay < 400 KB; parsed JSON is stored without the raw text
+        mutable: change-with-constraints
+        mutability:
+          KeySchema: must-never-change
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: casefile_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: casefile_id
+          KeyType: HASH
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  VectorizedCasefilesTable:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          one item per vectorized case file: features map (flattened row, floats as Decimal),
+          run_id, vectorized_at. Fully derived - every vectorize run refits the scaler/imputer on
+          the whole corpus and rewrites all items - so it is safe to delete with the stack.
+          Reserved items: '_meta#schema' (feature names, run_id) and '_meta#last_run' (job status).
+        must:
+          - partition key casefile_id (S) must match ParsedCasefilesTable ids
+        mutable: change-with-constraints
+        mutability:
+          KeySchema: must-never-change
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: casefile_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: casefile_id
+          KeyType: HASH
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  # ========================================
+  # Log groups
+  # ========================================
+
+  ParseLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-parse
+      RetentionInDays: !Ref LogRetentionDays
+
+  VectorizeLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-vectorize
+      RetentionInDays: !Ref LogRetentionDays
+
+  VisualizeLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/lambda/${AWS::StackName}-visualize
+      RetentionInDays: !Ref LogRetentionDays
+
+  ApiAccessLogGroup:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Properties:
+      LogGroupName: !Sub /aws/apigateway/${AWS::StackName}-api
+      RetentionInDays: !Ref LogRetentionDays
+
+  # ========================================
+  # IAM roles (one per function)
+  # ========================================
+
+  ParseFunctionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: read raw files under UnparsedPrefix only, call Bedrock, write parsed items, fetch embedding model
+        must:
+          - S3 access limited to UnparsedPrefix of the casefile bucket; never write to it
+          - self-invoke permission lives in ParseSelfInvokePolicy (needs fn ARN; inline here would be circular)
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: parse-permissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ListUnparsedCasefiles
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Ref CasefileBucketArn
+                Condition:
+                  StringLike:
+                    s3:prefix:
+                      - !Ref UnparsedPrefix
+                      - !Sub ${UnparsedPrefix}*
+              - Sid: ReadUnparsedCasefiles
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub ${CasefileBucketArn}/${UnparsedPrefix}*
+              - Sid: ReadEmbeddingModel
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${LambdaCodeBucket}/${EmbeddingModelPrefix}*
+              - Sid: ListEmbeddingModel
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub arn:${AWS::Partition}:s3:::${LambdaCodeBucket}
+                Condition:
+                  StringLike:
+                    s3:prefix: !Sub ${EmbeddingModelPrefix}*
+              - Sid: InvokeBedrockInferenceProfile
+                Effect: Allow
+                Action:
+                  - bedrock:InvokeModel
+                  - bedrock:InvokeModelWithResponseStream
+                Resource:
+                  - !Sub arn:${AWS::Partition}:bedrock:${AWS::Region}:${AWS::AccountId}:inference-profile/${BedrockModelId}
+                  - !Sub arn:${AWS::Partition}:bedrock:*::foundation-model/${BedrockFoundationModelPattern}
+                  - !Sub arn:${AWS::Partition}:bedrock:::foundation-model/${BedrockFoundationModelPattern}
+              - Sid: ParsedTableReadWrite
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:BatchWriteItem
+                  - dynamodb:Scan
+                Resource: !GetAtt ParsedCasefilesTable.Arn
+              - Sid: WriteLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt ParseLogGroup.Arn
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  VectorizeFunctionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: read every parsed item, rewrite the vectorized table, fetch embedding model
+        must:
+          - no access to the casefile bucket or Bedrock
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: vectorize-permissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ReadParsedTable
+                Effect: Allow
+                Action:
+                  - dynamodb:Scan
+                  - dynamodb:GetItem
+                Resource: !GetAtt ParsedCasefilesTable.Arn
+              - Sid: VectorizedTableReadWrite
+                Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                  - dynamodb:UpdateItem
+                  - dynamodb:DeleteItem
+                  - dynamodb:BatchWriteItem
+                  - dynamodb:Scan
+                Resource: !GetAtt VectorizedCasefilesTable.Arn
+              - Sid: ReadEmbeddingModel
+                Effect: Allow
+                Action: s3:GetObject
+                Resource: !Sub arn:${AWS::Partition}:s3:::${LambdaCodeBucket}/${EmbeddingModelPrefix}*
+              - Sid: ListEmbeddingModel
+                Effect: Allow
+                Action: s3:ListBucket
+                Resource: !Sub arn:${AWS::Partition}:s3:::${LambdaCodeBucket}
+                Condition:
+                  StringLike:
+                    s3:prefix: !Sub ${EmbeddingModelPrefix}*
+              - Sid: WriteLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt VectorizeLogGroup.Arn
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  VisualizeFunctionRole:
+    Type: AWS::IAM::Role
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: read-only access to the vectorized table
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: visualize-permissions
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Sid: ReadVectorizedTable
+                Effect: Allow
+                Action:
+                  - dynamodb:Scan
+                  - dynamodb:GetItem
+                Resource: !GetAtt VectorizedCasefilesTable.Arn
+              - Sid: WriteLogs
+                Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt VisualizeLogGroup.Arn
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  # ========================================
+  # Lambda functions
+  # ========================================
+
+  ParseFunction:
+    Type: AWS::Lambda::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          POST /parse claims '_meta#last_run' (conditional write, rejects a second concurrent run),
+          re-invokes itself async (InvocationType=Event) and returns 202; the async run lists
+          UnparsedPrefix, skips ids already in ParsedTable, parses up to ParseBatchSize files with
+          JSONParser on Bedrock and records a JSON summary. GET /parse returns that status.
+          JSON log format so summary stats land in CloudWatch as structured JSON.
+        must:
+          - Timeout 900 (max); batch size must keep a run under it (~30-60s per file)
+          - RUN_TIMEOUT_SECONDS must equal Timeout and RUN_QUEUE_TIMEOUT_SECONDS the async config's MaximumEventAgeInSeconds (common/jobs.py uses them to report crashed runs as timed_out)
+          - zip unzipped size < 250 MB (217 MB at phase 1); embedding model is NOT bundled (fetched from S3 into /tmp)
+          - Architectures must match the wheels package_lambdas.py installs (x86_64, glibc <= 2.34)
+        mutable: change-with-constraints
+        mutability:
+          MemorySize: free-to-tune
+          Environment: review-required
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-parse
+      Description: Parses raw case files from S3 with Bedrock into the parsed-casefiles table.
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Handler: handler.lambda_handler
+      Role: !GetAtt ParseFunctionRole.Arn
+      Timeout: 900
+      MemorySize: 2048
+      EphemeralStorage:
+        Size: 1024
+      Code:
+        S3Bucket: !Ref LambdaCodeBucket
+        S3Key: !Ref ParseCodeKey
+      LoggingConfig:
+        LogFormat: JSON
+        LogGroup: !Ref ParseLogGroup
+        ApplicationLogLevel: INFO
+        SystemLogLevel: WARN
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+          PARSED_TABLE_NAME: !Ref ParsedCasefilesTable
+          CASEFILE_BUCKET_NAME: !Select [5, !Split [':', !Ref CasefileBucketArn]]
+          UNPARSED_PREFIX: !Ref UnparsedPrefix
+          UNPARSED_FILE_EXT: !Ref UnparsedFileExtension
+          PARSE_BATCH_SIZE: !Ref ParseBatchSize
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          RUN_TIMEOUT_SECONDS: '900'
+          RUN_QUEUE_TIMEOUT_SECONDS: '3600'
+          EMBEDDING_MODEL_BUCKET: !Ref LambdaCodeBucket
+          EMBEDDING_MODEL_PREFIX: !Ref EmbeddingModelPrefix
+          EMBEDDING_MODEL_NAME: !Ref EmbeddingModelName
+          EMBEDDING_MODEL_PATH: /tmp/embedding_model
+          HF_HUB_OFFLINE: '1'
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  VectorizeFunction:
+    Type: AWS::Lambda::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          POST /vectorize: same claim/async-self-invoke/202 pattern as ParseFunction. The async run
+          scans ParsedTable, runs VectorizationPipeline.fit_transform over the whole corpus and
+          rewrites VectorizedTable with a new run_id. GET /vectorize returns status.
+        must:
+          - Timeout 900; whole-corpus fit must finish inside it
+          - RUN_TIMEOUT_SECONDS / RUN_QUEUE_TIMEOUT_SECONDS must match Timeout and MaximumEventAgeInSeconds (see ParseFunction)
+          - zip unzipped size < 250 MB (192 MB at phase 1, no scikit-learn/scipy)
+        mutable: change-with-constraints
+        mutability:
+          MemorySize: free-to-tune
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-vectorize
+      Description: Vectorizes all parsed case files into the vectorized-casefiles table.
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Handler: handler.lambda_handler
+      Role: !GetAtt VectorizeFunctionRole.Arn
+      Timeout: 900
+      MemorySize: 2048
+      EphemeralStorage:
+        Size: 1024
+      Code:
+        S3Bucket: !Ref LambdaCodeBucket
+        S3Key: !Ref VectorizeCodeKey
+      LoggingConfig:
+        LogFormat: JSON
+        LogGroup: !Ref VectorizeLogGroup
+        ApplicationLogLevel: INFO
+        SystemLogLevel: WARN
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+          PARSED_TABLE_NAME: !Ref ParsedCasefilesTable
+          VECTORIZED_TABLE_NAME: !Ref VectorizedCasefilesTable
+          RUN_TIMEOUT_SECONDS: '900'
+          RUN_QUEUE_TIMEOUT_SECONDS: '3600'
+          EMBEDDING_MODEL_BUCKET: !Ref LambdaCodeBucket
+          EMBEDDING_MODEL_PREFIX: !Ref EmbeddingModelPrefix
+          EMBEDDING_MODEL_NAME: !Ref EmbeddingModelName
+          EMBEDDING_MODEL_PATH: /tmp/embedding_model
+          HF_HUB_OFFLINE: '1'
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  VisualizeFunction:
+    Type: AWS::Lambda::Function
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          GET /visualize: scans VectorizedTable and returns chart-ready JSON (2-D PCA via numpy SVD,
+          feature-group/offense/location/evidence counts, date/time histograms, spiral coords).
+          Charts render in the browser, so no matplotlib in the package. Synchronous, so it must
+          answer inside API Gateway's 30s integration limit.
+        must:
+          - Timeout < 30 (API Gateway HTTP integration max)
+    Properties:
+      FunctionName: !Sub ${AWS::StackName}-visualize
+      Description: Returns case-file embedding chart data as JSON for analytics.html.
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      Handler: handler.lambda_handler
+      Role: !GetAtt VisualizeFunctionRole.Arn
+      Timeout: 29
+      MemorySize: 1024
+      Code:
+        S3Bucket: !Ref LambdaCodeBucket
+        S3Key: !Ref VisualizeCodeKey
+      LoggingConfig:
+        LogFormat: JSON
+        LogGroup: !Ref VisualizeLogGroup
+        ApplicationLogLevel: INFO
+        SystemLogLevel: WARN
+      Environment:
+        Variables:
+          ENVIRONMENT: !Ref Environment
+          VECTORIZED_TABLE_NAME: !Ref VectorizedCasefilesTable
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  # Self-invoke permissions are separate policies because they need each function's ARN,
+  # and putting them inline in the role would create a role <-> function cycle.
+  ParseSelfInvokePolicy:
+    Type: AWS::IAM::RolePolicy
+    Properties:
+      RoleName: !Ref ParseFunctionRole
+      PolicyName: parse-self-invoke
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: lambda:InvokeFunction
+            Resource: !GetAtt ParseFunction.Arn
+
+  VectorizeSelfInvokePolicy:
+    Type: AWS::IAM::RolePolicy
+    Properties:
+      RoleName: !Ref VectorizeFunctionRole
+      PolicyName: vectorize-self-invoke
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Action: lambda:InvokeFunction
+            Resource: !GetAtt VectorizeFunction.Arn
+
+  ParseAsyncConfig:
+    Type: AWS::Lambda::EventInvokeConfig
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          no automatic retries - a retried parse run repeats Bedrock spend. Failures are written to
+          '_meta#last_run' by the handler; GET /parse marks a 'running' status older than the
+          function timeout as 'timed_out', which covers crashes the handler cannot record.
+    Properties:
+      FunctionName: !Ref ParseFunction
+      Qualifier: $LATEST
+      MaximumRetryAttempts: 0
+      MaximumEventAgeInSeconds: 3600
+
+  VectorizeAsyncConfig:
+    Type: AWS::Lambda::EventInvokeConfig
+    Properties:
+      FunctionName: !Ref VectorizeFunction
+      Qualifier: $LATEST
+      MaximumRetryAttempts: 0
+      MaximumEventAgeInSeconds: 3600
+
+  # ========================================
+  # Static website bucket
+  # ========================================
+
+  WebsiteBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Delete
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          S3 static website hosting for index.html/analytics.html, as requested. Public read is
+          required by the website endpoint, so public access blocks are off and there is no
+          SecureTransport deny (website endpoints are HTTP-only). Holds only deployable static
+          assets, so it is deleted with the stack (destroy.ps1 empties it first). Rejected:
+          CloudFront+OAC (HTTPS, private bucket) - more resources and slower deploys; revisit for prod.
+        must:
+          - account-level S3 Block Public Access must allow public bucket policies, else the policy fails
+          - never store anything but frontend assets here
+    Properties:
+      WebsiteConfiguration:
+        IndexDocument: index.html
+        ErrorDocument: index.html
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: false
+        RestrictPublicBuckets: false
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      Tags:
+        - Key: Environment
+          Value: !Ref Environment
+        - Key: Application
+          Value: CaseFileAnalyzer
+
+  WebsiteBucketPolicy:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref WebsiteBucket
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: PublicReadGetObject
+            Effect: Allow
+            Principal: '*'
+            Action: s3:GetObject
+            Resource: !Sub ${WebsiteBucket.Arn}/*
+
+  # ========================================
+  # HTTP API
+  # ========================================
+
+  HttpApi:
+    Type: AWS::ApiGatewayV2::Api
+    Metadata:
+      com.aws.cloudformation.Context:
+        why: >-
+          HTTP API (cheaper/simpler than REST) fronting the 3 fns. CORS limited to the website origin
+          (+ optional dev origin). No auth was requested; stage throttling caps Bedrock spend from
+          anonymous callers - add an authorizer before exposing real case data.
+        must:
+          - CORS origin must equal WebsiteBucket.WebsiteURL exactly, or browser calls fail
+    Properties:
+      Name: !Sub ${AWS::StackName}-api
+      ProtocolType: HTTP
+      CorsConfiguration:
+        AllowOrigins:
+          - !GetAtt WebsiteBucket.WebsiteURL
+          - !If [HasExtraAllowedOrigin, !Ref ExtraAllowedOrigin, !Ref AWS::NoValue]
+        AllowMethods:
+          - GET
+          - POST
+          - OPTIONS
+        AllowHeaders:
+          - content-type
+        MaxAge: 300
+      Tags:
+        Environment: !Ref Environment
+        Application: CaseFileAnalyzer
+
+  HttpApiDefaultStage:
+    Type: AWS::ApiGatewayV2::Stage
+    Properties:
+      ApiId: !Ref HttpApi
+      StageName: $default
+      AutoDeploy: true
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 10
+        ThrottlingRateLimit: 5
+      AccessLogSettings:
+        DestinationArn: !GetAtt ApiAccessLogGroup.Arn
+        Format: >-
+          {"requestId":"$context.requestId","ip":"$context.identity.sourceIp",
+          "requestTime":"$context.requestTime","routeKey":"$context.routeKey",
+          "status":"$context.status","latency":"$context.responseLatency",
+          "integrationError":"$context.integrationErrorMessage"}
+      Tags:
+        Environment: !Ref Environment
+        Application: CaseFileAnalyzer
+
+  ParseIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt ParseFunction.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 29000
+
+  VectorizeIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt VectorizeFunction.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 29000
+
+  VisualizeIntegration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref HttpApi
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !GetAtt VisualizeFunction.Arn
+      PayloadFormatVersion: '2.0'
+      TimeoutInMillis: 29000
+
+  StartParseRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: POST /parse
+      Target: !Sub integrations/${ParseIntegration}
+
+  ParseStatusRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /parse
+      Target: !Sub integrations/${ParseIntegration}
+
+  StartVectorizeRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: POST /vectorize
+      Target: !Sub integrations/${VectorizeIntegration}
+
+  VectorizeStatusRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /vectorize
+      Target: !Sub integrations/${VectorizeIntegration}
+
+  VisualizeRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref HttpApi
+      RouteKey: GET /visualize
+      Target: !Sub integrations/${VisualizeIntegration}
+
+  ParseInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref ParseFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*/parse
+
+  VectorizeInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref VectorizeFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*/vectorize
+
+  VisualizeInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref VisualizeFunction
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceAccount: !Ref AWS::AccountId
+      SourceArn: !Sub arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${HttpApi}/*/*/visualize
+
+Outputs:
+  ApiEndpoint:
+    Description: HTTP API base URL; deploy.ps1 writes it into the website's config.json.
+    Value: !Sub https://${HttpApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}
+
+  WebsiteURL:
+    Description: S3 static website URL (HTTP).
+    Value: !GetAtt WebsiteBucket.WebsiteURL
+
+  WebsiteBucketName:
+    Description: Bucket deploy.ps1 syncs the frontend to.
+    Value: !Ref WebsiteBucket
+
+  ParsedTableName:
+    Description: DynamoDB table of parsed case files (retained when the stack is deleted).
+    Value: !Ref ParsedCasefilesTable
+
+  VectorizedTableName:
+    Description: DynamoDB table of vectorized case files.
+    Value: !Ref VectorizedCasefilesTable
+
+  ParseFunctionName:
+    Description: Parse Lambda function name.
+    Value: !Ref ParseFunction
+
+  VectorizeFunctionName:
+    Description: Vectorize Lambda function name.
+    Value: !Ref VectorizeFunction
+
+  VisualizeFunctionName:
+    Description: Visualize Lambda function name.
+    Value: !Ref VisualizeFunction
+
+  LambdaCodeBucketName:
+    Description: Artifacts bucket holding Lambda zips and the embedding model (managed by deploy.ps1).
+    Value: !Ref LambdaCodeBucket
+
+  CasefileBucketName:
+    Description: Existing bucket the parse Lambda reads raw case files from.
+    Value: !Select [5, !Split [':', !Ref CasefileBucketArn]]

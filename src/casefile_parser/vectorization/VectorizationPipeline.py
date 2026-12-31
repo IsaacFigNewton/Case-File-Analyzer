@@ -11,8 +11,9 @@ Classes:
 import pandas as pd
 import numpy as np
 from typing import List, Optional, Dict, Any
-from sklearn.preprocessing import StandardScaler
-from sklearn.decomposition import PCA
+# numpy versions of scikit-learn's StandardScaler and PCA (same API and results),
+# so the vectorize Lambda does not need scikit-learn/scipy
+from casefile_parser.vectorization.NumpyTransforms import StandardScaler, PCA
 
 from casefile_parser.parsing_schemas.json_parser.CaseFileParsed import CaseFileParsed
 from casefile_parser.vectorization_schemas.CaseFileVectorized import CaseFileVectorized

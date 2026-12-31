@@ -18,15 +18,17 @@ class S3StorageBackend(IStorageBackend):
         self.bucket_name = bucket_name
     
     def list_files(self, directory: str, extension: str) -> List[str]:
-        """List files in S3 bucket with given extension."""
+        """
+        List keys under the directory prefix that end in .extension.
+
+        Pages through list_objects_v2, which returns at most 1,000 keys per call.
+        """
         try:
-            response = self.s3_client.list_objects_v2(
-                Bucket=self.bucket_name,
-                Prefix=directory
-            )
-            
+            paginator = self.s3_client.get_paginator("list_objects_v2")
             files = [
-                content['Key'] for content in response.get('Contents', [])
+                content['Key']
+                for page in paginator.paginate(Bucket=self.bucket_name, Prefix=directory)
+                for content in page.get('Contents', [])
                 if content['Key'].endswith(f".{extension}")
             ]
             

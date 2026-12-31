@@ -27,7 +27,9 @@ flowchart TD
       direction TB
       Init["__init__(period)"]
       Period --> Init
-      Init --> StorePeriod["self.period = period"]
+      Init --> CheckPeriod{"period > 0?"}
+      CheckPeriod -- No --> RaisePeriod["raise ValueError"]
+      CheckPeriod -- Yes --> StorePeriod["self.period = period"]
     end
 
     subgraph Methods["Methods"]
@@ -49,14 +51,14 @@ flowchart TD
   subgraph Processing["Cyclic Transformation"]
     direction TB
 
-    NormalizeValue["Normalize: linear_value / period"]
-    PredictMethod --> NormalizeValue
+    ComputeAngle["Angle: 2π · linear_value / period"]
+    PredictMethod --> ComputeAngle
 
-    ComputeCos["Compute X: cos(acos(linear_value/period))"]
-    ComputeSin["Compute Y: sin(asin(linear_value/period))"]
+    ComputeCos["Compute X: cos(angle)"]
+    ComputeSin["Compute Y: sin(angle)"]
 
-    NormalizeValue --> ComputeCos
-    NormalizeValue --> ComputeSin
+    ComputeAngle --> ComputeCos
+    ComputeAngle --> ComputeSin
 
     CreateSeries["Create pd.Series with angular_x and angular_y"]
     ComputeCos --> |angular_x| CreateSeries
@@ -76,6 +78,85 @@ flowchart TD
   %% --------------------
   Initialization --> Methods
 ```
+
+Values one period apart map to the same point, and values half a period apart map to opposite points.
+
+
+## SpiralVectorizer
+Encodes a date or time, split into components, as a point on a spiral. `linear_t` keeps values from different cycles apart; the angle shows where the value falls within one cycle.
+
+`CaseFileMapper` builds one vectorizer for dates and one for times from the `spiral_encodings` section of `src/casefile_parser/config/vectorization_config.json`:
+
+| Encoding | Components (in order) | Weights | `linear_t` unit | `cycle_length` (one turn) |
+|---|---|---|---|---|
+| `date` | month, day, year | 30.44, 1, 365.25 | days | 365.25 (one year) |
+| `time` | hour, minute | 60, 1 | minutes | 1440 (one day) |
+
+`TemporalProcessor` parses the date and time strings with the `formats` listed in the same section (`%Y-%m-%d` for dates; `%H:%M` and `%H:%M:%S` for times) and returns the components in the order shown. The same date in two different years has the same angle, and noon is opposite midnight.
+
+```mermaid
+flowchart TD
+  %% Sections: Config | SpiralVectorizer Class | Processing | Output
+
+  %% --------------------
+  %% Config & Inputs
+  %% --------------------
+  subgraph Inputs["Config & Inputs"]
+    direction TB
+    Config("vectorization_config.json: spiral_encodings")
+    Config --> Weights["periods: weight of each component"]
+    Config --> Cycle["cycle_length: linear_t per full turn"]
+    Config --> Formats["formats, components"]
+    RawValue["date or time string"]
+    RawValue --> Parse["TemporalProcessor.parse_components"]
+    Formats --> Parse
+    Parse --> Values["values: list of components, or None"]
+  end
+
+  %% --------------------
+  %% SpiralVectorizer Class
+  %% --------------------
+  subgraph SpiralVectorizerClass["SpiralVectorizer (implements IVectorizer)"]
+    direction TB
+    Init["__init__(periods, cycle_length=2π)"]
+    Weights --> Init
+    Cycle --> Init
+    Init --> CheckCycle{"cycle_length > 0?"}
+    CheckCycle -- No --> RaiseCycle["raise ValueError"]
+    CheckCycle -- Yes --> PredictMethod["predict(values)"]
+    Values --> PredictMethod
+  end
+
+  %% --------------------
+  %% Processing
+  %% --------------------
+  subgraph Processing["Spiral Transformation"]
+    direction TB
+    IsNone{"values is None?"}
+    PredictMethod --> IsNone
+    IsNone -- Yes --> NoneSeries["Series of Nones"]
+    IsNone -- No --> CheckLen{"len(values) == len(periods)?"}
+    CheckLen -- No --> RaiseLen["raise ValueError"]
+    CheckLen -- Yes --> Linear["linear_t = Σ values[i] · periods[i]"]
+    Linear --> Angle["angle = 2π · linear_t / cycle_length"]
+    Angle --> ComputeCos["angular_x = cos(angle)"]
+    Angle --> ComputeSin["angular_y = sin(angle)"]
+  end
+
+  %% --------------------
+  %% Output
+  %% --------------------
+  subgraph Output["Output"]
+    direction TB
+    ResultSeries["pd.Series({'components', 'linear_t', 'angular_x', 'angular_y'})"]
+    Linear --> ResultSeries
+    ComputeCos --> ResultSeries
+    ComputeSin --> ResultSeries
+    NoneSeries --> ResultSeries
+  end
+```
+
+Missing start or end values are filled later in the pipeline: `DataImputer.impute_temporal_bidirectional` copies `linear_t`, `angular_x` and `angular_y` between the start and end fields listed in the config's `temporal_field_pairs` (`dates_start`/`dates_end` and `times_start`/`times_end`).
 
 
 ## TaxonomicVectorizer
